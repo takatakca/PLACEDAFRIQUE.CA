@@ -4,7 +4,7 @@
  */
 
 const TIMEOUT_MS = 12_000;
-export const COURIER_USER_AGENT = "PLACEAFRIQUE/1.0 (+https://placeafrique.ca)";
+export const COURIER_USER_AGENT = "PLACEAFRIQUE/1.0 (+https://placeafrique.on2go.ca)";
 
 export type JsonObject = Record<string, unknown>;
 

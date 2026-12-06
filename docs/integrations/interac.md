@@ -62,7 +62,7 @@ Built against BMO's published spec "Instant Payments - CA" 4.3.1 and "Push Notif
    customer's e-mail and mobile, reference = the order, expiry 60 min (`BMO_REQUEST_EXPIRY_MINUTES`). Interac e-mails
    or texts the customer; the tablet shows **BMO: request sent to the customer**.
 2. The customer accepts it in their bank app. BMO tells the site (push notification to
-   `https://placeafrique.ca/api/public/webhooks/bmo`, and a status check every 60 s as a backup).
+   `https://placeafrique.on2go.ca/api/public/webhooks/bmo`, and a status check every 60 s as a backup).
 3. Status "settled" (ACSC / ACCC) **for the exact amount** → the order becomes PAID, goes to Clover and prints once
    (same code as the Paid button; two notifications at once still make one ticket). A different amount is held:
    the tablet says so and a person decides.
@@ -71,8 +71,8 @@ Built against BMO's published spec "Instant Payments - CA" 4.3.1 and "Push Notif
 
 ### Monday checklist (when BMO gives the keys)
 
-1. In the BMO developer portal app: register the redirect URI `https://placeafrique.ca/auth/bmo/callback` and the push
-   notification URL `https://placeafrique.ca/api/public/webhooks/bmo`; subscribe to the request-money statuses; give BMO
+1. In the BMO developer portal app: register the redirect URI `https://placeafrique.on2go.ca/auth/bmo/callback` and the push
+   notification URL `https://placeafrique.on2go.ca/api/public/webhooks/bmo`; subscribe to the request-money statuses; give BMO
    our **public key** (generate a key pair; keep the private one for Coolify) and agree on the push secret.
 2. Coolify → pppmtl → Environment Variables (runtime):
 

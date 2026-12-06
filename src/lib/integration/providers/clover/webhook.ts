@@ -1,7 +1,7 @@
 /**
  * Clover Hosted Checkout webhook. SERVER ONLY.
  * URL to set in Clover (Settings → Ecommerce → Hosted Checkout → Webhook):
- *   https://placeafrique.ca/api/public/webhooks/clover  (or /api/public/webhooks/provider?provider=clover)
+ *   https://placeafrique.on2go.ca/api/public/webhooks/clover  (or /api/public/webhooks/provider?provider=clover)
  *
  * 1. `Clover-Signature: t=…,v1=…` is checked with CLOVER_WEBHOOK_SECRET (5-minute window, replays ignored).
  * 2. APPROVED: the Place Afrique order (when this server holds it) becomes paid + confirmed.

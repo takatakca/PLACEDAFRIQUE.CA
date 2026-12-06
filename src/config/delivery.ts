@@ -1,5 +1,5 @@
 /**
- * Website delivery (owner decision 2026-10-31): placeafrique.ca takes delivery orders for a flat fee; once Clover confirms
+ * Website delivery (owner decision 2026-10-31): placeafrique.on2go.ca takes delivery orders for a flat fee; once Clover confirms
  * the payment, the restaurant books a courier (DoorDash, Uber or its own driver) from its back end.
  *
  * Isomorphic and pure: the checkout uses it to guide the customer, the server re-checks every rule.

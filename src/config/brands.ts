@@ -184,7 +184,7 @@ const KITCHENS_EN = "in our kitchens in Notre-Dame-de-Grâce (NDG) and Saint-Lé
 export const BRANDS: Brand[] = [
   {
     id: "placeafrique",
-    domain: "placeafrique.ca",
+    domain: "placeafrique.on2go.ca",
     name: "Place Afrique",
     alternateNames: ["Place d'Afrique"],
     icon: "flame",

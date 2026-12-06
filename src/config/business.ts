@@ -66,7 +66,7 @@ export const business = {
   email: "placeafrique.ca@gmail.com",
 
   /** The domain is not bought yet (owner payment). The address is the one in COMPANY-INFORMATION.md. */
-  website: "https://placeafrique.ca/",
+  website: "https://placeafrique.on2go.ca/",
 
   /** Google Business identifiers: none confirmed for Place Afrique. Never copy another listing's ids. */
   google: {

@@ -50,3 +50,5 @@ Règle du fichier maître : en cas de conflit, ne rien saisir et demander à Mat
 ## Mise à jour 2026-12-06 — directive de Matt (site = copie conforme de PPPMTL.COM)
 
 Le dépôt contient maintenant l'application complète clonée de `takatakca/pppmtl` (TanStack Start, PostgreSQL, Clover Hosted Checkout), rebrandée Place Afrique : nom partout, téléphone 450-999-4999, adresses 6280 Somerled (NDG) et 5839 Jean-Talon E (Saint-Léonard), heures 11 h–23 h, menu restreint aux 10 plats de la marque, « breuvage » (jamais « boisson »), numéro de commande `PA-XXXXX`. Pages : accueil, menu, offres, rewards, commande, contact, suivi, cartes-cadeaux, compte. Retirés : /marques, /franchise, histoire PPP, logo PPP. Voir `docs/BLOCKERS.md` pour tout ce qui reste ouvert. Le site statique `site/` reste comme repli minimal.
+
+**Décision de Matt 2026-12-06 14:39 — conflit domaine tranché :** domaine officiel `placeafrique.on2go.ca` (sous-domaine du groupe, aucun achat). Les mentions « placeafrique.ca / placedafrique.ca » ci-dessus sont historiques.

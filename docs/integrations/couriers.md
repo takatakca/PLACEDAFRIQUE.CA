@@ -1,8 +1,8 @@
 # Couriers for website delivery orders: DoorDash, Uber, Skip, own driver
 
-> **Pour le propriétaire (FR)** — Quand un client paie une livraison sur placeafrique.ca (repas + 5 $ de livraison +
+> **Pour le propriétaire (FR)** — Quand un client paie une livraison sur placeafrique.on2go.ca (repas + 5 $ de livraison +
 > pourboire, via Clover), c'est **le restaurant** qui choisit le livreur. Sur la tablette de la cuisine, ouvrez
-> **https://placeafrique.ca/admin/dispatch**, touchez la commande payée, puis **« Find a driver »** : DoorDash, Uber,
+> **https://placeafrique.on2go.ca/admin/dispatch**, touchez la commande payée, puis **« Find a driver »** : DoorDash, Uber,
 > SkipTheDishes et « My driver » s'affichent côte à côte avec le prix, la disponibilité, l'heure d'arrivée au
 > restaurant et chez le client, et les étiquettes **CHEAPEST** (moins cher) / **FASTEST** (plus rapide). Touchez
 > **Book** : la livraison est réellement créée chez DoorDash ou Uber, avec un lien de suivi. Skip n'a pas d'API
@@ -12,7 +12,7 @@
 
 ## 1. What staff do on the tablet
 
-1. Sign in once: `https://placeafrique.ca/admin/sign-in?next=/admin/dispatch` (the 8-hour admin session, same credential
+1. Sign in once: `https://placeafrique.on2go.ca/admin/sign-in?next=/admin/dispatch` (the 8-hour admin session, same credential
    as the orders monitor). Type your first name in **Your name** (top right): it is recorded with each booking.
 2. The left column lists website delivery orders, newest first. **NEEDS A DRIVER** (yellow) = paid, no courier yet.
    An order still waiting for Clover's payment says so and cannot be dispatched.
@@ -77,7 +77,7 @@ API <https://developer.doordash.com/en-US/api/drive/>.
    an interest form. The Canadian merchant page (below) also offers self-serve Drive On-Demand onboarding for
    restaurants. Once approved, create a production access key, replace the three values, and remove `DOORDASH_ENV`.
 4. Webhook (one per environment): Developer Portal → **Webhooks** → **+** → URL
-   `https://placeafrique.ca/api/public/webhooks/doordash`, authentication **Basic**, value = a long random string (for
+   `https://placeafrique.on2go.ca/api/public/webhooks/doordash`, authentication **Basic**, value = a long random string (for
    example the output of `openssl rand -hex 32`; or let the portal generate it). Put **the exact same value** in
    `DOORDASH_WEBHOOK_SECRET` (at least 16 characters). DoorDash sends it in the `Authorization` header; the site
    compares it in constant time and answers 401 otherwise, 503 while the variable is missing.
@@ -100,7 +100,7 @@ Docs: <https://developer.uber.com/docs/deliveries/get-started>, auth
 3. Add billing and switch the dashboard to production when Uber approves the account, copy the production
    credentials, and remove `UBER_DIRECT_ENV`.
 4. Webhook: Dashboard → **Developer** → **Webhooks** → **Create Webhook** → URL
-   `https://placeafrique.ca/api/public/webhooks/uber`, events **Delivery Status** and **Courier Update** → Save. Open the
+   `https://placeafrique.on2go.ca/api/public/webhooks/uber`, events **Delivery Status** and **Courier Update** → Save. Open the
    webhook (⋯ → Edit) and copy its **Webhook Signing Key** → `UBER_DIRECT_WEBHOOK_SECRET`. The site checks the
    `x-uber-signature` HMAC-SHA256 of the raw body and answers 401 otherwise.
 

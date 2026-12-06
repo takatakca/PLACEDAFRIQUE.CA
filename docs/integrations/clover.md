@@ -68,7 +68,7 @@ server to keep the keys and receive Clover's webhook.
 
 Run it on:
 - **Coolify on the owner's VPS** (fits the migration plan, same server as Food Hub): Node 22, `npm ci && npm run
-  build`, start `node .output/server/index.mjs`, one instance, HTTPS on `placeafrique.ca`. Set the variables below in
+  build`, start `node .output/server/index.mjs`, one instance, HTTPS on `placeafrique.on2go.ca`. Set the variables below in
   the app's environment in Coolify.
 
 (Lovable hosting is NOT an option: the owner refused Lovable categorically on 2026-10-26. GitHub → Coolify is the
@@ -88,7 +88,7 @@ Production checkout stays off without `DATABASE_URL` or without `CLOVER_API_TOKE
 | `CLOVER_WEBHOOK_SECRET` | the Hosted Checkout webhook **signing secret** |
 | `CLOVER_API_TOKEN` | REST token with Inventory read, Orders read + write, Payments read, Merchant read (live menu, then title + print of each paid order). See the note in section 5. |
 | `CLOVER_ENV` | `sandbox` while testing on a Clover test merchant; leave empty for production |
-| `PUBLIC_SITE_URL` | optional, default `https://placeafrique.ca` (Clover's return links) |
+| `PUBLIC_SITE_URL` | optional, default `https://placeafrique.on2go.ca` (Clover's return links) |
 | `CLOVER_TAX_RATES` | optional, e.g. `[{"name":"TPS","rate":500000},{"name":"TVQ","rate":997500}]` (names as in Clover → Taxes) |
 | `CLOVER_PRINT_WEB_ORDERS` | `off` only if Clover already prints these orders by itself (then you would see two tickets) |
 
@@ -100,7 +100,7 @@ Production checkout stays off without `DATABASE_URL` or without `CLOVER_API_TOKE
    [docs](https://docs.clover.com/dev/docs/create-ecommerce-api-tokens)) Your login needs the permission
    *Access Authorizations → Initiate a Token Request*.
 2. **Hosted Checkout page** — Settings → *View all settings* → **Ecommerce** → **Hosted Checkout**:
-   - *Webhook URL*: `https://placeafrique.ca/api/public/webhooks/clover` → **Generate** → copy the **Signing secret** →
+   - *Webhook URL*: `https://placeafrique.on2go.ca/api/public/webhooks/clover` → **Generate** → copy the **Signing secret** →
      `CLOVER_WEBHOOK_SECRET` → Save. (`…/webhooks/provider?provider=clover` works too.)
    - *Redirect URLs*: **leave empty** (the dashboard values override the site's own return links).
    - Logo / colours: PPP's, as you like. Tips: off (pickup).
@@ -126,7 +126,7 @@ exact Clover name. Run `npx vitest run`: the test says if an id does not exist o
 **After changing items, prices or options in Clover, the snapshot MUST be refreshed.** The site shows the committed
 snapshot, but checkout re-checks every cart on the live Clover menu: when they differ, customers get "Something
 changed with your order" (2026-10-29: the Oct 7 export snapshot no longer matched 144 of 175 items). Refresh with
-`npm run clover:snapshot -- --url https://placeafrique.ca/api/public/clover-menu` (no token needed; or `-- --api` with
+`npm run clover:snapshot -- --url https://placeafrique.on2go.ca/api/public/clover-menu` (no token needed; or `-- --api` with
 `CLOVER_API_TOKEN` and `CLOVER_MERCHANT_ID`), update any `cloverName` the test reports, run `npx vitest run`, push.
 A refused cart logs `checkout.menu_changed` with the item and options that no longer match.
 

@@ -1,6 +1,6 @@
 /**
  * BMO Push Notifications (Interac request-money status). Give BMO at onboarding:
- *   https://placeafrique.ca/api/public/webhooks/bmo   (x-api-key or Authorization = BMO_PUSH_SECRET)
+ *   https://placeafrique.on2go.ca/api/public/webhooks/bmo   (x-api-key or Authorization = BMO_PUSH_SECRET)
  * Decryption and status handling: src/lib/payments/bmo/push.server.ts.
  */
 import { createFileRoute } from "@tanstack/react-router";

@@ -17,7 +17,7 @@ export function OrderSheet() {
   const { orderSheetOpen, closeOrderSheet, mode, setMode, openLocationSheet, locationId, t, lang } =
     usePPP();
   const brand = useBrand();
-  // Place Afrique's own store links on placeafrique.ca; the brand's live store pages on a franchise domain.
+  // Place Afrique's own store links on placeafrique.on2go.ca; the brand's live store pages on a franchise domain.
   const orderingChannels = useOrderingChannels(lang);
   const location = useSelectedLocation();
   const navigate = useNavigate();

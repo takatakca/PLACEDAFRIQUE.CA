@@ -20,8 +20,8 @@ describe("Place Afrique brand registry", () => {
 
   it("resolves every host to Place Afrique", () => {
     for (const host of [
-      "placeafrique.ca",
-      "www.placeafrique.ca",
+      "placeafrique.on2go.ca",
+      "placeafrique.on2go.ca",
       "localhost:3000",
       "x.sslip.io",
       "",

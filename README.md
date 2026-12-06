@@ -5,7 +5,7 @@
 | Élément | Information |
 |---|---|
 | Marque | Place Afrique |
-| Domaine | placeafrique.ca (à commander — pas encore acheté) |
+| Domaine | placeafrique.on2go.ca (à commander — pas encore acheté) |
 | Courriel de marque | placeafrique.ca@gmail.com |
 | Téléphone | +1 450-999-4999 |
 | Heures | 11:00 – 23:00, tous les jours |

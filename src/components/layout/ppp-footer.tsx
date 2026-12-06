@@ -37,7 +37,7 @@ const helpLinks: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.myOrders", href: "/orders" },
 ];
 
-/** Place Afrique's footer on placeafrique.ca; the franchise footer (its own kitchens and links) on a brand domain. */
+/** Place Afrique's footer on placeafrique.on2go.ca; the franchise footer (its own kitchens and links) on a brand domain. */
 export function PPPFooter() {
   const brand = useBrand();
   return brand.id === "placeafrique" ? <PPPOwnFooter /> : <BrandFooter />;

@@ -190,7 +190,7 @@ describe("Interac through BMO Instant Payments (request money)", () => {
 
   async function connectBmo() {
     const start = startBmoConnect(
-      new Request("https://placeafrique.ca/auth/bmo/connect", {
+      new Request("https://placeafrique.on2go.ca/auth/bmo/connect", {
         headers: { cookie: adminCookie() },
       }),
     );
@@ -198,7 +198,7 @@ describe("Interac through BMO Instant Payments (request money)", () => {
     const flow = start.headers.get("set-cookie")!.split(";")[0]!;
     const back = await finishBmoConnect(
       new Request(
-        `https://placeafrique.ca/auth/bmo/callback?code=CODE1&state=${location.searchParams.get("state")}`,
+        `https://placeafrique.on2go.ca/auth/bmo/callback?code=CODE1&state=${location.searchParams.get("state")}`,
         {
           headers: { cookie: flow },
         },
@@ -251,10 +251,10 @@ describe("Interac through BMO Instant Payments (request money)", () => {
   }
 
   it("Connect BMO needs an admin session and a matching state, then keeps the tokens", async () => {
-    const anonymous = startBmoConnect(new Request("https://placeafrique.ca/auth/bmo/connect"));
+    const anonymous = startBmoConnect(new Request("https://placeafrique.on2go.ca/auth/bmo/connect"));
     expect(anonymous.headers.get("location")).toBe("/admin/sign-in?next=/admin/interac");
     const start = startBmoConnect(
-      new Request("https://placeafrique.ca/auth/bmo/connect", {
+      new Request("https://placeafrique.on2go.ca/auth/bmo/connect", {
         headers: { cookie: adminCookie() },
       }),
     );
@@ -263,11 +263,11 @@ describe("Interac through BMO Instant Payments (request money)", () => {
       "https://open-api.bmofg.com/open-banking/commercial-sb/oauth20/authorize",
     );
     expect(to.searchParams.get("client_id")).toBe("bmo-client");
-    expect(to.searchParams.get("redirect_uri")).toBe("https://placeafrique.ca/auth/bmo/callback");
+    expect(to.searchParams.get("redirect_uri")).toBe("https://placeafrique.on2go.ca/auth/bmo/callback");
     expect(to.searchParams.get("scope")).toContain("bmo.tppinterac.payment-initiation.create");
     const flow = start.headers.get("set-cookie")!.split(";")[0]!;
     const wrong = await finishBmoConnect(
-      new Request("https://placeafrique.ca/auth/bmo/callback?code=C&state=forged", {
+      new Request("https://placeafrique.on2go.ca/auth/bmo/callback?code=C&state=forged", {
         headers: { cookie: flow },
       }),
     );

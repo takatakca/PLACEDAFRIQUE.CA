@@ -12,12 +12,12 @@ const KEY = "k".repeat(40);
 const OTHER = "o".repeat(40);
 
 describe("MontrealHub app catalog", () => {
-  const catalog = mobileCatalog("https://placeafrique.ca", { onlineOrdering: true, interac: false });
+  const catalog = mobileCatalog("https://placeafrique.on2go.ca", { onlineOrdering: true, interac: false });
 
   it("lists the real menu with absolute photo links", () => {
     expect(catalog.items.length).toBeGreaterThan(5);
     for (const item of catalog.items) {
-      expect(item.image.startsWith("https://placeafrique.ca/")).toBe(true);
+      expect(item.image.startsWith("https://placeafrique.on2go.ca/")).toBe(true);
       expect(item.name.fr.length).toBeGreaterThan(0);
     }
     expect(catalog.categories.every((c) => c.count > 0)).toBe(true);
@@ -39,7 +39,7 @@ describe("MontrealHub app catalog", () => {
   });
 
   it("turns Interac off when online ordering is off", () => {
-    const off = mobileCatalog("https://placeafrique.ca", { onlineOrdering: false, interac: true });
+    const off = mobileCatalog("https://placeafrique.on2go.ca", { onlineOrdering: false, interac: true });
     expect(off.checkout.interac).toBe(false);
     expect(off.checkout.card).toBe(false);
   });
@@ -81,8 +81,8 @@ describe("MontrealHub app receipts", () => {
   });
 
   it("sends app payments back to the app page, never to the web receipt", () => {
-    const urls = appReturnUrls("https://placeafrique.ca", "ord_abc12345");
-    expect(urls.success).toBe("https://placeafrique.ca/app-return.html?order=ord_abc12345&paid=1");
+    const urls = appReturnUrls("https://placeafrique.on2go.ca", "ord_abc12345");
+    expect(urls.success).toBe("https://placeafrique.on2go.ca/app-return.html?order=ord_abc12345&paid=1");
     expect(urls.cancel).toContain("payment=cancelled");
   });
 });

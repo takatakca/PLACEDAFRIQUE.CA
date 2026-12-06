@@ -1,4 +1,4 @@
-/** Sign the customer out of placeafrique.ca (their TAKATAK session on takatak.ca is unchanged). */
+/** Sign the customer out of placeafrique.on2go.ca (their TAKATAK session on takatak.ca is unchanged). */
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/auth/signout")({

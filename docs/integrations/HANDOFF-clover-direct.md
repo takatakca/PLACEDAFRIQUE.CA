@@ -3,7 +3,7 @@
 Living note, updated as the work goes. Last update: 2026-10-08 (task 12 of the Food Hub task board).
 
 ## Goal (owner, 2026-10-08)
-- Keep placeafrique.ca exactly as it is: same layout, rails, sections, scroll and item sheet. No per-item pages.
+- Keep placeafrique.on2go.ca exactly as it is: same layout, rails, sections, scroll and item sheet. No per-item pages.
 - Replace the AI-generated product data with the real Clover items: real names (in the site's current writing
   style), real prices, real modifiers nested in each item, real photos.
 - A reviewable map file says which Clover item fills each site slot, so the owner can swap items later.
