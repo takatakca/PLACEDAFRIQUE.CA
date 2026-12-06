@@ -1,0 +1,30 @@
+{
+  "name": "Place Afrique",
+  "short_name": "Place Afrique",
+  "description": "Samoussas, pâtés jamaïcains, empanadas et brochettes — Place Afrique, NDG et Saint-Léonard.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "en-CA",
+  "categories": [
+    "food",
+    "shopping"
+  ],
+  "shortcuts": [
+    {
+      "name": "Order now",
+      "url": "/order"
+    },
+    {
+      "name": "Full menu",
+      "url": "/menu"
+    },
+    {
+      "name": "Deals",
+      "url": "/offers"
+    }
+  ]
+}

@@ -46,3 +46,7 @@ Règle du fichier maître : en cas de conflit, ne rien saisir et demander à Mat
 3. Après le oui de Matt : lier le dépôt à une application Coolify statique et déployer en LIVE.
 4. Ajouter le menu (catalogue maître v3) et le lien de commande une fois confirmés ; ajouter le snippet « alerte fraude appel en cours » de Place Afrique (déjà prêt dans le paquet alerte-fraude-appel-tous-sites, hors de ce dépôt).
 5. Aucune base de données n'est nécessaire à ce stade ; si une est requise plus tard : PostgreSQL sur Coolify seulement (MongoDB interdit).
+
+## Mise à jour 2026-12-06 — directive de Matt (site = copie conforme de PPPMTL.COM)
+
+Le dépôt contient maintenant l'application complète clonée de `takatakca/pppmtl` (TanStack Start, PostgreSQL, Clover Hosted Checkout), rebrandée Place Afrique : nom partout, téléphone 450-999-4999, adresses 6280 Somerled (NDG) et 5839 Jean-Talon E (Saint-Léonard), heures 11 h–23 h, menu restreint aux 10 plats de la marque, « breuvage » (jamais « boisson »), numéro de commande `PA-XXXXX`. Pages : accueil, menu, offres, rewards, commande, contact, suivi, cartes-cadeaux, compte. Retirés : /marques, /franchise, histoire PPP, logo PPP. Voir `docs/BLOCKERS.md` pour tout ce qui reste ouvert. Le site statique `site/` reste comme repli minimal.

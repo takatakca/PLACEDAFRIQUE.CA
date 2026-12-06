@@ -1,0 +1,1 @@
+- 2026-12-06 | claude (Taktak pour Matt) | taktak/etat-verifie-site-statique → PR #1 (brouillon) | done (Matt révise) | Site Place Afrique = copie rebrandée de pppmtl (accueil, menu, offres, rewards, commande, contact), menu 10 plats, tel 450-999-4999, heures 11-23 h, blocages dans docs/BLOCKERS.md | Matt décide B1–B9
