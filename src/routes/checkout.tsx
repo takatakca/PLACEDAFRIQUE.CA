@@ -43,6 +43,8 @@ import {
   postalCodeOf,
   websiteDeliveryAt,
 } from "@/config/delivery";
+import { business } from "@/config/business";
+import { NDG_LOCATION_ID } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { orderError, type OrderError } from "@/lib/orders/errors";
@@ -103,6 +105,10 @@ function CheckoutPage() {
   const sessionFn = useServerFn(getCustomerSession);
   const interacFn = useServerFn(getInteracOption);
   // Interac e-Transfer is offered only when the restaurant switched it on.
+  const [availability, setAvailability] = useState<"checking" | "ready" | "phone" | "unknown">(
+    "checking",
+  );
+  const checkoutReady = availability === "ready" && location?.id === NDG_LOCATION_ID;
   const [interacAvailable, setInteracAvailable] = useState(false);
   const [payWith, setPayWith] = useState<"card" | "interac">("card");
   // "Sign in with TAKATAK" (Google, e-mail or phone on takatak.ca); null until the server answered.
@@ -189,9 +195,25 @@ function CheckoutPage() {
     (showMissing && problems[0] ? problemText(problems[0]) : null) ?? orderMessage;
 
   useEffect(() => {
+    let active = true;
+    const fallback = () => {
+      if (!active) return;
+      active = false;
+      setAvailability("unknown");
+    };
+    const timeout = window.setTimeout(fallback, 6000);
     void interacFn()
-      .then((r) => setInteracAvailable(r.available))
-      .catch(() => setInteracAvailable(false));
+      .then((r) => {
+        if (!active) return;
+        window.clearTimeout(timeout);
+        setInteracAvailable(r.available);
+        setAvailability(r.checkoutAvailable ? "ready" : "phone");
+      })
+      .catch(fallback);
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
   }, [interacFn]);
 
   // Signed in with TAKATAK: fill the details the customer has not typed yet.
@@ -247,6 +269,7 @@ function CheckoutPage() {
    * delivery fee and the delivery area are decided again on the server.
    */
   const finishOrder = async () => {
+    if (!checkoutReady || submitting) return;
     const first = problems[0];
     if (first) {
       setShowMissing(true);
@@ -418,6 +441,51 @@ function CheckoutPage() {
               {t("Browse the menu", "Voir le menu", "Ver el menú")}
             </Link>
           </div>
+        ) : availability === "checking" ? (
+          <p className="mt-6" role="status">
+            {t(
+              "Checking online ordering…",
+              "Vérification de la commande en ligne…",
+              "Comprobando los pedidos en línea…",
+            )}
+          </p>
+        ) : !checkoutReady ? (
+          <section className={cn(cardClass, "mt-6 max-w-2xl")}>
+            <h2 className={cardTitleClass}>
+              {t("Order by phone", "Commander par téléphone", "Pedir por teléfono")}
+            </h2>
+            <p role="status" className="mt-3 text-sm">
+              {availability === "unknown"
+                ? t(
+                    "We couldn’t check online ordering. Call to confirm your order and total.",
+                    "Impossible de vérifier la commande en ligne. Appelez pour confirmer votre commande et le total.",
+                    "No pudimos verificar los pedidos en línea. Llama para confirmar tu pedido y el total.",
+                  )
+                : t(
+                    "Online ordering is unavailable. Call to confirm your order and total.",
+                    "La commande en ligne est indisponible. Appelez pour confirmer votre commande et le total.",
+                    "No hay pedidos en línea disponibles. Llama para confirmar tu pedido y el total.",
+                  )}
+            </p>
+            <ul className="my-5 divide-y divide-border border-y border-border">
+              {lines.map((line) => (
+                <li key={line.id} className="py-3 [overflow-wrap:anywhere]">
+                  <span className="font-semibold">
+                    {line.quantity} × {line.name}
+                  </span>
+                  {line.options.length > 0 && <p className="text-sm">{line.options.join(" · ")}</p>}
+                  {line.instructions && <p className="text-sm">{line.instructions}</p>}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={business.phone.href}
+              className="inline-flex items-center gap-2 bg-primary px-5 py-3 font-bold text-primary-foreground focus-ppp"
+            >
+              <Phone aria-hidden="true" className="h-4 w-4" />
+              {t("Call", "Appeler", "Llamar")} {business.phone.display}
+            </a>
+          </section>
         ) : (
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
             <div className="space-y-6">
@@ -753,7 +821,7 @@ function CheckoutPage() {
         )}
       </main>
 
-      {cart.length > 0 && (
+      {cart.length > 0 && checkoutReady && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur lg:hidden">
           {statusMessage && (
             <p role="status" className="mb-2 text-center text-xs">

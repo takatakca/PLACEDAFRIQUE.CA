@@ -249,6 +249,35 @@ try {
         await cart.getByRole("button", { name: /Remove|Retirer/i }).click();
         assert.equal(await cart.getByRole("button", { name: /Continue|Continuer/i }).count(), 0);
         console.log(`Cart verified ${lang} ${width}px · add, increase, decrease and remove`);
+        // In an isolated build checkout must not request details or offer an unusable payment.
+        await page.goto(origin + "/order?item=ginger-ale", { waitUntil: "networkidle" });
+        await drink
+          .getByRole("button", { name: /Add to order|Ajouter à la commande/i })
+          .click({ timeout: 5000 });
+        await cart
+          .getByRole("button", { name: /^(Continue|Continuer)$/i })
+          .click({ timeout: 5000 });
+        await page.waitForURL(origin + "/checkout", { timeout: 5000 });
+        const call = page.locator('main a[href="tel:+14509994999"]');
+        await call.waitFor({ state: "visible", timeout: 9000 });
+        const summary = await page.locator("main").innerText();
+        assert.match(
+          summary,
+          /Online ordering is unavailable|La commande en ligne est indisponible/i,
+        );
+        assert.match(summary, /ginger ale|gingembre/i);
+        assert.equal(await page.locator("main input, main textarea, main form").count(), 0);
+        assert.equal(
+          await page.getByRole("button", { name: /^(Place order|Commander)\s*·/i }).count(),
+          0,
+        );
+        assert.equal(
+          await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+          true,
+        );
+        console.log(
+          `Phone checkout verified ${lang} ${width}px · retained item, no payment or contact fields`,
+        );
         assert.deepEqual(errors, [], "Client runtime errors");
       } finally {
         await context.close();

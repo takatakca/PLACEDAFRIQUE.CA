@@ -18,6 +18,12 @@ La construction installe Bun 1.4.5 et les dépendances de `bun.lock`, puis gén�
 
 Le contrôle de démarrage s’exécute pendant la construction dans l’image finale, sans réseau externe. Il démarre le serveur sur l’interface locale, sans lui transmettre de secrets, de connexion PostgreSQL ni de SHA de secours. Il vérifie l’identité et la révision compilée dans `/healthz`, le plan du site, `robots.txt`, le rendu et les URL canoniques des pages d’accueil, de menu et de commande, ainsi que le logo. Un échec interrompt la construction. La seconde commande répète le contrôle en lecture seule.
 
+### Tester le démarrage et le port du conteneur
+
+Dans la CI, la tâche Docker lance aussi l’image avec sa commande par défaut et son système de fichiers en lecture seule. Elle vérifie le SHA de l’étiquette OCI et attend au plus 90 secondes que Docker déclare le conteneur sain. Un second conteneur interroge le port 3000 sur un réseau interne, sans publier de port sur l’hôte. Il vérifie le service, le SHA et les six chemins du site. Ce test ne couvre ni le certificat ni la configuration du proxy public.
+
+Sans configuration de paiement en production et sans clé de protection des reçus, la caisse affiche les articles et le numéro du restaurant. Elle ne demande aucune coordonnée. Le test de la boutique ouvre ce parcours avec un article dans le panier, sans envoyer de commande. La présence des paramètres est une condition préalable. Elle ne garantit pas que le marchand et le point de retrait correspondent.
+
 ## Configurer la ressource Coolify
 
 1. Dans [Coolify](https://coolify.takatak.ca/), identifier la ressource dédiée à `placeafrique.on2go.ca`. Relever le dépôt, la branche, la révision, le port et l’état actuels avant toute modification. Conserver la dernière révision fonctionnelle pour le retour arrière. Les ressources de l’annuaire ON2GO et de Food Hub sont distinctes.
@@ -30,5 +36,7 @@ PostgreSQL sur Coolify est la base retenue. Voir [la procédure de mise en servi
 ## Vérifier la production
 
 Après livraison, comparer le SHA complet du déploiement Coolify à la propriété `commit` de [la réponse de santé](https://placeafrique.on2go.ca/healthz). Attendre HTTP 200, `status=ok` et `service=place-afrique`. Vérifier en HTTPS les chemins `/`, `/menu`, `/order`, `/robots.txt` et `/sitemap.xml`, les dix plats, les deux adresses, le rendu mobile et les liens. Les comptes et les commandes nécessitent des contrôles fonctionnels distincts.
+
+En cas d’échec TLS, vérifier en premier le certificat présenté avec le nom de serveur `placeafrique.on2go.ca`, sa période de validité, les noms couverts et la chaîne de confiance. Relever dans Coolify les domaines de la ressource et le résultat du renouvellement du certificat au niveau du proxy. Une erreur TLS ne donne pas de code HTTP de l’application. Refaire les contrôles avec la validation du certificat activée.
 
 En cas de 503 ou de révision incorrecte, vérifier la cible du proxy, le port, le résultat du contrôle de santé et les journaux de démarrage de cette ressource. Si une livraison dégrade le service, rétablir la dernière révision fonctionnelle confirmée et reprendre les vérifications publiques.

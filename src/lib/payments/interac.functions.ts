@@ -7,11 +7,19 @@ import type { InteracBoardRow, InteracResult } from "./interac.server";
 
 export type { InteracBoardRow } from "./interac.server";
 
-/** Offered at checkout only when switched on (INTERAC_REQUESTS_ENABLED). */
+/** Only public availability flags. The order service still validates every submission. */
 export const getInteracOption = createServerFn({ method: "GET" }).handler(
-  async (): Promise<{ available: boolean }> => {
+  async (): Promise<{ available: boolean; checkoutAvailable: boolean }> => {
+    const { NDG_LOCATION_ID } = await import("@/config/locations");
+    const { orderAccessConfigured } = await import("@/lib/security/order-access.server");
+    const { cloverCheckoutConfigured, cloverEnvironment } =
+      await import("@/lib/integration/providers/clover/config.server");
     const { interacRequestsEnabled } = await import("./interac-config.server");
-    return { available: interacRequestsEnabled() };
+    const checkoutAvailable =
+      cloverEnvironment() === "production" &&
+      orderAccessConfigured() &&
+      cloverCheckoutConfigured(NDG_LOCATION_ID);
+    return { checkoutAvailable, available: checkoutAvailable && interacRequestsEnabled() };
   },
 );
 
