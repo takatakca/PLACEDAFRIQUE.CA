@@ -46,7 +46,7 @@ function RewardsPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
             {t(
-              "Place Afrique does not currently award loyalty points on this site.",
+              "Points are not being earned or tracked yet on this site.",
               "Place Afrique n’accorde actuellement aucun point de fidélité sur ce site.",
               "Place Afrique no otorga puntos de fidelidad en este sitio actualmente.",
             )}
