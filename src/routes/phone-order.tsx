@@ -63,9 +63,7 @@ function PhoneOrderPage() {
               <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                 NDG · Saint-Léonard
               </p>
-              <h2 className="mt-1 font-display text-2xl uppercase leading-none">
-                Place Afrique
-              </h2>
+              <h2 className="mt-1 font-display text-2xl uppercase leading-none">Place Afrique</h2>
 
               {hasPhone ? (
                 <a
