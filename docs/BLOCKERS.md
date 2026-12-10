@@ -21,3 +21,13 @@ Règle de travail : un blocage est noté ici et le travail continue sur le reste
 Achat (domaine, hébergement), déploiement Coolify, envoi de courriels/messages, publication sur les réseaux, commandes réelles Clover. PostgreSQL sur Coolify seulement ; MongoDB et WordPress exclus ; mode LIVE seulement.
 
 — Taktak
+
+## Mise à jour 2026-12-09 — liste exacte de ce qui reste bloqué (rien de plus ne peut avancer sans Matt)
+
+Matt doit **fournir** : (1) logo officiel ; (2) photos réelles de Place Afrique (remplacer les images PPP de `src/assets`) ; (3) clés LIVE du marchand Clover NDG et confirmation que sa page de commande liste bien les plats de Place Afrique ; (4) règles réelles des offres et du programme rewards ; (5) code postal confirmé de Saint-Léonard (H1S 1M4 repris tel quel) ; (6) descriptions/allergènes des plats et statut halal (B10, issu de l'analyse concurrent).
+
+Matt doit **décider/vérifier** : (7) vérification des prix contre le menu maître v3 (×1,20 livraison, ×1,15 ramassage, DUO +2,50 $, TRIO +5 $, COMBO +7 $) ; (8) noms DoorDash ; (9) copie à marque unique ou retour à la base multi-marques de pppmtl ; (10) courriel public (hypothèse : aucun de plus) ; (11) Hochelaga (hypothèse : retiré).
+
+Tranché : domaine `placeafrique.on2go.ca` (2026-12-06). Paiement : LIVE seulement, aucun mode test ; l'« application Clover de test » mentionnée n'est pas utilisée.
+
+Analyse concurrent : `docs/ANALYSE-CONCURRENT-2026-12-09.md`.
