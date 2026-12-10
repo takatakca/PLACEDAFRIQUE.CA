@@ -61,9 +61,9 @@ Montants en CAD. Écart = prix public ON2GO moins le prix de base v3/Clover rapp
 
 ## 5. Horaires et succursales — conflit à résoudre
 
-Le code de la branche affiche 11 h–23 h aux deux cuisines. La fiche publique ON2GO consultée le 10 décembre annonce NDG 16 h 30–3 h 15 et Saint-Léonard 9 h–23 h. Un commentaire de relève plus tôt ce jour-là consigne une autre capture des heures de la fiche (NDG 16 h–3 h; Saint-Léonard 9 h–21 h). Ces divergences peuvent correspondre à des modifications ou à des captures différentes; elles ne doivent pas être moyennées.
+Le code de la branche affiche 11 h–23 h aux deux cuisines. La page ON2GO actuellement consultable et datée « Date des données · 10 décembre 2026 » affiche NDG **16 h–3 h** et Saint-Léonard **9 h–21 h**. C’est la capture publique la plus récente récupérée dans cette reprise; les autres heures relevées plus tôt (NDG 16 h 30–3 h 15 et Saint-Léonard 9 h–23 h) doivent être traitées comme des captures antérieures et non comme les valeurs publiques courantes. La fiche indique elle-même que les horaires sont un instantané à confirmer auprès du restaurant : [fiche ON2GO](https://on2go.ca/restaurants/place-afrique/). Elle précise également que la fiche agrège les deux cuisines et relie la commande NDG à Clover; le lien mène à une application nécessitant JavaScript, dont le contenu marchand n’a pas pu être validé dans la lecture web.
 
-**Décision requise :** Matt confirme les heures propres à chaque cuisine et choisit la source à corriger (site, annuaire ou fiche de la cuisine). Aucune heure n’est changée dans cette fiche.
+**Décision requise :** Matt confirme les heures propres à chaque cuisine et autorise la correction du site ou de la fiche annuaire. Aucune heure n’est changée dans cette fiche.
 
 ## 6. Validation requise par le propriétaire
 
