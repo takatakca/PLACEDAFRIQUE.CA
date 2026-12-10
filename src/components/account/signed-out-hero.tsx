@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Clock, Gift, Heart, MapPin, ShieldCheck, Star } from "lucide-react";
+import { Clock, Gift, Heart, MapPin, Star } from "lucide-react";
 import { GoogleButton } from "@/components/auth/google-button";
 import { GOOGLE_SIGN_IN_ENABLED } from "@/config/auth-flags";
 import { usePPP } from "@/context/ppp-store";
@@ -12,6 +12,31 @@ import { business } from "@/config/business";
  */
 export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolean }) {
   const { t } = usePPP();
+
+  if (!accountsAvailable) {
+    return (
+      <section className="border border-border bg-card p-6 sm:p-10">
+        <h1 className="font-display text-5xl uppercase leading-none">
+          {t("My account", "Mon compte", "Mi cuenta")}
+        </h1>
+        <p className="mt-4 text-muted-foreground">
+          {t(
+            "Account registration is closed. You can browse the menu or contact the restaurant.",
+            "Les inscriptions sont fermées. Vous pouvez consulter le menu ou joindre le restaurant.",
+            "El registro está cerrado. Puedes ver el menú o contactar con el restaurante.",
+          )}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-5">
+          <Link to="/menu" className="text-accent underline focus-ppp">
+            {t("View menu", "Voir le menu", "Ver el menú")}
+          </Link>
+          <Link to="/contact" className="text-accent underline focus-ppp">
+            {t("Contact", "Contact", "Contacto")}
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   const perks = [
     {
@@ -67,31 +92,20 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
           </p>
 
           <div className="mt-5 grid max-w-sm gap-2">
-            {accountsAvailable ? (
-              <>
-                {GOOGLE_SIGN_IN_ENABLED && <GoogleButton />}
-                <Link
-                  to="/account/sign-up"
-                  className="lift-btn press-tap bg-background py-3.5 text-center font-display text-xl uppercase leading-none focus-ppp"
-                >
-                  {t("Create my Place Afrique account", "Créer mon compte Place Afrique")}
-                </Link>
-                <Link
-                  to="/account/sign-in"
-                  search={{ returnTo: "/account" }}
-                  className="lift-btn press-tap border border-primary-foreground/40 py-3.5 text-center font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-                >
-                  {t("Sign in", "Se connecter")}
-                </Link>
-              </>
-            ) : (
-              <p className="border border-primary-foreground/40 px-4 py-3 text-sm text-primary-foreground/90">
-                {t(
-                  "Place Afrique accounts open soon. Ordering, pickup and delivery all work right now without one.",
-                  "Les comptes Place Afrique arrivent bientôt. La commande, la cueillette et la livraison fonctionnent déjà sans compte.",
-                )}
-              </p>
-            )}
+            {GOOGLE_SIGN_IN_ENABLED && <GoogleButton />}
+            <Link
+              to="/account/sign-up"
+              className="lift-btn press-tap bg-background py-3.5 text-center font-display text-xl uppercase leading-none focus-ppp"
+            >
+              {t("Create my Place Afrique account", "Créer mon compte Place Afrique")}
+            </Link>
+            <Link
+              to="/account/sign-in"
+              search={{ returnTo: "/account" }}
+              className="lift-btn press-tap border border-primary-foreground/40 py-3.5 text-center font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
+            >
+              {t("Sign in", "Se connecter")}
+            </Link>
             <Link
               to="/order"
               className="press-tap py-3 text-center text-sm font-bold uppercase tracking-widest text-primary-foreground underline underline-offset-4 focus-ppp"
@@ -113,21 +127,11 @@ export function SignedOutHero({ accountsAvailable }: { accountsAvailable: boolea
       </div>
 
       <section className="mt-2 flex items-start gap-3 border border-border bg-card p-5">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-        <p className="text-sm text-muted-foreground">
-          {t(
-            "Guest orders are verified by text message so your order stays yours. We never create an account for you, and we never add you to marketing without asking.",
-            "Les commandes sans compte sont vérifiées par texto pour rester les vôtres. Nous ne créons jamais de compte à votre place et ne vous abonnons jamais au marketing sans votre accord.",
-          )}
-        </p>
-      </section>
-
-      <section className="mt-2 flex items-start gap-3 border border-border bg-card p-5">
         <Gift className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <p className="text-sm text-muted-foreground">
           {t(
-            "Gift cards don't need an account either — buy and send one any time.",
-            "Les cartes-cadeaux ne nécessitent pas de compte — achetez-en une quand vous voulez.",
+            "Contact the restaurant about gift cards.",
+            "Joignez le restaurant au sujet des cartes-cadeaux.",
           )}{" "}
           <Link to="/gift-cards" className="text-accent underline focus-ppp">
             {t("Place Afrique gift cards", "Cartes-cadeaux Place Afrique")}

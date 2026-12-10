@@ -14,13 +14,12 @@ export const Route = createFileRoute("/rewards")({
       { title: "Place Afrique Rewards | Place Afrique" },
       {
         name: "description",
-        content:
-          "Learn about Place Afrique Rewards. The loyalty program is being prepared and points are not active yet. Browse the real Place Afrique menu and current offers.",
+        content: "Check the status of loyalty points at Place Afrique and browse the menu.",
       },
       { property: "og:title", content: "Place Afrique Rewards | Place Afrique" },
       {
         property: "og:description",
-        content: "Place Afrique Rewards is being prepared; points and sign-up are not active yet.",
+        content: "Information about loyalty points at Place Afrique.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/rewards") },
@@ -43,17 +42,13 @@ function RewardsPage() {
             Place Afrique Rewards
           </p>
           <h1 className="mt-3 font-display text-5xl uppercase leading-[0.9] sm:text-7xl">
-            {t(
-              "Rewards are on the way",
-              "Les récompenses s'en viennent",
-              "Las recompensas vienen pronto",
-            )}
+            {t("Loyalty points", "Points de fidélité", "Puntos de fidelidad")}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
             {t(
-              "Place Afrique's loyalty program is being prepared. Points are not being earned or tracked yet, and rewards registration is not available. We will explain the program here once it is ready.",
-              "Le programme de fidélité Place Afrique est en préparation. Aucun point n'est accumulé ni comptabilisé pour l'instant, et l'inscription aux récompenses n'est pas disponible. Nous présenterons le programme ici lorsqu'il sera prêt.",
-              "El programa de fidelidad Place Afrique está en preparación. Todavía no se acumulan ni registran puntos, y la inscripción no está disponible. Aquí explicaremos el programa cuando esté listo.",
+              "Place Afrique does not currently award loyalty points on this site.",
+              "Place Afrique n’accorde actuellement aucun point de fidélité sur ce site.",
+              "Place Afrique no otorga puntos de fidelidad en este sitio actualmente.",
             )}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
