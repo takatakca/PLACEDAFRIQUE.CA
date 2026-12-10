@@ -53,7 +53,7 @@ function LocationsPage() {
         <Section
           title={t("Montréal kitchens", "Cuisines à Montréal")}
           locations={openLocations}
-          badgeClass="border-primary text-primary"
+          badgeClass="border-primary text-accent"
         />
         <Section
           title={t("Coming soon", "Bientôt ouvert")}

@@ -72,7 +72,7 @@ export function LocationSheet() {
 
         <LocationGroup
           label={t("Our kitchens", "Nos cuisines")}
-          badgeClass="border-primary text-primary"
+          badgeClass="border-primary text-accent"
           locations={openLocations}
           selectedId={selected.id}
         />
