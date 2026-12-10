@@ -31,3 +31,12 @@ Matt doit **décider/vérifier** : (7) vérification des prix contre le menu ma�
 Tranché : domaine `placeafrique.on2go.ca` (2026-12-06). Paiement : LIVE seulement, aucun mode test ; l'« application Clover de test » mentionnée n'est pas utilisée.
 
 Analyse concurrent : `docs/ANALYSE-CONCURRENT-2026-12-09.md`.
+
+## Mise à jour 2026-12-10 (Taktak) — audit du site construit
+
+- **CI :** la tête `170944c` était rouge à cause de 3 erreurs prettier de mon renommage de domaine (corrigées dans le commit suivant). Le job PostgreSQL était vert.
+- **Audit (build node-server, 19 pages explorées depuis `/`) :** toutes répondent 200 ; aucune trace PPP, pppmtl, pizza, poutine, Hochelaga, « boisson » ni texte de remplissage dans le HTML rendu.
+- **Fuites corrigées :** retrait de `public/.well-known/assetlinks.json` (déclarait l'app Android PPP `com.pppmtl.montrealhub` sur le domaine de Place Afrique) et des pages `public/privacy.html` et `public/data-deletion.html` (textes de l'app MontrealHub / Quadro Holdings, pas de Place Afrique). Aucune politique de remplacement n'a été inventée.
+- **Nouveau blocage B12 — pages légales :** Place Afrique n'a ni politique de confidentialité ni conditions. Matt doit fournir ou approuver les textes (`/privacy`, `/terms` renvoient 404). Le point d'API mobile `mobile-api.server.ts` (app PPP, non offerte) référence encore `/privacy.html` et `/data-deletion.html` : sans effet tant qu'aucune app n'existe.
+- **Nouveau conflit C9 — horaires :** la fiche publique `on2go.ca/restaurants/place-afrique/` annonce NDG 16 h 30–3 h 15 et Saint-Léonard 9 h–23 h (relevé par la reprise du 2026-12-10), alors que la directive de Matt et le code disent 11 h–23 h. Le code suit la directive ; la fiche ON2GO est à corriger ou la directive à confirmer par Matt. Rien n'a été changé.
+- **Non vérifié :** la disponibilité HTTP réelle de `placeafrique.on2go.ca` (aucun déploiement, aucun accès depuis cet environnement).

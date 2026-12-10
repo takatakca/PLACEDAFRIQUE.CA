@@ -37,7 +37,8 @@ export interface BmoTokens {
 }
 
 const env = (k: string) => process.env[k]?.trim() || "";
-const siteUrl = () => (env("PUBLIC_SITE_URL") || "https://placeafrique.on2go.ca").replace(/\/+$/, "");
+const siteUrl = () =>
+  (env("PUBLIC_SITE_URL") || "https://placeafrique.on2go.ca").replace(/\/+$/, "");
 export const bmoRedirectUri = () => `${siteUrl()}/auth/bmo/callback`;
 
 function derivedKey(purpose: string): Buffer | null {
