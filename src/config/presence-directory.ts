@@ -14,6 +14,7 @@ import { NDG_LOCATION_ID, restaurantLocations } from "@/config/locations";
 export type PresenceCategory = "social" | "review" | "directory" | "ordering" | "legacy";
 export type PresenceStatus = "active" | "legacy" | "unverified";
 export type PresenceIconKey =
+  | "on2go"
   | "facebook"
   | "instagram"
   | "tiktok"
@@ -59,6 +60,15 @@ type Source = {
 
 /** Every record is derived from confirmed links only: no confirmed Place Afrique profile = no record. */
 const SOURCES: Source[] = [
+  {
+    id: "directory-on2go",
+    name: "ON2GO",
+    category: "directory",
+    url: "https://on2go.ca/restaurants/place-afrique/",
+    icon: "on2go",
+    en: "Place Afrique on ON2GO, with the menu and both Montréal kitchen addresses.",
+    fr: "La fiche Place Afrique sur ON2GO présente le menu et les adresses des deux cuisines montréalaises.",
+  },
   {
     id: "social-facebook-brand",
     name: "Facebook",

@@ -98,7 +98,15 @@ export function MenuItemImage({
   const markStatus = (next: MenuImageLoadStatus) => {
     setLoadState((previous) => markImageStatus(previous, src, next));
   };
-  const box = BOX[variant ?? size];
+  const layout = variant ?? size;
+  const box = BOX[layout];
+  const hasCloverSizes = Boolean(src?.match(/^\/menu\/clover\/[A-Z0-9]+-1200\.webp$/));
+  const imageSizes =
+    layout === "hero" || layout === "featured" || layout === "promo"
+      ? "(min-width: 1024px) 450px, 100vw"
+      : layout === "card"
+        ? "(min-width: 1024px) 20vw, 50vw"
+        : "128px";
 
   return (
     <div className={`relative shrink-0 overflow-hidden bg-[oklch(0.16_0_0)] ${box} ${className}`}>
@@ -108,6 +116,12 @@ export function MenuItemImage({
             if (el?.complete && el.naturalWidth > 0) markStatus("loaded");
           }}
           src={src}
+          srcSet={
+            hasCloverSizes
+              ? `${src.replace("-1200.webp", "-400.webp")} 400w, ${src} 1200w`
+              : undefined
+          }
+          sizes={hasCloverSizes ? imageSizes : undefined}
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}

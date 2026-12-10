@@ -115,22 +115,6 @@ function PPPOwnFooter() {
               </Link>
             )}
 
-            <form
-              className="mt-6 flex max-w-sm border border-border"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <input
-                type="email"
-                required
-                placeholder={t("Get our offers", "Recevez nos offres", "Recibe nuestras ofertas")}
-                aria-label={t("Email address", "Adresse courriel", "Correo electrónico")}
-                className="w-full bg-secondary px-3 py-3 text-sm outline-none placeholder:text-muted-foreground"
-              />
-              <button className="bg-primary px-5 text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp">
-                {t("Subscribe", "S'abonner", "Suscribirse")}
-              </button>
-            </form>
-
             <ul className="mt-6 flex flex-wrap gap-2">
               {pppSocials
                 .filter((s) => Object.values(social).includes(s.href))
@@ -272,9 +256,7 @@ function PPPOwnFooter() {
             {location.neighborhood} · Montréal
           </span>
         </div>
-        <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-foreground/8 lg:text-[13vw]">
-          Place Afrique
-        </p>
+
         <div className="mt-4 flex justify-start">
           <LanguageSwitcher variant="compact" />
         </div>

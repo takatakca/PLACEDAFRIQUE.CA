@@ -10,20 +10,21 @@ import { track } from "@/lib/analytics";
 import { business } from "@/config/business";
 import { usePointerDepth } from "@/components/motion/reveal";
 
-const cravings = [
-  { en: "Poutine", fr: "Poutine" },
-  { en: "Chicken", fr: "Poulet" },
-  { en: "Pizza", fr: "Pizza" },
-  { en: "Shawarma", fr: "Shawarma" },
-  { en: "Burger", fr: "Burger" },
-  { en: "Combos", fr: "Combos" },
-];
+import { useBrand } from "@/context/brand";
+import { brandSearchSuggestions, itemForClover } from "@/lib/brand/facts";
 
 export function Hero() {
   const { lang, mode, setMode, openSearch, openLocationSheet, locationId, t } = usePPP();
   const location = useSelectedLocation();
   const { containerRef, layer } = usePointerDepth(14);
-  const showcase = menuRepository.getPopularItems(locationId, 3);
+  const brand = useBrand();
+  const showcase = brand.heroItems
+    .map(itemForClover)
+    .filter(
+      (item) =>
+        item != null && item.isAvailable && (!locationId || item.locationIds.includes(locationId)),
+    );
+  const suggestions = brandSearchSuggestions(brand, locationId);
   const topDeal = getDiscountedItems(locationId, 1)[0];
   const itemCount = menuRepository.getItems(locationId).length;
   const [starA, starB, starC] = showcase;
@@ -163,16 +164,16 @@ export function Hero() {
               </button>
 
               <div className="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto">
-                {cravings.map((c) => (
+                {suggestions.map((item) => (
                   <button
-                    key={c.en}
+                    key={item.id}
                     onClick={() => {
-                      track("quick_craving_selected", { craving: c.en });
-                      openSearch(lang === "fr" ? c.fr : c.en);
+                      track("quick_craving_selected", { craving: item.id });
+                      openSearch(localizedName(item, lang));
                     }}
                     className="shrink-0 border border-border px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-ppp"
                   >
-                    {lang === "fr" ? c.fr : c.en}
+                    {localizedName(item, lang)}
                   </button>
                 ))}
               </div>

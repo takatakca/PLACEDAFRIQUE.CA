@@ -99,7 +99,7 @@ function brandView(brand: Brand, origin: string) {
     url: `https://${brand.domain}`,
     icon: brand.icon,
     // Place Afrique keeps its own artwork; the other brands use their text-logo mark (the same SVG the website shows).
-    logo: null, // no logo file supplied yet (docs/BLOCKERS.md)
+    logo: abs(origin, "/brand/place-afrique.png"),
     markSvg: brand.id === "placeafrique" ? null : brandMarkSvg(brand),
     colors: {
       primary: brand.primary || "#d61f1f",

@@ -21,7 +21,6 @@ import { WhatPeopleSay } from "@/components/home/what-people-say";
 import { NeedHelp } from "@/components/home/need-help";
 import { LocationsSection } from "@/components/home/locations-section";
 import { LocationStrip } from "@/components/home/location-strip";
-import { StoryBand } from "@/components/home/story-band";
 import { PromoTicker } from "@/components/marketing/promo-ticker";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
@@ -46,17 +45,18 @@ function pppHomeHead() {
       {
         name: "description",
         content:
-          "Commandez en ramassage ou en livraison chez Place Afrique : samoussas, pâtés jamaïcains, empanadas et assiettes de brochettes. NDG (6280 Somerled) et Saint-Léonard (5839 Jean-Talon E). 450-999-4999.",
+          "Découvrez le menu de Place Afrique : samoussas, pâtés jamaïcains, empanadas et assiettes de brochettes. NDG (6280 Somerled) et Saint-Léonard (5839 Jean-Talon E). 450-999-4999.",
       },
       { property: "og:title", content: "Place Afrique | Samoussas · Brochettes · Empanadas" },
       {
         property: "og:description",
-        content:
-          "Samoussas, pâtés jamaïcains, empanadas et brochettes — NDG et Saint-Léonard. Ramassage ou livraison.",
+        content: "Menu, adresses et coordonnées de Place Afrique à NDG et à Saint-Léonard.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonicalUrl("/") },
+      { property: "og:image", content: canonicalUrl("/menu/clover/RGHG7YHPHPY1A-1200.webp") },
+      { property: "og:image:alt", content: "Samoussas de Place Afrique" },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/") }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd()) }],
@@ -85,7 +85,6 @@ function PPPIndex() {
         <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />
-        <StoryBand />
         <WhatPeopleSay />
         <FreshFromPPP />
         <NeedHelp />

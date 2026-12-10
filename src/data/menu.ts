@@ -1,13 +1,3 @@
-import foodPizza from "@/assets/food-pizza.jpg";
-import foodChicken from "@/assets/food-chicken.jpg";
-import foodPoutine from "@/assets/food-poutine.jpg";
-import foodPita from "@/assets/food-pita.jpg";
-import foodBurger from "@/assets/food-burger.jpg";
-import foodDessert from "@/assets/food-dessert.jpg";
-import comboPita from "@/assets/combo-pita.jpg";
-import comboBurger from "@/assets/combo-burger.jpg";
-import menuRotisserie from "@/assets/menu-rotisserie.jpg";
-
 import { BRANDS } from "@/config/brands";
 import { cloverItemMap } from "@/config/clover-item-map";
 import { business } from "@/config/business";
@@ -135,12 +125,6 @@ const wholeCatalogue =
 const brandItems = wholeCatalogue
   ? generatedItems
   : generatedItems.filter((item) => brandSiteIds.has(item.id));
-const brandCategoryIds = new Set(brandItems.map((item) => item.categoryId));
-
-export const categories: MenuCategory[] = generatedCategories
-  .filter((c) => brandCategoryIds.has(c.id))
-  .map((c) => ({ ...c }));
-
 /**
  * 175 published NDG items across 17 categories, generated from the restaurant's
  * live ordering menu. Facts (names, prices, promos, option groups) are real;
@@ -164,53 +148,14 @@ export const menuItems: MenuItem[] = brandItems.map((generated) => {
   };
 });
 
-/** Offer cards show the real Clover price and photo of the item they promote. */
-function fromItem(itemId: string, fallbackImage: string) {
-  const item = menuItems.find((i) => i.id === itemId);
-  return { price: item?.price ?? null, image: item?.image ?? fallbackImage };
-}
+// Category tiles use a dish from their own menu and the same photo as the product card.
+export const categories: MenuCategory[] = generatedCategories.flatMap((category) => {
+  const dish = menuItems.find((item) => item.categoryId === category.id);
+  return dish ? [{ ...category, image: dish.image }] : [];
+});
 
-export const offers: Offer[] = [
-  {
-    id: "off-3mcx",
-    titleEn: "3 pc chicken + fries + coleslaw + Pepsi",
-    titleFr: "3 MCX poulet + frites + salade de chou + Pepsi",
-    descriptionEn: "The 3-piece fried chicken combo: fries, sauce, coleslaw and a Pepsi.",
-    descriptionFr: "Le combo poulet frit 3 morceaux : frites, sauce, salade de chou et Pepsi.",
-    ...fromItem("3-mcx-frites-sauce-salade-de-chou-pepsi", foodChicken),
-    compareAtPrice: null,
-    locationIds: [NDG],
-    modes: ["pickup", "delivery"],
-    startsAt: null,
-    endsAt: null,
-  },
-  {
-    id: "off-4mcx",
-    titleEn: "4 pc chicken + fries + coleslaw + Pepsi",
-    titleFr: "4 MCX poulet + frites + salade de chou + Pepsi",
-    descriptionEn: "The 4-piece fried chicken combo: fries, sauce, coleslaw and a Pepsi.",
-    descriptionFr: "Le combo poulet frit 4 morceaux : frites, sauce, salade de chou et Pepsi.",
-    ...fromItem("4-mcx-frites-sauce-salade-de-chou-pepsi", foodChicken),
-    compareAtPrice: null,
-    locationIds: [NDG],
-    modes: ["pickup", "delivery"],
-    startsAt: null,
-    endsAt: null,
-  },
-  {
-    id: "off-poutine",
-    titleEn: "Classic Poutine",
-    titleFr: "Poutine classique",
-    descriptionEn: "Fries, cheese curds and gravy — mini to large.",
-    descriptionFr: "Frites, fromage en grains et sauce — mini à grande.",
-    ...fromItem("poutine-classique", foodPoutine),
-    compareAtPrice: null,
-    locationIds: [NDG],
-    modes: ["pickup", "delivery"],
-    startsAt: null,
-    endsAt: null,
-  },
-];
+// Promotions require approved Place Afrique items and terms.
+export const offers: Offer[] = [];
 
 export const locations: Location[] = [
   {
@@ -223,7 +168,7 @@ export const locations: Location[] = [
     postalCode: business.address.postalCode,
     phone: business.phone.display,
     hours: null,
-    services: ["Pickup", "Delivery", "Live music", "Sports", "Wi-Fi"],
+    services: business.serviceOptions.map((option) => option.en),
     channels: [
       { id: "direct", label: "Place Afrique Direct", kind: "direct" },
       { id: "ubereats", label: "Uber Eats", kind: "marketplace" },

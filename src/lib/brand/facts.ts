@@ -36,6 +36,15 @@ export function brandItems(brand: Brand): MenuItem[] {
     .filter((i): i is MenuItem => i !== null);
 }
 
+/** Shortcuts use the brand's first menu section and only dishes offered at the selected kitchen. */
+export function brandSearchSuggestions(brand: Brand, locationId: string | null): MenuItem[] {
+  const section = brand.menu[0];
+  if (!section) return [];
+  return menuRepository
+    .getItems(locationId)
+    .filter((item) => section.items.includes(item.cloverItemId ?? ""));
+}
+
 export function kitchenAddress(k: Kitchen): string {
   return `${k.street}, ${k.city}, ${k.region} ${k.postalCode}`;
 }

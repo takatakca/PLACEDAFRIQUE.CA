@@ -15,6 +15,8 @@ export function FreshFromPPP() {
 
   const socials = pppSocials.filter((s) => Object.values(social).includes(s.href));
 
+  if (!posts.length && !socials.length) return null;
+
   return (
     <section className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
       <Reveal className="flex flex-wrap items-end justify-between gap-4">

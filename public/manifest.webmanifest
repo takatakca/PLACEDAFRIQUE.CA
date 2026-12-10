@@ -13,6 +13,7 @@
     "food",
     "shopping"
   ],
+  "icons": [{"src":"/brand/place-afrique.png","sizes":"225x225","type":"image/png","purpose":"any"}],
   "shortcuts": [
     {
       "name": "Order now",

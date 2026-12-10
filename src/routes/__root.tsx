@@ -151,14 +151,14 @@ function pppHead() {
       {
         name: "description",
         content:
-          "Commandez chez Place Afrique (NDG et Saint-Léonard) en ramassage ou en livraison : samoussas, pâtés jamaïcains, empanadas et assiettes de brochettes. 450-999-4999.",
+          "Découvrez les samoussas, pâtés jamaïcains, empanadas et assiettes de brochettes de Place Afrique à NDG et à Saint-Léonard.",
       },
       { name: "author", content: "Place Afrique" },
       { property: "og:title", content: "Place Afrique | Samoussas, brochettes et empanadas" },
       {
         property: "og:description",
         content:
-          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn Place Afrique Rewards.",
+          "Samoussas, pâtés jamaïcains, empanadas et brochettes à Notre-Dame-de-Grâce et à Saint-Léonard, Montréal.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -178,6 +178,8 @@ function pppHead() {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", type: "image/png", href: "/brand/place-afrique.png" },
+      { rel: "apple-touch-icon", href: "/brand/place-afrique.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   };

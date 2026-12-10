@@ -9,7 +9,6 @@ import {
   Tv,
   Wifi,
 } from "lucide-react";
-import storefront from "@/assets/storefront-night.jpg";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { business } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
@@ -46,26 +45,17 @@ export function LocationsSection() {
       <div className="mx-auto grid max-w-[110rem] gap-0 lg:grid-cols-[1.1fr_0.9fr]">
         {/* Store visual + map */}
         <Reveal className="relative">
-          <div className="relative h-56 overflow-hidden lg:h-[22rem]">
-            <img
-              src={storefront}
-              alt={t(
-                "Place Afrique on Avenue Somerled in Notre-Dame-de-Grâce at night",
-                "Place Afrique sur l'avenue Somerled à Notre-Dame-de-Grâce, le soir",
-              )}
-              loading="lazy"
-              className="ken-burns h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/25 to-transparent" />
-            <p className="absolute bottom-3 left-4 font-display text-4xl uppercase leading-[0.85] lg:text-6xl">
-              {t("Your Place Afrique", "Votre Place Afrique")}
-              <span className="block text-flame">{store.neighborhood}</span>
-            </p>
+          <div className="flex items-center gap-4 p-5 lg:p-8">
+            <img src="/brand/place-afrique.png" alt="" width={88} height={88} />
+            <p className="font-display text-4xl uppercase leading-tight">{store.neighborhood}</p>
           </div>
           {google.embedUrl && (
             <div className="relative hidden border-t border-border lg:block">
               <iframe
-                title={t("Map to Place Afrique NDG", "Carte vers Place Afrique NDG")}
+                title={t(
+                  `Map to Place Afrique · ${store.neighborhood}`,
+                  `Carte de Place Afrique · ${store.neighborhood}`,
+                )}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -210,7 +200,10 @@ export function LocationsSection() {
                 {t("Show map", "Voir la carte")}
               </summary>
               <iframe
-                title={t("Map to Place Afrique NDG", "Carte vers Place Afrique NDG")}
+                title={t(
+                  `Map to Place Afrique · ${store.neighborhood}`,
+                  `Carte de Place Afrique · ${store.neighborhood}`,
+                )}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

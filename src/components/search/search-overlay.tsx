@@ -7,14 +7,8 @@ import { categories } from "@/data/menu";
 import { highlightParts, localizedDescription, localizedName, searchMenu } from "@/lib/search";
 import { track } from "@/lib/analytics";
 
-const CRAVINGS: Array<{ en: string; fr: string }> = [
-  { en: "poutine", fr: "poutine" },
-  { en: "chicken", fr: "poulet" },
-  { en: "pizza", fr: "pizza" },
-  { en: "burger", fr: "burger" },
-  { en: "shawarma", fr: "shawarma" },
-  { en: "combo under $16", fr: "combo à moins de 16 $" },
-];
+import { useBrand } from "@/context/brand";
+import { brandSearchSuggestions } from "@/lib/brand/facts";
 
 function Highlighted({ label, terms }: { label: string; terms: string[] }) {
   return (
@@ -44,6 +38,8 @@ export function SearchOverlay() {
     clearRecentSearches,
     t,
   } = usePPP();
+  const brand = useBrand();
+  const suggestions = brandSearchSuggestions(brand, locationId);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -182,14 +178,14 @@ export function SearchOverlay() {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          {CRAVINGS.map((c) => {
-            const label = lang === "fr" ? c.fr : c.en;
+          {suggestions.map((item) => {
+            const label = localizedName(item, lang);
             return (
               <button
-                key={c.en}
+                key={item.id}
                 onClick={() => {
                   setQuery(label);
-                  track("quick_craving_selected", { craving: c.en });
+                  track("quick_craving_selected", { craving: item.id });
                 }}
                 className="border border border-border bg-card px-4 py-2 text-sm font-semibold capitalize transition-colors hover:border-primary focus-ppp"
               >

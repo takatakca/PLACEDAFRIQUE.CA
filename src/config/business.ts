@@ -65,7 +65,7 @@ export const business = {
   /** Brand mailbox (COMPANY-INFORMATION.md). */
   email: "placeafrique.ca@gmail.com",
 
-  /** The domain is not bought yet (owner payment). The address is the one in COMPANY-INFORMATION.md. */
+  /** Official subdomain approved on 2026-12-06. */
   website: "https://placeafrique.on2go.ca/",
 
   /** Google Business identifiers: none confirmed for Place Afrique. Never copy another listing's ids. */
@@ -135,6 +135,7 @@ export function businessJsonLd() {
     name: business.displayName,
     url: business.website,
     telephone: business.phone.e164,
+    logo: new URL("/brand/place-afrique.png", business.website).href,
     priceRange: business.googleProfile.priceRange ?? undefined,
     servesCuisine: ["Grill", "Snacks", "African", "Caribbean"],
     address: {

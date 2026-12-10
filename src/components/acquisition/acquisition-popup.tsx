@@ -9,14 +9,13 @@ import { GOOGLE_SIGN_IN_ENABLED } from "@/config/auth-flags";
 import { GoogleButton } from "@/components/auth/google-button";
 import { track } from "@/lib/analytics";
 import { useAcquisitionPopup } from "./use-acquisition-popup";
-import popupFood from "@/assets/menu-rotisserie.jpg";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
  * The single Place Afrique acquisition experience: language first (only when the customer
  * has never chosen one), then the join stage. No coupon, no reward promise, no
- * fake account creation — email simply carries into the real sign-up route.
+ * duplicate email collection — account details are entered on the account route.
  */
 export function AcquisitionPopup() {
   const { open, dismiss, returning } = useAcquisitionPopup();
@@ -27,10 +26,6 @@ export function AcquisitionPopup() {
   const [step, setStep] = useState<"language" | "account">(
     preferredLanguage ? "account" : "language",
   );
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-
   useEffect(() => {
     if (open)
       track("acquisition_popup_shown", { step: preferredLanguage ? "account" : "language" });
@@ -72,17 +67,6 @@ export function AcquisitionPopup() {
     { icon: Star, label: tr("popup.benefitMembership") },
   ];
 
-  const submitEmail = () => {
-    if (!EMAIL_RE.test(email.trim())) {
-      setError(true);
-      return;
-    }
-    setSubmitting(true);
-    track("acquisition_email_started");
-    dismiss();
-    void navigate({ to: "/account/sign-up" });
-  };
-
   return (
     <div
       className="dim-in fixed inset-0 z-[95] flex items-end justify-center bg-background/85 backdrop-blur-sm sm:items-center sm:p-4"
@@ -100,8 +84,10 @@ export function AcquisitionPopup() {
         {/* Food panel — real Place Afrique catalog photography, cropped and vignetted */}
         <div className="relative h-[180px] shrink-0 overflow-hidden sm:h-auto sm:w-[44%]">
           <img
-            src={popupFood}
-            alt="Place Afrique rotisserie plate"
+            src="/menu/clover/D74FME072WNFE-400.webp"
+            srcSet="/menu/clover/D74FME072WNFE-400.webp 400w, /menu/clover/D74FME072WNFE-1200.webp 1200w"
+            sizes="(min-width: 640px) 440px, 100vw"
+            alt=""
             className="image-in h-full w-full object-cover object-center"
             loading="lazy"
             decoding="async"
@@ -200,45 +186,11 @@ export function AcquisitionPopup() {
                 </div>
               )}
 
-              <label
-                htmlFor="ppp-welcome-email"
-                className="mt-5 block text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground"
-              >
-                {tr("popup.emailAddress")}
-              </label>
-              <input
-                id="ppp-welcome-email"
-                type="email"
-                autoComplete="email"
-                inputMode="email"
-                placeholder={tr("popup.emailPlaceholder")}
-                value={email}
-                aria-invalid={error}
-                aria-describedby={error ? "ppp-welcome-email-error" : undefined}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (error) setError(false);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") submitEmail();
-                }}
-                className={`mt-1.5 w-full border bg-background px-4 py-3.5 text-base transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus-ppp ${
-                  error ? "border-destructive" : "border-border"
-                }`}
-              />
-              {error && (
-                <p
-                  id="ppp-welcome-email-error"
-                  role="alert"
-                  className="mt-1.5 text-xs text-destructive"
-                >
-                  {tr("auth.invalidEmail")}
-                </p>
-              )}
-
               <button
-                onClick={submitEmail}
-                disabled={submitting}
+                onClick={() => {
+                  dismiss();
+                  void navigate({ to: returning ? "/account/sign-in" : "/account/sign-up" });
+                }}
                 className="lift-btn press-tap mt-3 w-full bg-primary py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp disabled:opacity-70"
               >
                 {tr("popup.continue")}

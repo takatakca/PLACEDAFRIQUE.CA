@@ -29,14 +29,13 @@ export function LocationStrip() {
     <section id="locations-strip" className="border-y border-border bg-secondary/40">
       <div className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
         <Reveal>
-          <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-            {t("Place Afrique is growing", "Place Afrique est en croissance")}
-          </p>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.85] sm:text-6xl">
             {openLocations.length} {t("locations open", "emplacements ouverts")}
-            <span className="block text-flame">
-              {comingSoonLocations.length} {t("more on the way", "de plus en préparation")}
-            </span>
+            {comingSoonLocations.length > 0 && (
+              <span className="block text-flame">
+                {comingSoonLocations.length} {t("more on the way", "de plus en préparation")}
+              </span>
+            )}
           </h2>
         </Reveal>
 
@@ -57,12 +56,6 @@ export function LocationStrip() {
             {t("All locations", "Tous les emplacements")}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
-          <a
-            href="#franchise"
-            className="inline-flex items-center gap-2 border border-border px-6 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
-          >
-            {t("Bring Place Afrique to your city", "Amenez Place Afrique dans votre ville")}
-          </a>
         </Reveal>
       </div>
     </section>
@@ -90,7 +83,7 @@ function LocationCard({ loc }: { loc: RestaurantLocation }) {
         <span
           className={`shrink-0 border px-2 py-1 text-[0.55rem] font-bold uppercase tracking-widest ${
             isOpen
-              ? "border-primary text-primary"
+              ? "border-primary text-accent"
               : isComingSoon
                 ? "border-accent text-accent"
                 : "border-border text-muted-foreground"
