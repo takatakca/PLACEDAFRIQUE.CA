@@ -45,7 +45,7 @@ function ConnectPage() {
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
-        <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
+        <h1 className="font-display text-[clamp(1.875rem,9vw,3rem)] uppercase leading-none sm:text-7xl">
           {t("Find Place Afrique", "Trouver Place Afrique")}{" "}
           <span className="text-flame">{t("online", "en ligne")}</span>
         </h1>

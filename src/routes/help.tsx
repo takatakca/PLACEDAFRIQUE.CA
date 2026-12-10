@@ -98,7 +98,7 @@ function HelpPage() {
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
             Place Afrique
           </p>
-          <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-foreground sm:text-7xl">
+          <h1 className="mt-2 font-display text-[clamp(1.875rem,9vw,3rem)] uppercase leading-none text-foreground sm:text-7xl">
             {tr("help.title")}
           </h1>
           <p className="mt-3 max-w-xl text-sm text-foreground">{tr("help.subtitle")}</p>

@@ -86,7 +86,7 @@ function LocationDetailPage() {
 
         <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
+            <h1 className="font-display text-[clamp(1.875rem,9vw,3rem)] uppercase leading-none sm:text-7xl">
               {loc.neighborhood}
             </h1>
             <p className="mt-1 font-display text-lg uppercase tracking-[0.2em] text-accent">

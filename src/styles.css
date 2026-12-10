@@ -169,6 +169,12 @@
     font-family: var(--font-body);
   }
 
+  /* Long neighbourhood names and French headings must fit even before the display font loads. */
+  main :is(h1, h2, h3),
+  [role="dialog"] .font-display {
+    overflow-wrap: anywhere;
+  }
+
   h1,
   h2,
   h3,

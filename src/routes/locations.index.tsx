@@ -40,8 +40,8 @@ function LocationsPage() {
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
-        <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Our locations", "Nos emplacements")}
+        <h1 className="font-display text-[clamp(1.875rem,9vw,3rem)] uppercase leading-none sm:text-7xl">
+          {t("Our locations", "Nos adresses")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
@@ -90,10 +90,10 @@ function Section({
   return (
     <section className="mt-10">
       <h2 className="font-display text-2xl uppercase leading-none">{title}</h2>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {locations.map((l) => (
-          <li key={l.id} className="border border-border bg-card p-4">
-            <div className="flex items-start justify-between gap-2">
+          <li key={l.id} className="min-w-0 border border-border bg-card p-4">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <p className="font-display text-xl uppercase leading-tight">{l.neighborhood}</p>
               <span
                 className={`shrink-0 border px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest ${badgeClass}`}
