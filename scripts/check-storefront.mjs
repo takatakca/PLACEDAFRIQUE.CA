@@ -262,16 +262,14 @@ try {
         const checkout = page.locator("main").filter({
           has: page.getByRole("heading", { name: /Order by phone|Commander par téléphone/i }),
         });
-        await page.waitForFunction(
-          () => /Online ordering is unavailable|La commande en ligne est indisponible|We couldn’t check online ordering|Impossible de vérifier la commande en ligne/i.test(document.querySelector("main")?.innerText ?? ""),
-          { timeout: 12000 },
-        );
-        assert.equal(await page.locator('main a[href="tel:+14509994999"]').count(), 1);
-        const summary = await page.locator("main").innerText();
-        assert.match(
-          summary,
-          /Online ordering is unavailable|La commande en ligne est indisponible/i,
-        );
+        const unavailable = /Online ordering is unavailable|La commande en ligne est indisponible/i;
+        await checkout
+          .getByRole("status")
+          .filter({ hasText: unavailable })
+          .waitFor({ state: "visible", timeout: 12000 });
+        assert.equal(await checkout.locator('a[href="tel:+14509994999"]').count(), 1);
+        const summary = await checkout.innerText();
+        assert.match(summary, unavailable);
         assert.match(summary, /ginger ale|gingembre/i);
         assert.equal(await page.locator("main input, main textarea, main form").count(), 0);
         assert.equal(
