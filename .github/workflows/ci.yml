@@ -134,3 +134,49 @@ jobs:
         run: docker build --build-arg SOURCE_COMMIT="$GITHUB_SHA" -t place-afrique:ci .
       - name: Verify the image on loopback with a read-only filesystem
         run: docker run --rm --network=none --read-only place-afrique:ci node scripts/check-container.mjs "$GITHUB_SHA"
+      - name: Verify the native command, Docker health and proxy-facing port
+        shell: bash
+        run: |
+          set -euo pipefail
+          network="pa-ci-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker network create --internal "$network" >/dev/null
+          container=""
+          cleanup() {
+            if [[ -n "$container" ]]; then docker rm -f "$container" >/dev/null || true; fi
+            docker network rm "$network" >/dev/null || true
+          }
+          trap cleanup EXIT
+          # No env file, host port or command override. Start exactly as the image declares.
+          container=$(docker run -d --read-only --network "$network" --network-alias storefront place-afrique:ci)
+          test "$(docker inspect -f '{{ index .Config.Labels "org.opencontainers.image.revision" }}' "$container")" = "$GITHUB_SHA"
+          deadline=$((SECONDS + 90))
+          until [[ "$(docker inspect -f '{{.State.Health.Status}}' "$container")" == healthy ]]; do
+            if [[ "$(docker inspect -f '{{.State.Running}}' "$container")" != true || $SECONDS -ge $deadline ]]; then
+              docker logs --tail 50 "$container"
+              docker inspect -f '{{json .State.Health}}' "$container"
+              exit 1
+            fi
+            sleep 2
+          done
+          # A loopback-only server could be healthy but unreachable by the reverse proxy.
+          docker run --rm -i --read-only --network "$network" place-afrique:ci node --input-type=module - "$GITHUB_SHA" <<'NODE'
+          import assert from "node:assert/strict";
+          const base = "http://storefront:3000";
+          const options = {
+            headers: { "x-forwarded-host": "placeafrique.on2go.ca", "x-forwarded-proto": "https" },
+            redirect: "error",
+          };
+          for (const route of ["/healthz", "/", "/menu", "/order", "/robots.txt", "/sitemap.xml"]) {
+            const response = await fetch(base + route, { ...options, signal: AbortSignal.timeout(5000) });
+            assert.equal(response.status, 200, route);
+            if (route === "/healthz") {
+              const release = await response.json();
+              assert.equal(release.status, "ok");
+              assert.equal(release.service, "place-afrique");
+              assert.equal(release.commit, process.argv[2]);
+            } else {
+              assert.ok((await response.text()).trim(), route);
+            }
+            console.log("PASS internal network", route, response.status);
+          }
+          NODE
