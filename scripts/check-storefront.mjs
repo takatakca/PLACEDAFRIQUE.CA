@@ -35,15 +35,23 @@ try {
       const context = await browser.newContext({
         viewport: { width, height: 900 },
         locale: lang + "-CA",
+        storageState: {
+          cookies: [],
+          origins: [
+            {
+              origin,
+              localStorage: [
+                {
+                  name: "ppp.session.v1",
+                  value: JSON.stringify({ lang, preferredLanguage: lang }),
+                },
+              ],
+            },
+          ],
+        },
         reducedMotion: "reduce",
         serviceWorkers: "block",
       });
-      await context.addInitScript((language) => {
-        localStorage.setItem(
-          "ppp.session.v1",
-          JSON.stringify({ lang: language, preferredLanguage: language }),
-        );
-      }, lang);
       // Exercise the built app without calling a merchant, map, identity or messaging service.
       await context.route("**/*", (route) => {
         const request = route.request();
