@@ -258,9 +258,13 @@ try {
           .getByRole("button", { name: /^(Continue|Continuer)$/i })
           .click({ timeout: 5000 });
         await page.waitForURL(origin + "/checkout", { timeout: 5000 });
-        const call = page.locator('main a[href="tel:+14509994999"]');
-        await call.waitFor({ state: "visible", timeout: 9000 });
-        const summary = await page.locator("main").innerText();
+        // A telephone link is also visible on the previous route during client navigation.
+        const checkout = page.locator("main").filter({
+          has: page.getByRole("heading", { name: /Order by phone|Commander par téléphone/i }),
+        });
+        await checkout.getByRole("status").waitFor({ state: "visible", timeout: 9000 });
+        assert.equal(await checkout.locator('a[href="tel:+14509994999"]').count(), 1);
+        const summary = await checkout.innerText();
         assert.match(
           summary,
           /Online ordering is unavailable|La commande en ligne est indisponible/i,
