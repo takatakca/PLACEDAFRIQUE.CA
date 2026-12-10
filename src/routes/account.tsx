@@ -19,11 +19,10 @@ export const Route = createFileRoute("/account")({
       { name: "robots", content: "noindex" },
       {
         name: "description",
-        content:
-          "Your Place Afrique NDG account: recent orders, rewards points, favourites and gift cards.",
+        content: "Check account availability and find the menu or contact Place Afrique.",
       },
       { property: "og:title", content: "My Place Afrique Account" },
-      { property: "og:description", content: "Recent orders, rewards, favourites and gift cards." },
+      { property: "og:description", content: "Account information and help from Place Afrique." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/account") },
       { name: "twitter:card", content: "summary" },

@@ -1,3 +1,6 @@
+import { LocationSheet } from "@/components/layout/location-sheet";
+import { OrderSheet } from "@/components/layout/order-sheet";
+import { SearchOverlay } from "@/components/search/search-overlay";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
@@ -12,6 +15,9 @@ function OrdersLayout() {
       <PPPHeader />
       <Outlet />
       <PPPFooter />
+      <LocationSheet />
+      <OrderSheet />
+      <SearchOverlay />
     </div>
   );
 }

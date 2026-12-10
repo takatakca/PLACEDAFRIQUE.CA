@@ -10,7 +10,6 @@ import { ItemSheet } from "@/components/order/item-sheet";
 import { CartPanel } from "@/components/order/cart-panel";
 import { AllCategoriesSheet } from "@/components/order/all-categories-sheet";
 import { MenuImage } from "@/components/menu/menu-item-image";
-import { DeliveryAddressSheet } from "@/components/order/delivery-address-sheet";
 import { usePPP, useSelectedLocation } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { cartTotals } from "@/lib/cart";
@@ -39,7 +38,7 @@ export const Route = createFileRoute("/order")({
       {
         property: "og:description",
         content:
-          "Search the Place Afrique NDG menu by text or voice, build your order and continue by phone or app.",
+          "Search the Place Afrique NDG menu, choose your dishes and call the kitchen for pickup or delivery details.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/order") },
@@ -61,8 +60,6 @@ function OrderPage() {
   const [filter, setFilter] = useState<"all" | "popular" | "deals">("all");
   const [selected, setSelected] = useState<MenuItem | null>(null);
   const [allCategoriesOpen, setAllCategoriesOpen] = useState(false);
-  const [addressOpen, setAddressOpen] = useState(false);
-  const [deliveryAddress, setDeliveryAddress] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const totals = cartTotals(cart);
 
@@ -90,15 +87,22 @@ function OrderPage() {
   const voiceUnavailable =
     voice.status === "denied" || voice.status === "unsupported" || voice.status === "error";
 
-  const results = useMemo(() => {
+  const filteredMenu = useMemo(() => {
     const base =
       query.trim().length > 0
         ? menuRepository.search({ query, language: lang, locationId }).items
         : menuRepository.getItemsInCategory(activeCategory, locationId);
-    if (filter === "popular") return base.filter((i) => i.badges.includes("popular"));
-    if (filter === "deals") return base.filter((i) => i.compareAtPrice != null);
     return base;
-  }, [query, lang, locationId, activeCategory, filter]);
+  }, [query, lang, locationId, activeCategory]);
+  const hasPopular = filteredMenu.some((item) => item.badges.includes("popular"));
+  const hasDeals = filteredMenu.some((item) => item.compareAtPrice != null);
+  const currentFilter =
+    (filter === "popular" && hasPopular) || (filter === "deals" && hasDeals) ? filter : "all";
+  const results = filteredMenu.filter(
+    (item) =>
+      currentFilter === "all" ||
+      (currentFilter === "popular" ? item.badges.includes("popular") : item.compareAtPrice != null),
+  );
 
   const activeName = categories.find((c) => c.id === activeCategory);
   const popular = useMemo(() => menuRepository.getPopularItems(locationId, 10), [locationId]);
@@ -120,7 +124,6 @@ function OrderPage() {
                   key={m}
                   onClick={() => {
                     setMode(m);
-                    if (m === "delivery") setAddressOpen(true);
                   }}
                   aria-pressed={mode === m}
                   className={`press-tap inline-flex items-center justify-center gap-2 py-2 text-[0.65rem] font-bold uppercase tracking-widest transition-colors focus-ppp ${
@@ -195,14 +198,12 @@ function OrderPage() {
           )}
 
           {mode === "delivery" && (
-            <button
-              onClick={() => setAddressOpen(true)}
-              className="mt-1.5 block w-full truncate border border-dashed border-border px-3 py-1.5 text-left text-[0.62rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
-            >
-              {deliveryAddress
-                ? `${t("Delivering to", "Livraison à")} · ${deliveryAddress}`
-                : t("Add a delivery address", "Ajouter une adresse de livraison")}
-            </button>
+            <p role="status" className="mt-2 text-xs text-muted-foreground">
+              {t(
+                "Enter your delivery address at checkout to check availability.",
+                "Entrez votre adresse à la caisse pour vérifier la disponibilité de la livraison.",
+              )}
+            </p>
           )}
 
           {/* Sticky category rail */}
@@ -284,29 +285,35 @@ function OrderPage() {
           </p>
         </div>
 
-        <div className="mt-2 flex gap-1.5">
-          {(
-            [
-              ["all", t("All", "Tout")],
-              ["popular", t("Most ordered", "Plus commandés")],
-              ["deals", t("On sale", "En rabais")],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              onClick={() => setFilter(id)}
-              aria-pressed={filter === id}
-              className={`border px-3 py-1.5 text-[0.6rem] font-bold uppercase tracking-widest transition-colors focus-ppp ${
-                filter === id
-                  ? "border-accent text-accent"
-                  : "border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {label}
-            </button>
+        {hasPopular ||
+          (hasDeals && (
+            <>
+              <div className="mt-2 flex gap-1.5">
+                {(
+                  [
+                    ["all", t("All", "Tout")],
+                    ["popular", t("Most ordered", "Plus commandés")],
+                    ["deals", t("On sale", "En rabais")],
+                  ] as const
+                )
+                  .filter(([id]) => id === "all" || (id === "popular" ? hasPopular : hasDeals))
+                  .map(([id, label]) => (
+                    <button
+                      key={id}
+                      onClick={() => setFilter(id)}
+                      aria-pressed={currentFilter === id}
+                      className={`border px-3 py-1.5 text-[0.6rem] font-bold uppercase tracking-widest transition-colors focus-ppp ${
+                        currentFilter === id
+                          ? "border-accent text-accent"
+                          : "border-border text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+              </div>
+            </>
           ))}
-        </div>
-
         {results.length === 0 ? (
           <p className="mt-6 border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
             {t(
@@ -432,11 +439,6 @@ function OrderPage() {
         onSelectItem={(next) => setSelected(next)}
       />
       <CartPanel />
-      <DeliveryAddressSheet
-        open={addressOpen}
-        onClose={() => setAddressOpen(false)}
-        onConfirm={setDeliveryAddress}
-      />
       <SearchOverlay />
       <LocationSheet />
       <OrderSheet />

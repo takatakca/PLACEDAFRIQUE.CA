@@ -35,8 +35,8 @@ export function OrderYourWay() {
             </h3>
             <p className="mt-2 max-w-lg text-sm text-muted-foreground">
               {t(
-                "Pickup or delivery straight from our NDG kitchen on Somerled — full menu, every option.",
-                "Cueillette ou livraison directement de notre cuisine NDG sur Somerled — menu complet, toutes les options.",
+                "Choose from the NDG menu or call for pickup and delivery options at either kitchen.",
+                "Consultez le menu de NDG ou appelez pour connaître les options de ramassage et de livraison des deux cuisines.",
               )}
             </p>
           </div>
@@ -58,41 +58,45 @@ export function OrderYourWay() {
         </div>
       </Reveal>
 
-      <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-        {t("Or order with a delivery app", "Ou commandez avec une app de livraison")}
-      </p>
-      <ul className="mt-2 -mx-3 flex snap-x snap-mandatory gap-2 overflow-x-auto px-3 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
-        {orderingChannels.map((c, i) => (
-          <li key={c.id} className="min-w-[11rem] shrink-0 snap-start sm:min-w-0">
-            <Reveal delay={120 + i * 90}>
-              <a
-                href={c.orderingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackExternalOrder(c.id)}
-                aria-label={`${c.labelEn} — ${c.name}`}
-                className="press-tap group flex h-full flex-col justify-between gap-4 border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
-              >
-                <img
-                  src={c.logo ?? ""}
-                  alt={c.name}
-                  loading="lazy"
-                  className="h-10 w-auto max-w-full self-start transition-transform duration-300 group-hover:-translate-y-1"
-                />
-                <span>
-                  <span className="block font-display text-2xl uppercase leading-none">
-                    {c.name}
-                  </span>
-                  <span className="mt-1 flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
-                    {t(c.labelEn, c.labelFr)}
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </span>
-              </a>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+      {orderingChannels.length > 0 && (
+        <>
+          <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+            {t("Or order with a delivery app", "Ou commandez avec une app de livraison")}
+          </p>
+          <ul className="mt-2 -mx-3 flex snap-x snap-mandatory gap-2 overflow-x-auto px-3 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+            {orderingChannels.map((c, i) => (
+              <li key={c.id} className="min-w-[11rem] shrink-0 snap-start sm:min-w-0">
+                <Reveal delay={120 + i * 90}>
+                  <a
+                    href={c.orderingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackExternalOrder(c.id)}
+                    aria-label={`${c.labelEn} — ${c.name}`}
+                    className="press-tap group flex h-full flex-col justify-between gap-4 border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
+                  >
+                    <img
+                      src={c.logo ?? ""}
+                      alt={c.name}
+                      loading="lazy"
+                      className="h-10 w-auto max-w-full self-start transition-transform duration-300 group-hover:-translate-y-1"
+                    />
+                    <span>
+                      <span className="block font-display text-2xl uppercase leading-none">
+                        {c.name}
+                      </span>
+                      <span className="mt-1 flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
+                        {t(c.labelEn, c.labelFr)}
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </span>
+                  </a>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

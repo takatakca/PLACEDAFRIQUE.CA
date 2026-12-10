@@ -26,10 +26,11 @@ export const Route = createFileRoute("/menu")({
         content:
           "Parcourez le menu Place Afrique : samoussas, pâtés jamaïcains, empanadas, assiettes de brochettes, accompagnements et breuvages.",
       },
-      { property: "og:title", content: "Full Menu — Place Afrique NDG" },
+      { property: "og:title", content: "Menu — Place Afrique" },
       {
         property: "og:description",
-        content: "One grid per category. Every product, every option, ready to order.",
+        content:
+          "Découvrez les samoussas, les empanadas et les grillades de Place Afrique à Montréal.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -43,8 +44,12 @@ function MenuPage() {
   const { lang, locationId, t, openSearch } = usePPP();
   const categories = menuRepository.getCategories(locationId);
   const popular = menuRepository.getPopularItems(locationId, 14);
+  const hasPopular = popular.length > 0;
+  const chips = categories.map((c) => ({ id: c.id, label: localizedName(c, lang) }));
+  if (hasPopular)
+    chips.unshift({ id: "most-ordered", label: t("Most ordered", "Les plus commandés") });
   const [active, setActive] = useState<MenuItem | null>(null);
-  const [activeCat, setActiveCat] = useState("most-ordered");
+  const [activeCat, setActiveCat] = useState(chips[0]?.id ?? "");
   const navRef = useRef<HTMLDivElement>(null);
 
   // Keep one active chip in sync with the actual page, not with each
@@ -79,7 +84,7 @@ function MenuPage() {
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [categories.length, locationId]);
+  }, [categories.length, hasPopular, locationId]);
 
   // Centre the selected chip inside its OWN horizontal scroller.
   // scrollIntoView was also moving the document vertically, producing the
@@ -113,6 +118,8 @@ function MenuPage() {
   };
 
   const total = menuRepository.getItems(locationId).length;
+  const productCount = (count: number) =>
+    count === 1 ? t("1 product", "1 produit") : t(`${count} products`, `${count} produits`);
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -147,10 +154,7 @@ function MenuPage() {
           ref={navRef}
           className="no-scrollbar sticky top-14 z-40 flex gap-1.5 overflow-x-auto border-t border-border bg-background/95 px-3 py-2 backdrop-blur-xl sm:px-6 lg:top-24"
         >
-          {[
-            { id: "most-ordered", label: t("Most ordered", "Plus commandés") },
-            ...categories.map((c) => ({ id: c.id, label: localizedName(c, lang) })),
-          ].map((c) => (
+          {chips.map((c) => (
             <a
               key={c.id}
               href={`#${c.id}`}
@@ -159,6 +163,7 @@ function MenuPage() {
                 jumpToCategory(c.id);
               }}
               data-chip={c.id}
+              aria-current={activeCat === c.id ? "location" : undefined}
               className={`shrink-0 whitespace-nowrap border px-3 py-1.5 font-display text-xs uppercase leading-none transition-colors focus-ppp ${
                 activeCat === c.id
                   ? "border-primary bg-primary text-primary-foreground"
@@ -171,27 +176,29 @@ function MenuPage() {
         </div>
 
         <div data-rail-root>
-          <MenuRail
-            id="most-ordered"
-            kicker={
-              <>
-                <Flame className="h-3.5 w-3.5" />
-                {t("Ordered again and again", "Commandé encore et encore")}
-              </>
-            }
-            title={t("Most ordered", "Les plus commandés")}
-            count={t(`${popular.length} products`, `${popular.length} produits`)}
-          >
-            {popular.map((item, i) => (
-              <ProductCard
-                key={item.id}
-                item={item}
-                index={i}
-                onOpen={setActive}
-                badge={t("Popular", "Populaire")}
-              />
-            ))}
-          </MenuRail>
+          {hasPopular && (
+            <MenuRail
+              id="most-ordered"
+              kicker={
+                <>
+                  <Flame className="h-3.5 w-3.5" />
+                  {t("Ordered again and again", "Commandé encore et encore")}
+                </>
+              }
+              title={t("Most ordered", "Les plus commandés")}
+              count={productCount(popular.length)}
+            >
+              {popular.map((item, i) => (
+                <ProductCard
+                  key={item.id}
+                  item={item}
+                  index={i}
+                  onOpen={setActive}
+                  badge={t("Popular", "Populaire")}
+                />
+              ))}
+            </MenuRail>
+          )}
 
           {categories.map((c) => {
             const items = menuRepository.getItemsInCategory(c.id, locationId);
@@ -203,7 +210,7 @@ function MenuPage() {
                     {localizedName(c, lang)}
                   </h2>
                   <span className="hidden text-[0.6rem] font-bold uppercase tracking-[0.25em] text-muted-foreground sm:inline">
-                    {t(`${items.length} products`, `${items.length} produits`)}
+                    {productCount(items.length)}
                   </span>
                 </div>
                 <ul className="mx-auto mt-2 grid max-w-[110rem] grid-cols-2 gap-2 px-3 pb-2 pt-1 sm:grid-cols-3 sm:px-6 lg:grid-cols-4 xl:grid-cols-5">

@@ -9,12 +9,9 @@ import { MostOrdered } from "@/components/home/most-ordered";
 import { OffersGrid } from "@/components/home/offers-grid";
 import { CategoryExplorer } from "@/components/home/category-explorer";
 import { CartPanel } from "@/components/order/cart-panel";
-import { Rewards } from "@/components/home/rewards";
 import { DealBanner } from "@/components/marketing/deal-banner";
 import { StickyOrderCTA } from "@/components/layout/sticky-order-cta";
 import { AccountModule } from "@/components/home/account-module";
-import { AppPreview } from "@/components/home/app-preview";
-import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { OrderYourWay } from "@/components/home/order-your-way";
 import { FreshFromPPP } from "@/components/home/fresh-from-ppp";
 import { WhatPeopleSay } from "@/components/home/what-people-say";
@@ -23,15 +20,8 @@ import { LocationsSection } from "@/components/home/locations-section";
 import { LocationStrip } from "@/components/home/location-strip";
 import { PromoTicker } from "@/components/marketing/promo-ticker";
 import { OrderSheet } from "@/components/layout/order-sheet";
-import { usePPP } from "@/context/ppp-store";
-import { businessJsonLd, business } from "@/config/business";
+import { businessJsonLd } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
-import { useBrand } from "@/context/brand";
-import { currentBrand, currentOrigin } from "@/lib/brand/current";
-import { brandJsonLd } from "@/lib/brand/schema";
-import { itemForClover } from "@/lib/brand/facts";
-import { brandSeo } from "@/lib/brand/facts";
-import type { Brand } from "@/config/brands";
 
 export const Route = createFileRoute("/")({
   head: () => pppHomeHead(),
@@ -79,10 +69,7 @@ function PPPIndex() {
         <DealBanner />
         <CategoryExplorer />
         <OrderYourWay />
-        <Rewards />
         <AccountModule />
-        <AppPreview />
-        <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />
         <WhatPeopleSay />

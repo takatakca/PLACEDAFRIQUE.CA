@@ -9,23 +9,17 @@ import { localizedName } from "@/lib/search";
  * fully static under prefers-reduced-motion (handled globally by .marquee-track).
  */
 export function PromoTicker() {
-  const { lang, locationId, t } = usePPP();
+  const { locationId, t } = usePPP();
   const [paused, setPaused] = useState(false);
   const deals = getDiscountedItems(locationId, 6);
 
-  const messages =
-    deals.length > 0
-      ? deals.map((d) =>
-          t(
-            `${localizedName(d.item, "en")} — ${d.percent}% off`,
-            `${localizedName(d.item, "fr")} — ${d.percent} % de rabais`,
-          ),
-        )
-      : [t("Fresh every day · order ahead", "Frais tous les jours · commandez à l'avance")];
+  if (deals.length === 0) return null;
 
-  messages.push(
-    t("Order ahead · skip the line", "Commandez à l'avance · évitez la file"),
-    t("See current offers", "Consultez les offres en cours", "Ver ofertas actuales"),
+  const messages = deals.map((d) =>
+    t(
+      `${localizedName(d.item, "en")} — ${d.percent}% off`,
+      `${localizedName(d.item, "fr")} — ${d.percent} % de rabais`,
+    ),
   );
 
   return (

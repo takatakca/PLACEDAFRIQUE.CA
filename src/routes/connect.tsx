@@ -1,33 +1,33 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin, Phone, Star } from "lucide-react";
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
-import { StayInTheLoop } from "@/components/marketing/stay-in-the-loop";
+import { openLocations } from "@/config/locations";
 import { pppSocials } from "@/components/home/follow-ppp";
-import { GoogleGlyph } from "@/components/brand/social-icons";
+
 import { usePPP } from "@/context/ppp-store";
-import { business } from "@/config/business";
-import { externalPresence, orderingChannels } from "@/config/external-presence";
+
+import { orderingChannels } from "@/config/external-presence";
 import { trackExternalOrder, trackSocialLink } from "@/lib/analytics";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/connect")({
   head: () => ({
     meta: [
-      { title: "Find Place Afrique Online | NDG Montréal" },
+      { title: "Place Afrique | NDG et Saint-Léonard, Montréal" },
       {
         name: "description",
         content:
-          "Order Place Afrique in NDG direct, or on Uber Eats, DoorDash and Skip. Follow Place Afrique on Instagram, TikTok, Facebook and X, and find us on Google.",
+          "Menu, coordonnées et itinéraires des cuisines Place Afrique à Notre-Dame-de-Grâce et à Saint-Léonard.",
       },
       { property: "og:title", content: "Find Place Afrique Online" },
       {
         property: "og:description",
-        content: "Every way to order, follow and reach Place Afrique at 6280 Av. Somerled, NDG.",
+        content: "Menu, adresses et téléphone de Place Afrique à Montréal.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/connect") },
@@ -40,7 +40,6 @@ export const Route = createFileRoute("/connect")({
 
 function ConnectPage() {
   const { t } = usePPP();
-  const { googleProfile, address, phone } = business;
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
@@ -52,21 +51,21 @@ function ConnectPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Order Place Afrique in Notre-Dame-de-Grâce for pickup or delivery — direct with Place Afrique, or on Uber Eats, DoorDash and Skip.",
-            "Commandez Place Afrique à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec Place Afrique, ou sur Uber Eats, DoorDash et Skip.",
+            "Browse the NDG menu or call us. Tell us which kitchen you want before you order.",
+            "Consultez le menu de NDG ou appelez-nous. Précisez la cuisine de votre choix avant de commander.",
           )}
         </p>
 
         <section className="mt-8">
           <h2 className="font-display text-3xl uppercase leading-none">
-            {t("Order online", "Commander en ligne")}
+            {t("Order from NDG", "Commander à NDG")}
           </h2>
           <div className="mt-3 grid gap-2 sm:grid-cols-4">
             <Link
               to="/order"
               className="press-tap cta-glow flex items-center justify-between gap-3 bg-primary p-5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("Place Afrique Direct", "Place Afrique Direct")}
+              {t("Choose your dishes", "Choisir vos plats")}
               <ArrowUpRight className="h-5 w-5" />
             </Link>
             {orderingChannels.map((c) => (
@@ -93,122 +92,64 @@ function ConnectPage() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <h2 className="font-display text-3xl uppercase leading-none">{t("Social", "Réseaux")}</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {pppSocials.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit Place Afrique on ${s.name}`}
-                  className="group inline-flex items-center gap-2 border border-border px-5 py-3 transition-transform duration-200 hover:scale-[1.08] hover:border-primary focus-ppp"
-                >
-                  <s.Icon className="h-5 w-5 text-primary" />
-                  <span className="font-display text-lg uppercase leading-none">{s.name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-8 grid gap-2 lg:grid-cols-2">
-          <div className="border border-border bg-card p-5">
-            <h2 className="font-display text-3xl uppercase leading-none">
-              {t("Reviews & discovery", "Avis et répertoires")}
-            </h2>
-            <p className="mt-2 flex items-center gap-2 text-sm">
-              <Star className="h-4 w-4 fill-accent text-accent" />
-              {googleProfile.rating?.toFixed(1)} ·{" "}
-              {t(
-                `${googleProfile.reviewCount} Google reviews`,
-                `${googleProfile.reviewCount} avis Google`,
-              )}
-              <span className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                {t("synced", "màj")} {googleProfile.lastSyncedAt}
-              </span>
-            </p>
-            <ul className="mt-4 grid gap-2">
-              {[
-                { name: "Google", href: externalPresence.discovery.google },
-                { name: "Birdeye", href: externalPresence.discovery.birdeye },
-                { name: "Restoenligne", href: externalPresence.discovery.restoEnLigne },
-              ]
-                .filter((d): d is { name: string; href: string } => typeof d.href === "string")
-                .map((d) => (
-                  <li key={d.name}>
+        {pppSocials.length > 0 && (
+          <>
+            <section className="mt-8">
+              <h2 className="font-display text-3xl uppercase leading-none">
+                {t("Social", "Réseaux")}
+              </h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {pppSocials.map((s) => (
+                  <li key={s.id}>
                     <a
-                      href={d.href}
+                      href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between border border-border px-4 py-3 text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
+                      onClick={() => trackSocialLink(s.id)}
+                      aria-label={`Visit Place Afrique on ${s.name}`}
+                      className="group inline-flex items-center gap-2 border border-border px-5 py-3 transition-transform duration-200 hover:scale-[1.08] hover:border-primary focus-ppp"
                     >
-                      {d.name}
-                      <ArrowUpRight className="h-4 w-4" />
+                      <s.Icon className="h-5 w-5 text-primary" />
+                      <span className="font-display text-lg uppercase leading-none">{s.name}</span>
                     </a>
                   </li>
                 ))}
-            </ul>
-          </div>
-
-          <div className="border border-border bg-card p-5">
-            <h2 className="font-display text-3xl uppercase leading-none">
-              {t("Contact & Google", "Contact et Google")}
-            </h2>
-            <address className="mt-3 space-y-2 not-italic text-sm">
-              <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 text-primary" />
-                <span>
-                  {address.line1}
-                  <br />
-                  {address.city}, {address.province} {address.postalCode}
-                </span>
+              </ul>
+            </section>
+          </>
+        )}
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {openLocations.map((loc) => (
+            <section key={loc.id} className="border border-border bg-card p-5">
+              <h2 className="font-display text-3xl uppercase leading-none">{loc.neighborhood}</h2>
+              <p className="mt-3">
+                {loc.address}, {loc.city} ({loc.province}) {loc.postalCode}
               </p>
-              <a href={phone.href} className="flex items-center gap-2 hover:text-accent focus-ppp">
-                <Phone className="h-4 w-4 text-primary" />
-                {phone.display}
-              </a>
-            </address>
-            <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              {externalPresence.discovery.google && (
-                <a
-                  href={externalPresence.discovery.google}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackSocialLink("google")}
-                  className="flex items-center justify-center gap-2 border border-border px-4 py-3 font-display text-lg uppercase leading-none hover:border-primary focus-ppp"
-                >
-                  <GoogleGlyph className="h-4 w-4 text-primary" />
-                  {t("View on Google", "Voir sur Google")}
-                </a>
-              )}
-              <a
-                href={business.google.directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 border border-border px-4 py-3 font-display text-lg uppercase leading-none hover:border-primary focus-ppp"
-              >
-                {t("Get directions", "Itinéraire")}
-              </a>
-              {business.google.reviewsUrl && (
-                <a
-                  href={business.google.reviewsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 border border-border px-4 py-3 font-display text-lg uppercase leading-none hover:border-primary focus-ppp sm:col-span-2"
-                >
-                  {t("Read reviews", "Lire les avis")}
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
-
-        <section className="mt-8">
-          <StayInTheLoop />
-        </section>
+              <div className="mt-5 flex flex-wrap gap-3">
+                {loc.phone && (
+                  <a
+                    href={`tel:${loc.phone.e164}`}
+                    className="flex items-center gap-2 border border-border px-4 py-3 font-bold focus-ppp hover:border-primary"
+                  >
+                    <Phone aria-hidden className="h-4 w-4 text-primary" />
+                    {loc.phone.display}
+                  </a>
+                )}
+                {loc.google.directionsUrl && (
+                  <a
+                    href={loc.google.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 border border-border px-4 py-3 font-bold focus-ppp hover:border-primary"
+                  >
+                    <MapPin aria-hidden className="h-4 w-4 text-primary" />
+                    {t(`Directions to ${loc.neighborhood}`, `Itinéraire vers ${loc.neighborhood}`)}
+                  </a>
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
       </main>
       <PPPFooter />
       <MobileOrderBar />

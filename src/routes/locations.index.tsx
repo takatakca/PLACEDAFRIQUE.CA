@@ -17,13 +17,12 @@ export const Route = createFileRoute("/locations/")({
       {
         name: "description",
         content:
-          "Every Place Afrique location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
+          "Find Place Afrique in Notre-Dame-de-Grâce and Saint-Léonard, Montréal. Get directions or call the kitchen to order.",
       },
       { property: "og:title", content: "Place Afrique Locations" },
       {
         property: "og:description",
-        content:
-          "Find an open Place Afrique, see what's coming soon, and read our location history.",
+        content: "Addresses, phone and directions for Place Afrique in NDG and Saint-Léonard.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },
@@ -46,13 +45,13 @@ function LocationsPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            `${openLocations.length} open, ${comingSoonLocations.length} coming soon, ${pastLocations.length} part of our story.`,
-            `${openLocations.length} ouverts, ${comingSoonLocations.length} bientôt ouverts, ${pastLocations.length} dans notre histoire.`,
+            "View the NDG menu or call for Saint-Léonard. Confirm pickup hours by phone.",
+            "Consultez le menu de NDG ou appelez pour Saint-Léonard. Confirmez l’heure de ramassage par téléphone.",
           )}
         </p>
 
         <Section
-          title={t("Open now", "Ouverts")}
+          title={t("Montréal kitchens", "Cuisines à Montréal")}
           locations={openLocations}
           badgeClass="border-primary text-primary"
         />
@@ -100,7 +99,9 @@ function Section({
                 className={`shrink-0 border px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest ${badgeClass}`}
               >
                 {l.lifecycleStatus === "open"
-                  ? t("Open", "Ouvert")
+                  ? canOrder(l)
+                    ? t("NDG menu", "Menu NDG")
+                    : t("By phone", "Par téléphone")
                   : l.lifecycleStatus === "coming_soon"
                     ? t("Coming soon", "Bientôt")
                     : t("Closed", "Fermé")}

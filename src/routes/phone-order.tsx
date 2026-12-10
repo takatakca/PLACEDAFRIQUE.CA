@@ -6,18 +6,17 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
-import { CallbackSheet } from "@/components/support/callback-sheet";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { canonicalUrl } from "@/config/site";
 
 export const Route = createFileRoute("/phone-order")({
   head: () => ({
     meta: [
-      { title: "Order by phone | Place Afrique" },
+      { title: "Commander par téléphone | Place Afrique" },
       {
         name: "description",
         content:
-          "Call your Place Afrique location directly to place an order. See hours, what to have ready and how to request a callback.",
+          "Appelez Place Afrique pour commander à Notre-Dame-de-Grâce ou à Saint-Léonard. Retrouvez le numéro et les détails à préparer.",
       },
       { property: "og:title", content: "Order by phone" },
       {
@@ -51,8 +50,8 @@ function PhoneOrderPage() {
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {t(
-                `For ${location.displayName}. A real person answers the phone — there is no automated or AI phone ordering yet.`,
-                `Pour ${location.displayName}. Une vraie personne répond au téléphone — il n'y a pas encore de commande téléphonique automatisée ou par IA.`,
+                `Specify NDG or Saint-Léonard. Confirm the total and pickup or delivery time before hanging up.`,
+                `Précisez la cuisine de votre choix, NDG ou Saint-Léonard. Confirmez le total et l’heure de cueillette ou de livraison avant de raccrocher.`,
               )}
             </p>
           </div>
@@ -62,10 +61,10 @@ function PhoneOrderPage() {
           <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
             <div className="border border-border p-5">
               <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-                {location.neighborhood}
+                NDG · Saint-Léonard
               </p>
               <h2 className="mt-1 font-display text-2xl uppercase leading-none">
-                {location.displayName}
+                Place Afrique
               </h2>
 
               {hasPhone ? (
@@ -85,8 +84,8 @@ function PhoneOrderPage() {
                   </p>
                   <p className="mt-2">
                     {t(
-                      "This location's phone number hasn't been confirmed for the site yet. Use directions or the callback request below, or choose another location.",
-                      "Le numéro de téléphone de cet emplacement n'a pas encore été confirmé pour le site. Utilisez l'itinéraire ou la demande de rappel ci-dessous, ou choisissez un autre emplacement.",
+                      "This location's phone number hasn't been confirmed for the site yet. Choose another location.",
+                      "Le numéro de téléphone de cet emplacement n'a pas encore été confirmé pour le site. Choisissez une autre succursale.",
                     )}
                   </p>
                   <Link
@@ -101,8 +100,8 @@ function PhoneOrderPage() {
               <p className="mt-4 text-sm text-muted-foreground">
                 {location.statusNote ??
                   t(
-                    "Live open/closed status for this location isn't confirmed yet — please call to check.",
-                    "L'état ouvert/fermé en direct de cet emplacement n'est pas encore confirmé — veuillez appeler pour vérifier.",
+                    "Call to confirm today’s hours.",
+                    "Appelez pour confirmer les heures d’ouverture du jour.",
                   )}
               </p>
 
@@ -125,8 +124,8 @@ function PhoneOrderPage() {
                   <li>
                     •{" "}
                     {t(
-                      "A callback number in case the order needs confirming",
-                      "Un numéro de rappel au cas où la commande doive être confirmée",
+                      "A phone number where the team can reach you about this order",
+                      "Un numéro pour vous joindre au sujet de cette commande",
                     )}
                   </li>
                   <li>
@@ -142,29 +141,20 @@ function PhoneOrderPage() {
 
             <div className="border border-border p-5">
               <h2 className="font-display text-xl uppercase leading-none">
-                {t("Can't call right now?", "Impossible d'appeler maintenant?")}
+                {t("Before you call", "Avant d’appeler")}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 {t(
-                  "Leave your details and ask for a callback. Callbacks are coming soon — calling the restaurant is still the fastest way to order.",
-                  "Laissez vos coordonnées et demandez un rappel. Les rappels arrivent bientôt — appeler le restaurant reste le plus rapide.",
+                  "Browse the menu and check the address of the kitchen you want to order from.",
+                  "Consultez le menu et vérifiez l’adresse de la succursale qui préparera votre commande.",
                 )}
               </p>
-              <div className="mt-4">
-                <CallbackSheet defaultReason="phone_order" defaultLocationSlug={location.slug} />
-              </div>
-              <div className="mt-6 border-t border-border pt-4">
-                <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-                  {t("Prefer to order online instead?", "Préférez commander en ligne?")}
-                </p>
-                <Link
-                  to="/order"
-                  className="mt-2 inline-block font-display text-sm uppercase leading-none text-primary hover:underline"
-                >
-                  {t(
-                    "Go to Place Afrique Direct ordering",
-                    "Aller à la commande Place Afrique Direct",
-                  )}
+              <div className="mt-5 flex flex-wrap gap-4">
+                <Link to="/menu" className="text-accent underline focus-ppp">
+                  {t("View menu", "Voir le menu")}
+                </Link>
+                <Link to="/locations" className="text-accent underline focus-ppp">
+                  {t("Addresses and directions", "Adresses et itinéraires")}
                 </Link>
               </div>
             </div>

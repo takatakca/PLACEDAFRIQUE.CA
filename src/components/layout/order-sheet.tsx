@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useRef } from "react";
+import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { ArrowUpRight, Bike, MapPin, Phone, ShoppingBag, Sparkles, X } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
-import { DeliveryAddressSheet } from "@/components/order/delivery-address-sheet";
 import { usePPP, useSelectedLocation } from "@/context/ppp-store";
 import { orderChannels } from "@/lib/channels";
 import { useBrand, useOrderingChannels } from "@/context/brand";
@@ -21,12 +21,12 @@ export function OrderSheet() {
   const orderingChannels = useOrderingChannels(lang);
   const location = useSelectedLocation();
   const navigate = useNavigate();
-  const [addressOpen, setAddressOpen] = useState(false);
-  const [address, setAddress] = useState<string | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useDialogKeyboard(orderSheetOpen, closeOrderSheet, panelRef, closeRef);
   if (!orderSheetOpen) return null;
 
   const channels = orderChannels(location, mode);
-  const direct = channels.find((c) => c.id === "direct");
   const pppPhone = channels.find((c) => c.id === "phone");
   const phone =
     brand.id === "placeafrique" ? pppPhone : { ...pppPhone, href: `tel:${brandPhone(brand).e164}` };
@@ -45,15 +45,19 @@ export function OrderSheet() {
   return (
     <div className="fixed inset-0 z-[85] flex items-end justify-center bg-background/85 backdrop-blur-sm sm:items-center">
       <div
+        ref={panelRef}
         role="dialog"
+        aria-modal="true"
+        tabIndex={-1}
         aria-label={t("Order your way", "Commandez à votre façon")}
-        className="w-full max-w-xl border border-border bg-card promo-in"
+        className="max-h-[92dvh] overflow-y-auto w-full max-w-xl border border-border bg-card promo-in"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="font-display text-2xl uppercase leading-none">
             {t("Order your way", "Commandez à votre façon")}
           </h2>
           <button
+            ref={closeRef}
             onClick={closeOrderSheet}
             aria-label={t("Close", "Fermer")}
             className="border border-border p-2 focus-ppp"
@@ -76,7 +80,6 @@ export function OrderSheet() {
                 key={m}
                 onClick={() => {
                   setMode(m);
-                  if (m === "delivery") setAddressOpen(true);
                 }}
                 aria-pressed={mode === m}
                 className={`lift-btn flex flex-col items-start gap-2 border p-4 text-left focus-ppp ${
@@ -111,17 +114,16 @@ export function OrderSheet() {
           </div>
 
           <button
-            onClick={() => (mode === "delivery" ? setAddressOpen(true) : openLocationSheet())}
+            onClick={() => {
+              closeOrderSheet();
+              openLocationSheet();
+            }}
             className="mt-2 flex w-full items-center gap-2 border border-dashed border-border px-4 py-2.5 text-left text-[0.62rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
           >
             <MapPin className="h-3.5 w-3.5 text-primary" />
             <span className="truncate">
-              {mode === "delivery"
-                ? address
-                  ? `${t("Delivering to", "Livraison à", "Entrega a")} · ${address}`
-                  : t("Add a delivery address", "Ajouter une adresse", "Añadir una dirección")
-                : (location?.name ??
-                  t("Choose a location", "Choisir un emplacement", "Elegir un local"))}
+              {location?.name ??
+                t("Choose a location", "Choisir un emplacement", "Elegir un local")}
             </span>
           </button>
 
@@ -135,20 +137,13 @@ export function OrderSheet() {
                 {t("Order direct with Place Afrique", "Commander direct avec Place Afrique")}
               </span>
               <span className="mt-1 block text-xs uppercase tracking-widest text-primary-foreground/80">
-                {t("Best price · earn points", "Meilleur prix · gagnez des points")}
+                {mode === "pickup"
+                  ? t("Pickup at NDG", "Ramassage à NDG")
+                  : t("Check your address at checkout", "Vérifiez votre adresse à la caisse")}
               </span>
             </span>
             <Sparkles className="h-5 w-5 shrink-0 text-primary-foreground" />
           </button>
-          {direct?.href === null && (
-            <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">
-              {t(
-                "Direct checkout opens in the Place Afrique menu below.",
-                "La commande directe s'ouvre dans le menu Place Afrique ci-dessous.",
-              )}
-            </p>
-          )}
-
           {phone?.href && (
             <a
               href={phone.href}
@@ -161,40 +156,39 @@ export function OrderSheet() {
             </a>
           )}
 
-          <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-            {t("Or order with a delivery app", "Ou commandez avec une app de livraison")}
-          </p>
-          <ul className="mt-2 grid gap-2 sm:grid-cols-3">
-            {orderingChannels.map((c) => (
-              <li key={c.id}>
-                <a
-                  href={c.orderingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackExternalOrder(c.id)}
-                  aria-label={`${c.labelEn} — ${c.name}`}
-                  className="press-tap group flex h-full flex-col gap-3 border border-border p-3 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
-                >
-                  <img
-                    src={c.logo ?? ""}
-                    alt={c.name}
-                    className="h-8 w-auto self-start transition-transform group-hover:-translate-y-0.5"
-                  />
-                  <span className="flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
-                    {c.name}
-                    <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          {orderingChannels.length > 0 && (
+            <>
+              <p className="mt-6 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                {t("Or order with a delivery app", "Ou commandez avec une app de livraison")}
+              </p>
+              <ul className="mt-2 grid gap-2 sm:grid-cols-3">
+                {orderingChannels.map((c) => (
+                  <li key={c.id}>
+                    <a
+                      href={c.orderingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackExternalOrder(c.id)}
+                      aria-label={`${c.labelEn} — ${c.name}`}
+                      className="press-tap group flex h-full flex-col gap-3 border border-border p-3 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
+                    >
+                      <img
+                        src={c.logo ?? ""}
+                        alt={c.name}
+                        className="h-8 w-auto self-start transition-transform group-hover:-translate-y-0.5"
+                      />
+                      <span className="flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
+                        {c.name}
+                        <ArrowUpRight className="h-3 w-3" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
-      <DeliveryAddressSheet
-        open={addressOpen}
-        onClose={() => setAddressOpen(false)}
-        onConfirm={(summary) => setAddress(summary)}
-      />
     </div>
   );
 }

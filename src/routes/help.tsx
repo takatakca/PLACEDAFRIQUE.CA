@@ -17,6 +17,7 @@ import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { usePPP } from "@/context/ppp-store";
+import { backendEnabled } from "@/lib/customer/repositories";
 import { business } from "@/config/business";
 import { orderingChannels } from "@/config/external-presence";
 import { factsForTopic, type KnowledgeTopic } from "@/knowledge";
@@ -63,13 +64,23 @@ function HelpPage() {
       id: "delivery",
       icon: Truck,
       title: tr("help.deliveryProblem"),
-      body: tr("help.deliveryProblemBody"),
+      body: t(
+        "Contact the restaurant or your delivery app.",
+        "Joindre le restaurant ou l’application de livraison.",
+        "Contactar al restaurante o la aplicación de entrega.",
+      ),
     },
     {
       id: "account",
       icon: UserCog,
       title: tr("help.accountHelp"),
-      body: tr("help.accountHelpBody"),
+      body: backendEnabled
+        ? tr("help.accountHelpBody")
+        : t(
+            "Order without an account and find a receipt.",
+            "Commander sans compte et retrouver un reçu.",
+            "Pedir sin cuenta y buscar un recibo.",
+          ),
     },
     {
       id: "restaurant",
@@ -85,7 +96,7 @@ function HelpPage() {
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <section className="border border-border bg-primary p-6 sm:p-10">
           <p className="font-display text-[0.6rem] uppercase tracking-[0.35em] text-primary-foreground/80">
-            Place Afrique {business.shortLocationName}
+            Place Afrique
           </p>
           <h1 className="mt-2 font-display text-5xl uppercase leading-[0.85] text-primary-foreground sm:text-7xl">
             {tr("help.title")}
@@ -177,24 +188,39 @@ function HelpPage() {
                   {tr("help.accountHelp")}
                 </h2>
                 <KnowledgeList topic="account" />
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Link
-                    to="/account"
-                    className="press-tap bg-primary px-6 py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-                  >
-                    {t(
-                      "Open My Place Afrique",
-                      "Ouvrir Mon Place Afrique",
-                      "Abrir Mi Place Afrique",
-                    )}
-                  </Link>
-                  <Link
-                    to="/account/forgot-password"
-                    className="press-tap border border-border px-6 py-3.5 font-display text-xl uppercase leading-none focus-ppp"
-                  >
-                    {t("Reset password", "Réinitialiser le mot de passe", "Restablecer contraseña")}
-                  </Link>
-                </div>
+                {backendEnabled ? (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Link
+                      to="/account"
+                      className="press-tap bg-primary px-6 py-3.5 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
+                    >
+                      {t(
+                        "Open My Place Afrique",
+                        "Ouvrir Mon Place Afrique",
+                        "Abrir Mi Place Afrique",
+                      )}
+                    </Link>
+                    <Link
+                      to="/account/forgot-password"
+                      className="press-tap border border-border px-6 py-3.5 font-display text-xl uppercase leading-none focus-ppp"
+                    >
+                      {t(
+                        "Reset password",
+                        "Réinitialiser le mot de passe",
+                        "Restablecer contraseña",
+                      )}
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="mt-4 flex flex-wrap gap-4">
+                    <Link to="/orders" className="text-accent underline focus-ppp">
+                      {tr("navigation.myOrders")}
+                    </Link>
+                    <Link to="/contact" className="text-accent underline focus-ppp">
+                      {tr("navigation.contact")}
+                    </Link>
+                  </div>
+                )}
               </>
             )}
 

@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LifeBuoy, MapPin, MessageCircleQuestion, Phone } from "lucide-react";
 import { AskPPP } from "@/components/support/ask-ppp";
-import { CallbackSheet } from "@/components/support/callback-sheet";
 import { SupportRouter } from "@/components/support/support-router";
 import { usePPP } from "@/context/ppp-store";
 import { restaurantLocations } from "@/config/locations";
@@ -15,13 +14,13 @@ export const Route = createFileRoute("/support/")({
       {
         name: "description",
         content:
-          "Get help with a Place Afrique order — routed to the right place whether you ordered directly, by phone, or through Uber Eats, DoorDash or SkipTheDishes.",
+          "Trouvez qui joindre pour une commande Place Afrique passée au restaurant, par téléphone ou dans une application de livraison.",
       },
       { property: "og:title", content: "Place Afrique Support" },
       {
         property: "og:description",
         content:
-          "Order help, routed intelligently — Place Afrique Direct, phone or marketplace orders.",
+          "Trouvez les coordonnées du restaurant et les réponses aux questions sur votre commande.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -52,8 +51,8 @@ function SupportIndexPage() {
           </h1>
           <p className="mt-3 max-w-lg text-sm text-muted-foreground">
             {t(
-              "Tell us where you ordered and what happened. We'll route you to Place Afrique directly or straight to the marketplace that owns your order — never a guess.",
-              "Dites-nous où vous avez commandé et ce qui s'est passé. Nous vous dirigerons vers Place Afrique directement ou vers la plateforme responsable de votre commande — jamais une supposition.",
+              "Choose how you ordered and what happened to find the right contact. If you used a delivery app, open the order in that app and choose Help.",
+              "Choisissez votre mode de commande et précisez le problème pour savoir qui joindre. Si vous avez utilisé une application de livraison, ouvrez votre commande dans l’application et sélectionnez Aide.",
             )}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -92,7 +91,7 @@ function SupportIndexPage() {
             routerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
           }
         />
-        <div ref={routerRef}>
+        <div ref={routerRef} className="scroll-mt-28">
           <SupportRouter />
         </div>
       </div>
@@ -109,8 +108,8 @@ function SupportIndexPage() {
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {t(
-                  "Place Afrique Direct orders, phone orders, restaurant/food questions, rewards, gift cards and location questions.",
-                  "Commandes Place Afrique Direct, commandes par téléphone, questions sur le restaurant ou la nourriture, récompenses, cartes-cadeaux et emplacements.",
+                  "Direct and phone orders, questions about dishes, pickup and restaurant locations.",
+                  "Les commandes directes et téléphoniques, les questions sur les plats, la cueillette et les succursales.",
                 )}
               </p>
             </div>
@@ -133,9 +132,6 @@ function SupportIndexPage() {
             <MapPin className="h-3.5 w-3.5" />
             {t("Find a location's phone number", "Trouver le numéro d'un emplacement")}
           </Link>
-          <div className="mt-4">
-            <CallbackSheet />
-          </div>
         </div>
       </section>
     </main>

@@ -28,18 +28,21 @@ export const Route = createFileRoute("/orders/")({
 });
 
 function OrdersIndexPage() {
-  const { tr, reorderToCart } = usePPP();
+  const { t, tr, reorderToCart } = usePPP();
   const { customer } = useCustomerSession();
   const [orders, setOrders] = useState<OrderView[] | null>(null);
 
+  const [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
+    setUnavailable(false);
+    setOrders(null);
     let alive = true;
     listMyOrders({ data: { customerId: customer?.id ?? null, phone: null } })
       .then((result) => {
         if (alive) setOrders(result.orders);
       })
       .catch(() => {
-        if (alive) setOrders([]);
+        if (alive) setUnavailable(true);
       });
     return () => {
       alive = false;
@@ -63,7 +66,23 @@ function OrdersIndexPage() {
         {tr("navigation.myOrders")}
       </h1>
 
-      {orders && orders.length > 0 ? (
+      {unavailable ? (
+        <div role="status" className="mt-8 border border-border p-6">
+          <p>
+            {t(
+              "We couldn’t load your orders. Check your connection or contact the kitchen.",
+              "Impossible de charger vos commandes. Vérifiez votre connexion ou joignez la cuisine.",
+            )}
+          </p>
+          <Link to="/contact" className="mt-4 inline-block text-accent underline focus-ppp">
+            {t("Contact the restaurant", "Joindre le restaurant")}
+          </Link>
+        </div>
+      ) : !orders ? (
+        <p role="status" className="mt-8">
+          {t("Loading your orders…", "Chargement de vos commandes…")}
+        </p>
+      ) : orders.length > 0 ? (
         <ul className="stagger mt-8 space-y-4">
           {orders.map((order) => (
             <li key={order.id}>

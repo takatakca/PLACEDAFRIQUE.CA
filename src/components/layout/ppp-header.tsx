@@ -24,7 +24,6 @@ const mobileRoutes = [
   { key: "navigation.fullMenu", to: "/menu" },
   { key: "navigation.trackOrder", to: "/track" },
   { key: "navigation.giftCards", to: "/gift-cards" },
-  { key: "navigation.offers", to: "/offers" },
   { key: "navigation.help", to: "/help" },
   { key: "navigation.findUsOnline", to: "/connect" },
 ] as const satisfies ReadonlyArray<{ key: TranslationKey; to: string }>;
@@ -245,47 +244,53 @@ export function PPPHeader() {
               </a>
             ))}
           </div>
-          <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-            {t("Order online", "Commander en ligne", "Pedir en línea")}
-          </p>
-          <ul className="mt-2 grid grid-cols-3 gap-2">
-            {orderingChannels.map((c) => (
-              <li key={c.id}>
-                <a
-                  href={c.orderingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackExternalOrder(c.id)}
-                  aria-label={c.labelEn}
-                  className="flex h-full items-center justify-center border border-border p-2 focus-ppp"
-                >
-                  <img src={c.logo ?? ""} alt={c.name} className="h-6 w-auto" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          {isPPP && (
-            <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-              {t("Follow", "Suivre", "Síguenos")}
-            </p>
+          {orderingChannels.length > 0 && (
+            <>
+              <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                {t("Order online", "Commander en ligne", "Pedir en línea")}
+              </p>
+              <ul className="mt-2 grid grid-cols-3 gap-2">
+                {orderingChannels.map((c) => (
+                  <li key={c.id}>
+                    <a
+                      href={c.orderingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackExternalOrder(c.id)}
+                      aria-label={c.labelEn}
+                      className="flex h-full items-center justify-center border border-border p-2 focus-ppp"
+                    >
+                      <img src={c.logo ?? ""} alt={c.name} className="h-6 w-auto" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {(isPPP ? pppSocials : []).map((s) => (
-              <li key={s.id}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit Place Afrique on ${s.name}`}
-                  className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
-                >
-                  <s.Icon className="h-3.5 w-3.5 text-primary" />
-                  {s.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {isPPP && pppSocials.length > 0 && (
+            <>
+              <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                {t("Follow", "Suivre", "Síguenos")}
+              </p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {pppSocials.map((s) => (
+                  <li key={s.id}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackSocialLink(s.id)}
+                      aria-label={`Visit Place Afrique on ${s.name}`}
+                      className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
+                    >
+                      <s.Icon className="h-3.5 w-3.5 text-primary" />
+                      {s.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <LanguageSwitcher variant="menu" className="mt-5" />
         </nav>
       )}

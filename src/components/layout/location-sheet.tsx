@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { ArrowUpRight, Bell, MapPin, Phone, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
@@ -16,12 +18,18 @@ import {
 export function LocationSheet() {
   const { locationSheetOpen, closeLocationSheet, mode, setMode, t } = usePPP();
   const selected = useSelectedRestaurantLocation();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useDialogKeyboard(locationSheetOpen, closeLocationSheet, panelRef, closeRef);
   if (!locationSheetOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-background/80 backdrop-blur-sm sm:items-center">
       <div
+        ref={panelRef}
         role="dialog"
+        aria-modal="true"
+        tabIndex={-1}
         aria-label={t("Choose a location", "Choisir un emplacement")}
         className="max-h-[90dvh] w-full max-w-lg overflow-y-auto surface-panel p-6 rise-in"
       >
@@ -32,12 +40,13 @@ export function LocationSheet() {
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {t(
-                "Pick a restaurant and how you want your order.",
-                "Choisissez un restaurant et votre mode de commande.",
+                "Build an order for NDG or call for Saint-Léonard.",
+                "Préparez une commande pour NDG ou appelez pour Saint-Léonard.",
               )}
             </p>
           </div>
           <button
+            ref={closeRef}
             onClick={closeLocationSheet}
             aria-label={t("Close", "Fermer")}
             className="rounded-lg border border-border p-2 focus-ppp"
@@ -50,6 +59,7 @@ export function LocationSheet() {
           {(["pickup", "delivery"] as const).map((m) => (
             <button
               key={m}
+              aria-pressed={mode === m}
               onClick={() => setMode(m)}
               className={`rounded-lg px-5 py-2 text-xs font-bold uppercase tracking-widest transition-colors focus-ppp ${
                 mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground"
@@ -61,7 +71,7 @@ export function LocationSheet() {
         </div>
 
         <LocationGroup
-          label={t("Open locations", "Emplacements ouverts")}
+          label={t("Our kitchens", "Nos cuisines")}
           badgeClass="border-primary text-primary"
           locations={openLocations}
           selectedId={selected.id}
@@ -133,7 +143,7 @@ function LocationRow({
         selected ? "border-primary bg-card" : "border-border bg-card"
       }`}
     >
-      <button onClick={() => setSelectedLocationId(loc.id)} className="w-full text-left focus-ppp">
+      <div className="w-full text-left">
         <div className="flex items-center justify-between gap-2">
           <p className="font-display text-xl uppercase">{loc.neighborhood}</p>
           <span
@@ -143,7 +153,9 @@ function LocationRow({
               ? t("Closed", "Fermé")
               : isComingSoon
                 ? t("Coming soon", "Bientôt")
-                : t("Open", "Ouvert")}
+                : orderable
+                  ? t("NDG menu", "Menu NDG")
+                  : t("By phone", "Par téléphone")}
           </span>
         </div>
         <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
@@ -154,19 +166,32 @@ function LocationRow({
             <Phone className="h-4 w-4 text-primary" /> {loc.phone.display}
           </p>
         )}
-      </button>
+      </div>
 
-      <div className="mt-3 flex gap-2">
-        {orderable ? (
+      <div className="mt-3 flex flex-wrap gap-2">
+        {!isClosed && !isComingSoon ? (
           <>
-            <Link
-              to="/locations/$slug"
-              params={{ slug: loc.slug }}
-              onClick={closeLocationSheet}
-              className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
-            >
-              {t("Order", "Commander")}
-            </Link>
+            {orderable ? (
+              <Link
+                to="/order"
+                onClick={() => {
+                  setSelectedLocationId(loc.id);
+                  closeLocationSheet();
+                }}
+                className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
+              >
+                {t("Order at NDG", "Commander à NDG")}
+              </Link>
+            ) : (
+              loc.phone && (
+                <a
+                  href={`tel:${loc.phone.e164}`}
+                  className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
+                >
+                  {t(`Call for ${loc.neighborhood}`, `Appeler pour ${loc.neighborhood}`)}
+                </a>
+              )
+            )}
             {loc.google.directionsUrl && (
               <a
                 href={loc.google.directionsUrl}

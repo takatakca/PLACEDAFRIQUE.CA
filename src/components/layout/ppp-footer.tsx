@@ -183,12 +183,13 @@ function PPPOwnFooter() {
                     );
                   })
                 ) : (
-                  <li className="text-sm text-muted-foreground">
-                    {t(
-                      "Place Afrique Direct only",
-                      "Place Afrique Direct seulement",
-                      "Solo Place Afrique Direct",
-                    )}
+                  <li>
+                    <Link
+                      to="/phone-order"
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
+                    >
+                      {t("Order by phone", "Commander par téléphone", "Pedir por teléfono")}
+                    </Link>
                   </li>
                 )}
               </ul>

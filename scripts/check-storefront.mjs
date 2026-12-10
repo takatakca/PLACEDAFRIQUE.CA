@@ -17,12 +17,32 @@ const paths = [
   "/gift-cards",
   "/rewards",
   "/account",
+  "/locations",
+  "/locations/ndg",
+  "/locations/saint-leonard",
+  "/connect",
+  "/phone-order",
+  "/orders",
+  "/checkout",
+  "/help",
+  "/about",
+  "/around-the-web",
+  "/offers",
 ];
 const health = await fetch(origin + "/healthz");
 assert.equal(health.status, 200);
 const release = await health.json();
 assert.equal(release.service, "place-afrique");
 if (process.env.GITHUB_SHA) assert.equal(release.commit, process.env.GITHUB_SHA);
+
+const facts = await fetch(origin + "/llms.txt");
+assert.equal(facts.status, 200);
+assert.doesNotMatch(await facts.text(), /clover.com\/online-ordering/);
+for (const form of ["sign-in", "sign-up", "forgot-password"]) {
+  const result = await fetch(origin + "/account/" + form);
+  assert.equal(new URL(result.url).pathname, "/account");
+  assert.equal(result.status, 200);
+}
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN || "/usr/bin/google-chrome",
@@ -43,7 +63,12 @@ try {
               localStorage: [
                 {
                   name: "ppp.session.v1",
-                  value: JSON.stringify({ lang, preferredLanguage: lang }),
+                  value: JSON.stringify({
+                    lang,
+                    preferredLanguage: lang,
+                    selectedLocationId: "loc-saint-leonard",
+                    locationId: "loc-ndg-somerled",
+                  }),
                 },
               ],
             },
@@ -100,6 +125,77 @@ try {
             assert.equal((await field.inputValue()).toLowerCase(), label.toLowerCase());
             await field.press("Escape");
             await field.waitFor({ state: "hidden" });
+          }
+          const body = await page.locator("main").innerText();
+          assert.doesNotMatch(
+            body,
+            /request a callback|demander un rappel|null (avis|Google reviews)|gagnez des points|earn points/i,
+          );
+          if (path === "/connect") {
+            assert.equal(await page.locator("main form, main input").count(), 0);
+            assert.equal(
+              await page.locator('main a[href^="https://www.google.com/maps/dir/"]').count(),
+              2,
+            );
+          }
+          if (path === "/menu") {
+            assert.equal(
+              await page.locator('[data-chip="most-ordered"], #most-ordered').count(),
+              0,
+            );
+            assert.equal(await page.locator("[data-chip]").count(), 6);
+          }
+          if (path === "/locations/saint-leonard") {
+            assert.doesNotMatch(
+              body,
+              /Direct (only|seulement)|This location is closed|Cet emplacement est fermé/i,
+            );
+            assert.ok((await page.locator('main a[href="tel:+14509994999"]').count()) >= 1);
+          }
+          if (path === "/order") {
+            const delivery = page
+              .locator("main")
+              .getByRole("button", { name: /^(Delivery|Livraison)$/i });
+            await delivery.click();
+            assert.equal(await delivery.getAttribute("aria-pressed"), "true");
+            assert.equal(await page.getByRole("dialog").count(), 0);
+            assert.doesNotMatch(body, /most ordered|plus commandés|en rabais|on sale/i);
+          }
+          if (path === "/orders" || path === "/checkout") {
+            const header = page.locator("header").first();
+            await header
+              .getByRole("button", { name: /Search the menu|Rechercher au menu/i })
+              .click();
+            const search = page.getByRole("textbox", {
+              name: /Search the menu|Rechercher au menu/i,
+            });
+            await search.waitFor({ state: "visible", timeout: 4000 });
+            await search.press("Escape");
+            await search.waitFor({ state: "hidden", timeout: 4000 });
+            if (width === 390)
+              await header.getByRole("button", { name: /Open menu|Ouvrir le menu/i }).click();
+            await header.getByRole("button", { name: /^(Order now|Commander)$/i }).click();
+            const sheet = page.getByRole("dialog", {
+              name: /Order your way|Commandez à votre façon/i,
+            });
+            await sheet.waitFor({ state: "visible", timeout: 4000 });
+            assert.doesNotMatch(await sheet.innerText(), /points|delivery app|app de livraison/i);
+            await sheet.getByRole("button", { name: /Place Afrique.*NDG/i }).click();
+            const picker = page.getByRole("dialog", {
+              name: /Choose a location|Choisir un emplacement/i,
+            });
+            await picker.waitFor({ state: "visible", timeout: 4000 });
+            assert.equal(await page.getByRole("dialog").count(), 1);
+            assert.doesNotMatch(
+              await picker.innerText(),
+              /This location is closed|Cet emplacement est fermé/i,
+            );
+            assert.equal(
+              await picker.getByRole("link", { name: /Saint-Léonard/i }).getAttribute("href"),
+              "tel:+14509994999",
+            );
+            await page.keyboard.press("Escape");
+            await picker.waitFor({ state: "hidden", timeout: 4000 });
           }
           if (path === "/contact") {
             await page

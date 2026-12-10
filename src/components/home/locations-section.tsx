@@ -131,17 +131,12 @@ export function LocationsSection() {
 
           <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
             <Clock className="h-4 w-4 shrink-0 text-primary" />
-            {store.statusNote
-              ? t(`Google listing: ${store.statusNote}`, "Fiche Google : fermé · ouvre à 16 h")
-              : t("Hours available in the ordering experience", "Heures affichées à la commande")}
+            {store.statusNote ??
+              t(
+                "Call to confirm today’s pickup hours.",
+                "Appelez pour confirmer les heures de ramassage du jour.",
+              )}
           </p>
-          {googleProfile.priceRange && (
-            <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
-              {t("Typically", "Environ")} {googleProfile.priceRange}{" "}
-              {t("per person", "par personne")} · {t("Google", "Google")}
-            </p>
-          )}
-
           <ul className="mt-5 flex flex-wrap gap-2">
             {serviceOptions.map((s) => {
               const Icon = serviceIcons[s.id] ?? Wifi;
@@ -170,7 +165,9 @@ export function LocationsSection() {
               <p className="flex items-center justify-center border border-dashed border-border px-5 py-3.5 text-center text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground">
                 {store.lifecycleStatus === "coming_soon"
                   ? t("Opening soon", "Ouverture bientôt")
-                  : t("This location is closed", "Cet emplacement est fermé")}
+                  : store.lifecycleStatus === "open"
+                    ? t("Order by phone", "Commande par téléphone")
+                    : t("This location is closed", "Cet emplacement est fermé")}
               </p>
             )}
             <a

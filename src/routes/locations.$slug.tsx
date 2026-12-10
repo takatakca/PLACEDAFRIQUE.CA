@@ -106,7 +106,9 @@ function LocationDetailPage() {
               ? t("Closed", "Fermé")
               : isComingSoon
                 ? t("Coming soon", "Bientôt ouvert")
-                : t("Open", "Ouvert")}
+                : orderable
+                  ? t("NDG menu", "Menu NDG")
+                  : t("By phone", "Par téléphone")}
           </span>
         </div>
 
@@ -169,8 +171,8 @@ function LocationDetailPage() {
             <p className="mt-4 text-sm text-muted-foreground">
               {loc.statusNote ??
                 t(
-                  "Hours not confirmed for this location yet.",
-                  "Heures non confirmées pour cet emplacement.",
+                  "Call to confirm today’s pickup hours.",
+                  "Appelez pour confirmer les heures de ramassage du jour.",
                 )}
             </p>
 
@@ -189,6 +191,13 @@ function LocationDetailPage() {
                 >
                   {t("Ordering coming soon", "Commande bientôt disponible")}
                 </button>
+              ) : !isClosed && loc.phone ? (
+                <a
+                  href={`tel:${loc.phone.e164}`}
+                  className="bg-primary px-5 py-3.5 font-display text-lg text-center uppercase leading-none text-primary-foreground focus-ppp"
+                >
+                  {t(`Call for ${loc.neighborhood}`, `Appeler pour ${loc.neighborhood}`)}
+                </a>
               ) : null}
               {(loc.google.directionsUrl ?? undefined) && (
                 <a
@@ -202,12 +211,6 @@ function LocationDetailPage() {
                 </a>
               )}
             </div>
-
-            {!isClosed && marketplaces.length === 0 && (
-              <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
-                {t("Place Afrique Direct only", "Place Afrique Direct seulement")}
-              </p>
-            )}
 
             {marketplaces.length > 0 && (
               <ul className="mt-4 flex flex-wrap gap-2">

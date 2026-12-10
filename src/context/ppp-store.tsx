@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { locations, type Lang, type OrderMode } from "@/data/menu";
-import { NDG_LOCATION_ID, locationById, restaurantLocations } from "@/config/locations";
+import { NDG_LOCATION_ID, locationById, canOrder, restaurantLocations } from "@/config/locations";
 import { track } from "@/lib/analytics";
 import {
   canAddCartLine,
@@ -153,16 +153,12 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         if (stored.preferredLanguage && !isLang(stored.preferredLanguage)) {
           delete stored.preferredLanguage;
         }
-        // Drop stale location ids from earlier location records.
-        if (stored.locationId && !locations.some((l) => l.id === stored.locationId)) {
-          stored.locationId = defaults.locationId;
-        }
-        if (
-          stored.selectedLocationId &&
-          !restaurantLocations.some((l) => l.id === stored.selectedLocationId)
-        ) {
-          stored.selectedLocationId = defaults.selectedLocationId;
-        }
+        // A legacy session could show Saint-Léonard over an NDG cart. Only
+        // kitchens in both registries can be selected for an online order.
+        const savedKitchen = locations.find((l) => l.id === stored.locationId);
+        const store = savedKitchen && locationById(savedKitchen.id);
+        stored.locationId = store && canOrder(store) ? store.id : defaults.locationId;
+        stored.selectedLocationId = stored.locationId ?? defaults.selectedLocationId;
         // Always reconcile historical localStorage against today's Clover-backed catalog.
         // Tell the guest when obsolete items/options/prices changed instead of hiding it.
         if (stored.cart !== undefined) {
@@ -208,11 +204,24 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       tr: (key) => translate(state.lang, key),
       setLocationId: (locationId) => {
         track("location_selected", { locationId });
-        persist({ ...state, locationId });
+        const kitchen = locationId && locationById(locationId);
+        if (
+          locationId &&
+          (!kitchen || !canOrder(kitchen) || !locations.some((l) => l.id === locationId))
+        )
+          return;
+        persist({
+          ...state,
+          locationId,
+          selectedLocationId: locationId ?? defaults.selectedLocationId,
+        });
       },
       setSelectedLocationId: (selectedLocationId) => {
+        const kitchen = locationById(selectedLocationId);
+        if (!kitchen || !canOrder(kitchen) || !locations.some((l) => l.id === selectedLocationId))
+          return;
         track("location_selected", { locationId: selectedLocationId });
-        persist({ ...state, selectedLocationId });
+        persist({ ...state, selectedLocationId, locationId: selectedLocationId });
       },
       setMode: (mode) => {
         track("order_mode_selected", { mode });

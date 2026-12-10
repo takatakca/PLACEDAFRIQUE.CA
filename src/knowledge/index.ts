@@ -15,8 +15,8 @@
  */
 
 import { business } from "@/config/business";
-import { orderingChannels } from "@/config/external-presence";
-import { comingSoonLocations, openLocations, restaurantLocations } from "@/config/locations";
+
+import { openLocations } from "@/config/locations";
 
 export type KnowledgeTopic =
   "menu" | "locations" | "ordering" | "delivery" | "support" | "account" | "loyalty" | "franchise";
@@ -37,18 +37,16 @@ export interface KnowledgeFact {
   confidence: "confirmed" | "unconfirmed";
 }
 
-const marketplaceNames = orderingChannels.map((c) => c.name).join(", ");
-const openNames = openLocations.map((l) => l.neighborhood).join(", ");
-const soonNames = comingSoonLocations.map((l) => l.neighborhood).join(", ");
+const kitchenAddresses = openLocations.map((l) => `${l.neighborhood} (${l.address})`).join(" · ");
 
 export const knowledgeFacts: KnowledgeFact[] = [
   // MENU
   {
     id: "menu-source",
     topic: "menu",
-    en: `The Place Afrique menu covers samosas, Jamaican patties, empanadas, grilled skewer plates, sides and drinks. Prices shown on this site are the ${business.shortLocationName} menu prices.`,
-    fr: `Le menu Place Afrique comprend samoussas, pâtés jamaïcains, empanadas, assiettes de brochettes, accompagnements et breuvages. Les prix affichés ici sont ceux du menu ${business.shortLocationName}.`,
-    es: `El menú de Place Afrique incluye samosas, empanadas, patties jamaiquinos, platos de brochetas, acompañamientos y bebidas. Los precios mostrados son los del menú de ${business.shortLocationName}.`,
+    en: `The Place Afrique menu covers samosas, Jamaican patties, empanadas, grilled skewer plates, sides and drinks. Call to confirm the total for your location.`,
+    fr: `Le menu Place Afrique comprend samoussas, pâtés jamaïcains, empanadas, assiettes de brochettes, accompagnements et breuvages. Appelez pour confirmer le total auprès de votre succursale.`,
+    es: `El menú de Place Afrique incluye samosas, empanadas, patties jamaiquinos, platos de brochetas, acompañamientos y bebidas. Llama para confirmar el total con tu sucursal.`,
     href: "/menu",
     keywords: ["menu", "food", "carte", "comida", "precios", "prices", "prix"],
     confidence: "confirmed",
@@ -67,58 +65,31 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "locations-open",
     topic: "locations",
-    en: `Place Afrique is open in ${openNames}. The ${business.shortLocationName} kitchen is at ${business.address.line1}, ${business.address.city}.`,
-    fr: `Place Afrique est ouvert à ${openNames}. La cuisine ${business.shortLocationName} est au ${business.address.line1}, ${business.address.city}.`,
-    es: `Place Afrique está abierto en ${openNames}. La cocina de ${business.shortLocationName} está en ${business.address.line1}, ${business.address.city}.`,
+    en: `Find our Montréal kitchens at ${kitchenAddresses}. Call ${business.phone.display} to confirm today’s hours.`,
+    fr: `Nos cuisines à Montréal se trouvent à ${kitchenAddresses}. Appelez au ${business.phone.display} pour confirmer les heures d’ouverture du jour.`,
+    es: `Encuentra nuestras cocinas de Montreal en ${kitchenAddresses}. Llama al ${business.phone.display} para confirmar el horario de hoy.`,
     href: "/locations",
     keywords: ["location", "address", "adresse", "sucursal", "direccion", "ndg", "somerled"],
     confidence: "confirmed",
   },
-  {
-    id: "locations-soon",
-    topic: "locations",
-    en: soonNames
-      ? `More Place Afrique kitchens are on the way: ${soonNames}. They are not taking orders yet.`
-      : "New Place Afrique kitchens are announced on the locations page as they open.",
-    fr: soonNames
-      ? `D'autres cuisines Place Afrique arrivent : ${soonNames}. Elles ne prennent pas encore de commandes.`
-      : "Les nouvelles cuisines Place Afrique sont annoncées sur la page des emplacements.",
-    es: soonNames
-      ? `Vienen más cocinas Place Afrique: ${soonNames}. Todavía no reciben pedidos.`
-      : "Las nuevas cocinas Place Afrique se anuncian en la página de sucursales.",
-    href: "/locations",
-    keywords: ["coming soon", "bientot", "proximamente", "new location"],
-    confidence: "confirmed",
-  },
-  {
-    id: "locations-count",
-    topic: "locations",
-    en: `${restaurantLocations.length} Place Afrique locations are listed on this site, including kitchens that are not open yet.`,
-    fr: `${restaurantLocations.length} emplacements Place Afrique sont listés sur ce site, y compris ceux qui ne sont pas encore ouverts.`,
-    es: `${restaurantLocations.length} sucursales Place Afrique aparecen en este sitio, incluidas las que aún no abren.`,
-    href: "/locations",
-    keywords: ["how many", "combien", "cuantas", "franchise locations"],
-    confidence: "confirmed",
-  },
-
   // ORDERING
   {
     id: "ordering-ways",
     topic: "ordering",
-    en: `You can order on this site, by phone at ${business.phone.display}, in person, or through ${marketplaceNames}.`,
-    fr: `Vous pouvez commander sur ce site, par téléphone au ${business.phone.display}, sur place, ou via ${marketplaceNames}.`,
-    es: `Puedes pedir en este sitio, por teléfono al ${business.phone.display}, en persona o a través de ${marketplaceNames}.`,
-    href: "/order",
+    en: `Call ${business.phone.display} to order. Specify the kitchen and confirm the total.`,
+    fr: `Pour commander, appelez au ${business.phone.display}. Précisez la succursale et confirmez le total.`,
+    es: `Para pedir, llama al ${business.phone.display}. Indica la sucursal y confirma el total.`,
+    href: "/phone-order",
     keywords: ["order", "commander", "pedir", "phone", "telephone", "telefono"],
     confidence: "confirmed",
   },
   {
     id: "ordering-guest",
     topic: "ordering",
-    en: "You never need an account to order. Guest ordering works for pickup and delivery.",
-    fr: "Vous n'avez jamais besoin d'un compte pour commander. La commande sans compte fonctionne pour la cueillette et la livraison.",
-    es: "Nunca necesitas una cuenta para pedir. El pedido como invitado funciona para recoger y para entrega.",
-    href: "/order",
+    en: `You can order by phone without an account.`,
+    fr: `Aucun compte n’est requis pour commander par téléphone.`,
+    es: `Puedes pedir por teléfono sin cuenta.`,
+    href: "/phone-order",
     keywords: ["guest", "invite", "invitado", "account required"],
     confidence: "confirmed",
   },
@@ -160,10 +131,10 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "account-purpose",
     topic: "account",
-    en: "A Place Afrique account keeps your preferred name, your saved addresses, your favourites and your communication choices in one place.",
-    fr: "Un compte Place Afrique conserve votre nom d'usage, vos adresses, vos favoris et vos choix de communication au même endroit.",
-    es: "Una cuenta Place Afrique guarda tu nombre preferido, tus direcciones, tus favoritos y tus preferencias de comunicación en un solo lugar.",
-    href: "/account",
+    en: `You can browse the menu and order by phone without an account. For a website order, open My orders in the browser you used to place it.`,
+    fr: `Vous pouvez consulter le menu et commander par téléphone sans compte. Pour retrouver une commande en ligne, ouvrez Mes commandes dans le navigateur utilisé pour commander.`,
+    es: `Puedes consultar el menú y pedir por teléfono sin cuenta. Para encontrar un pedido en línea, abre Mis pedidos en el mismo navegador.`,
+    href: "/orders",
     keywords: ["account", "compte", "cuenta", "profile", "profil", "perfil", "password"],
     confidence: "confirmed",
   },
@@ -182,10 +153,10 @@ export const knowledgeFacts: KnowledgeFact[] = [
   {
     id: "loyalty-status",
     topic: "loyalty",
-    en: "Place Afrique rewards are being built. No points are being counted yet, so nothing is being lost while you wait.",
-    fr: "Les récompenses Place Afrique sont en préparation. Aucun point n'est comptabilisé pour l'instant, vous ne perdez donc rien.",
-    es: "Las recompensas Place Afrique están en preparación. Todavía no se acumulan puntos, así que no pierdes nada mientras tanto.",
-    href: "/account",
+    en: `This site does not currently award loyalty points.`,
+    fr: `Ce site n’accorde actuellement aucun point de fidélité.`,
+    es: `Actualmente este sitio no otorga puntos de fidelidad.`,
+    href: "/rewards",
     keywords: ["rewards", "points", "recompenses", "recompensas", "loyalty", "fidelite"],
     confidence: "confirmed",
   },

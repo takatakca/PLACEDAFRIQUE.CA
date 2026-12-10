@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { AuthShell } from "@/components/account/auth-shell";
 import { GoogleButton } from "@/components/auth/google-button";
 import { GOOGLE_SIGN_IN_ENABLED } from "@/config/auth-flags";
@@ -13,6 +13,9 @@ export const Route = createFileRoute("/account_/sign-in")({
   validateSearch: (search: Record<string, unknown>): { returnTo?: string | undefined } => ({
     returnTo: typeof search["returnTo"] === "string" ? (search["returnTo"] as string) : undefined,
   }),
+  beforeLoad: () => {
+    if (!backendEnabled) throw redirect({ to: "/account", replace: true });
+  },
   head: () => ({
     meta: [
       { title: "Sign in to Place Afrique | Place Afrique NDG" },

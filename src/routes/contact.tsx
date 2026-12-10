@@ -9,7 +9,6 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { locationSocial, restaurantLocations } from "@/config/locations";
-import { CallbackSheet } from "@/components/support/callback-sheet";
 import { business } from "@/config/business";
 import { canonicalUrl } from "@/config/site";
 
@@ -68,13 +67,10 @@ function ContactPage() {
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {t(
-                "Choose a location for phone, directions and social — or reach the Place Afrique team directly for franchise, careers or a general question.",
-                "Choisissez un emplacement pour le téléphone, l'itinéraire et les réseaux sociaux — ou joignez directement l'équipe Place Afrique pour la franchise, les carrières ou une question générale.",
+                "Choose a location for its phone number and directions. For general questions, careers, franchises or press, select General / corporate.",
+                "Choisissez une succursale pour obtenir son numéro et l’itinéraire. Pour une question générale, un emploi, une franchise ou une demande de presse, sélectionnez Général / corporatif.",
               )}
             </p>
-            <div className="mt-4">
-              <CallbackSheet />
-            </div>
           </div>
         </section>
 
@@ -82,6 +78,7 @@ function ContactPage() {
           <div className="flex gap-2">
             <button
               type="button"
+              aria-pressed={topic === "location"}
               onClick={() => setTopic("location")}
               className={`press-tap border px-4 py-2.5 font-display text-sm uppercase leading-none focus-ppp ${
                 topic === "location"
@@ -93,6 +90,7 @@ function ContactPage() {
             </button>
             <button
               type="button"
+              aria-pressed={topic === "general"}
               onClick={() => setTopic("general")}
               className={`press-tap border px-4 py-2.5 font-display text-sm uppercase leading-none focus-ppp ${
                 topic === "general"
@@ -111,6 +109,7 @@ function ContactPage() {
                   <button
                     key={l.slug}
                     type="button"
+                    aria-pressed={locSlug === l.slug}
                     onClick={() => setLocSlug(l.slug)}
                     className={`press-tap border px-3 py-2.5 text-left font-display text-sm uppercase leading-tight focus-ppp ${
                       locSlug === l.slug
@@ -231,6 +230,7 @@ function ContactPage() {
                   <button
                     key={k}
                     type="button"
+                    aria-pressed={generalTopic === k}
                     onClick={() => setGeneralTopic(k)}
                     className={`press-tap border px-3 py-2.5 text-left font-display text-sm uppercase leading-tight focus-ppp ${
                       generalTopic === k
@@ -250,8 +250,8 @@ function ContactPage() {
                 <p className="mt-2 max-w-md text-sm text-muted-foreground">
                   {generalTopic === "franchise" &&
                     t(
-                      "Interested in owning a Place Afrique kitchen? Send your request and the Place Afrique team will follow up.",
-                      "Intéressé à posséder une cuisine Place Afrique? Envoyez votre demande et l'équipe Place Afrique fera un suivi.",
+                      "For a franchise enquiry, tell us which neighbourhood you have in mind and how to reach you.",
+                      "Pour une demande de franchise, précisez le quartier qui vous intéresse et indiquez vos coordonnées.",
                     )}
                   {generalTopic === "careers" &&
                     t(
@@ -272,7 +272,7 @@ function ContactPage() {
 
                 <a
                   href={`mailto:${business.email}`}
-                  className="press-tap mt-4 inline-flex items-center gap-2 bg-primary px-4 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
+                  className="press-tap mt-4 inline-flex max-w-full items-center gap-2 break-all bg-primary px-4 py-3 font-display text-base leading-none text-primary-foreground focus-ppp"
                 >
                   <Mail className="h-4 w-4" />
                   {business.email}

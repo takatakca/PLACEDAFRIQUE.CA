@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import {
   comingSoonLocations,
   openLocations,
-  pastLocations,
+  canOrder,
   restaurantLocations,
   type RestaurantLocation,
 } from "@/config/locations";
@@ -23,14 +23,14 @@ const statusLabel: Record<RestaurantLocation["lifecycleStatus"], { en: string; f
  * the location config — never hardcoded.
  */
 export function LocationStrip() {
-  const { t, lang } = usePPP();
+  const { t } = usePPP();
 
   return (
     <section id="locations-strip" className="border-y border-border bg-secondary/40">
       <div className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
         <Reveal>
           <h2 className="mt-1 font-display text-4xl uppercase leading-[0.85] sm:text-6xl">
-            {openLocations.length} {t("locations open", "emplacements ouverts")}
+            {openLocations.length} {t("Montréal locations", "emplacements à Montréal")}
             {comingSoonLocations.length > 0 && (
               <span className="block text-flame">
                 {comingSoonLocations.length} {t("more on the way", "de plus en préparation")}
@@ -39,7 +39,7 @@ export function LocationStrip() {
           </h2>
         </Reveal>
 
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
           {restaurantLocations.map((loc, i) => (
             <Reveal key={loc.id} delay={i * 60} as="li">
               <LocationCard loc={loc} />
@@ -63,7 +63,8 @@ export function LocationStrip() {
 }
 
 function LocationCard({ loc }: { loc: RestaurantLocation }) {
-  const { t, lang } = usePPP();
+  const { t } = usePPP();
+  const { lang } = usePPP();
   const isOpen = loc.lifecycleStatus === "open";
   const isComingSoon = loc.lifecycleStatus === "coming_soon";
   const label = statusLabel[loc.lifecycleStatus];
@@ -89,7 +90,13 @@ function LocationCard({ loc }: { loc: RestaurantLocation }) {
                 : "border-border text-muted-foreground"
           }`}
         >
-          {lang === "fr" ? label.fr : label.en}
+          {isOpen
+            ? canOrder(loc)
+              ? t("NDG menu", "Menu NDG")
+              : t("By phone", "Par téléphone")
+            : lang === "fr"
+              ? label.fr
+              : label.en}
         </span>
       </div>
 
@@ -101,7 +108,7 @@ function LocationCard({ loc }: { loc: RestaurantLocation }) {
               params={{ slug: loc.slug }}
               className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
             >
-              {t("Order", "Commander")}
+              {t("Details", "Détails")}
             </Link>
             {loc.google.directionsUrl && (
               <a

@@ -9,7 +9,8 @@
  * - This file only describes content. It never calls a backend or AI model.
  */
 
-import { comingSoonLocations, pastLocations, restaurantLocations } from "@/config/locations";
+import { business } from "@/config/business";
+import { restaurantLocations } from "@/config/locations";
 
 export type FaqCategory =
   | "ordering"
@@ -53,9 +54,6 @@ export const faqCategories: { id: FaqCategory; labelEn: string; labelFr: string 
   { id: "privacy", labelEn: "Privacy", labelFr: "Confidentialité" },
 ];
 
-const comingSoonNamesEn = comingSoonLocations.map((l) => l.neighborhood).join(", ") || "—";
-const comingSoonNamesFr = comingSoonNamesEn;
-
 export const faqEntries: FaqEntry[] = [
   // Ordering
   {
@@ -63,10 +61,8 @@ export const faqEntries: FaqEntry[] = [
     category: "ordering",
     questionEn: "How do I order from Place Afrique?",
     questionFr: "Comment commander chez Place Afrique?",
-    answerEn:
-      "Order directly on this site for pickup or delivery from a Place Afrique kitchen, or order through Uber Eats, DoorDash or SkipTheDishes where available. You can also call or walk in to order in person.",
-    answerFr:
-      "Commandez directement sur ce site pour la cueillette ou la livraison depuis une cuisine Place Afrique, ou commandez via Uber Eats, DoorDash ou SkipTheDishes là où c'est offert. Vous pouvez aussi appeler ou vous présenter sur place.",
+    answerEn: `Pick your dishes from the menu. Call ${business.phone.display} and specify Notre-Dame-de-Grâce or Saint-Léonard to confirm availability and the total.`,
+    answerFr: `Choisissez vos plats au menu. Appelez au ${business.phone.display} et précisez Notre-Dame-de-Grâce ou Saint-Léonard pour confirmer la disponibilité et le total.`,
     tags: ["order", "how to order", "start order"],
   },
   {
@@ -74,10 +70,8 @@ export const faqEntries: FaqEntry[] = [
     category: "ordering",
     questionEn: "Can I order as a guest?",
     questionFr: "Puis-je commander comme invité?",
-    answerEn:
-      "Yes. You can order without an account. Creating a free account lets you save favourites, reorder faster and keep track of any rewards.",
-    answerFr:
-      "Oui. Vous pouvez commander sans compte. Créer un compte gratuit permet d'enregistrer vos favoris, de recommander plus vite et de suivre vos récompenses.",
+    answerEn: `Yes. You can browse the menu and order by phone without creating an account.`,
+    answerFr: `Oui. Vous pouvez consulter le menu et commander par téléphone sans créer de compte.`,
     tags: ["guest", "account required"],
   },
   {
@@ -85,10 +79,8 @@ export const faqEntries: FaqEntry[] = [
     category: "ordering",
     questionEn: "How do I change my location?",
     questionFr: "Comment changer d'emplacement?",
-    answerEn:
-      "Use the location selector in the header or on the order page to pick the Place Afrique kitchen you want to order from. Only open locations can take an order.",
-    answerFr:
-      "Utilisez le sélecteur d'emplacement dans l'en-tête ou sur la page de commande pour choisir la cuisine Place Afrique voulue. Seuls les emplacements ouverts peuvent traiter une commande.",
+    answerEn: `Open Locations to find both kitchens. For Saint-Léonard, call ${business.phone.display} and confirm the pickup address with the team.`,
+    answerFr: `Consultez la page Emplacements pour trouver les deux cuisines. Pour Saint-Léonard, appelez au ${business.phone.display} et confirmez l’adresse de cueillette avec l’équipe.`,
     tags: ["location", "switch store", "change store"],
   },
   {
@@ -96,10 +88,8 @@ export const faqEntries: FaqEntry[] = [
     category: "delivery",
     questionEn: "Which delivery apps can I use?",
     questionFr: "Quelles applications de livraison puis-je utiliser?",
-    answerEn:
-      "Open the order page to see the channels available for your kitchen. You can also call the restaurant.",
-    answerFr:
-      "Consultez la page de commande pour connaître les options offertes par votre cuisine. Vous pouvez aussi appeler le restaurant.",
+    answerEn: `Check whether the app lists Place Afrique for your delivery address. Verify the kitchen address before ordering.`,
+    answerFr: `Vérifiez si Place Afrique figure dans l’application pour votre adresse de livraison. Confirmez l’adresse de la cuisine avant de commander.`,
     tags: ["uber eats", "doordash", "skip", "delivery app", "third party"],
   },
   {
@@ -140,10 +130,8 @@ export const faqEntries: FaqEntry[] = [
     category: "ordering",
     questionEn: "Who do I contact about a Place Afrique Direct order?",
     questionFr: "Qui contacter pour une commande Place Afrique Direct?",
-    answerEn:
-      "For an order placed directly on this site, contact the restaurant location you ordered from by phone. Use the support form on the Support page to send the details as well.",
-    answerFr:
-      "Pour une commande passée directement sur ce site, contactez par téléphone l'emplacement où vous avez commandé. Vous pouvez aussi envoyer les détails via le formulaire de la page Support.",
+    answerEn: `Call ${business.phone.display} with your order number, the name on the order and the location.`,
+    answerFr: `Appelez au ${business.phone.display} avec votre numéro de commande, le nom utilisé et la succursale concernée.`,
     tags: ["direct order", "direct order", "my order"],
   },
   {
@@ -151,10 +139,8 @@ export const faqEntries: FaqEntry[] = [
     category: "pickup",
     questionEn: "How does pickup work?",
     questionFr: "Comment fonctionne la cueillette?",
-    answerEn:
-      "Order online or by phone, choose pickup, and pick up your order at the restaurant counter. Pickup time estimates are shown at checkout for locations that support Place Afrique Direct ordering.",
-    answerFr:
-      "Commandez en ligne ou par téléphone, choisissez la cueillette, puis récupérez votre commande au comptoir. Les délais estimés s'affichent au paiement pour les emplacements offrant la commande Place Afrique Direct.",
+    answerEn: `Confirm your pickup address and time with the restaurant. Give the name on your order at the counter.`,
+    answerFr: `Confirmez l’adresse et l’heure de cueillette avec le restaurant. Au comptoir, donnez le nom utilisé pour commander.`,
     tags: ["pickup", "takeout", "counter"],
   },
   {
@@ -162,10 +148,8 @@ export const faqEntries: FaqEntry[] = [
     category: "delivery",
     questionEn: "Do you deliver?",
     questionFr: "Livrez-vous?",
-    answerEn:
-      "Delivery is available through the third-party apps listed on each location's order page (Uber Eats, DoorDash, SkipTheDishes) where a listing exists. Availability and delivery radius are set by each app.",
-    answerFr:
-      "La livraison est offerte via les applications tierces listées sur la page de commande de chaque emplacement (Uber Eats, DoorDash, SkipTheDishes) lorsqu'une fiche existe. La disponibilité et le rayon de livraison sont déterminés par chaque application.",
+    answerEn: `Call the restaurant to check delivery to your postal code and ask about fees. For app orders, check the delivery options in the app.`,
+    answerFr: `Appelez le restaurant pour vérifier si votre code postal est desservi et connaître les frais. Pour une commande par application, consultez les options de livraison dans celle-ci.`,
     tags: ["delivery", "delivery zone", "delivery radius"],
   },
   {
@@ -173,10 +157,8 @@ export const faqEntries: FaqEntry[] = [
     category: "payment",
     questionEn: "What payment methods do you accept?",
     questionFr: "Quels modes de paiement acceptez-vous?",
-    answerEn:
-      "Accepted payment methods are shown at checkout and can vary by location and ordering channel. If you order through a delivery app, that app's payment options apply.",
-    answerFr:
-      "Les modes de paiement acceptés sont indiqués au moment du paiement et peuvent varier selon l'emplacement et le mode de commande. Si vous commandez via une application de livraison, ce sont ses options de paiement qui s'appliquent.",
+    answerEn: `For a phone order, confirm the payment options with the restaurant. For an app order, review the payment methods shown by the app.`,
+    answerFr: `Au téléphone, confirmez les modes de paiement auprès du restaurant. Pour une commande par application, consultez les options affichées au paiement.`,
     tags: ["payment", "credit card", "pay"],
   },
   {
@@ -195,45 +177,23 @@ export const faqEntries: FaqEntry[] = [
     category: "locations",
     questionEn: "Where are Place Afrique locations?",
     questionFr: "Où se trouvent les emplacements Place Afrique?",
-    answerEn: `Open Place Afrique kitchens today are in ${restaurantLocations
+    answerEn: `Our Place Afrique kitchens are in ${restaurantLocations
       .filter((l) => l.lifecycleStatus === "open")
       .map((l) => l.neighborhood)
       .join(" and ")}. See the Locations section for addresses, phone numbers and directions.`,
-    answerFr: `Les cuisines Place Afrique ouvertes aujourd'hui sont à ${restaurantLocations
+    answerFr: `Les cuisines Place Afrique se trouvent à ${restaurantLocations
       .filter((l) => l.lifecycleStatus === "open")
       .map((l) => l.neighborhood)
       .join(" et ")}. Consultez la section Emplacements pour les adresses, numéros et itinéraires.`,
     tags: ["locations", "where", "address"],
   },
   {
-    id: "coming-soon",
-    category: "locations",
-    questionEn: "Which locations are coming soon?",
-    questionFr: "Quels emplacements ouvriront bientôt?",
-    answerEn: `New Place Afrique kitchens are planned for ${comingSoonNamesEn}. No opening dates are confirmed yet — check back on the Locations page for updates.`,
-    answerFr: `De nouvelles cuisines Place Afrique sont prévues à ${comingSoonNamesFr}. Aucune date d'ouverture n'est confirmée pour le moment — revenez consulter la page Emplacements pour les mises à jour.`,
-    tags: ["coming soon", "new location", "opening"],
-  },
-  {
-    id: "montreal-nord-closed",
-    category: "locations",
-    questionEn: "Is the Montréal-Nord location still open?",
-    questionFr: "L'emplacement de Montréal-Nord est-il toujours ouvert?",
-    answerEn:
-      "No, the original Montréal-Nord location is closed. Please order from an open Place Afrique kitchen instead — see the Locations page for current addresses and phone numbers.",
-    answerFr:
-      "Non, l'emplacement d'origine à Montréal-Nord est fermé. Veuillez commander auprès d'une cuisine Place Afrique ouverte — consultez la page Emplacements pour les adresses et numéros actuels.",
-    tags: ["montreal-nord", "montréal-nord", "closed", "old location"],
-  },
-  {
     id: "account-why",
     category: "account",
-    questionEn: "Why should I create an account?",
-    questionFr: "Pourquoi créer un compte?",
-    answerEn:
-      "An account lets you save favourites, reorder in one tap, keep saved addresses and see any member offers or rewards tied to your account.",
-    answerFr:
-      "Un compte permet d'enregistrer vos favoris, de recommander en un clic, de garder des adresses enregistrées et de voir les offres ou récompenses membres liées à votre compte.",
+    questionEn: "Can I create an account?",
+    questionFr: "Puis-je créer un compte?",
+    answerEn: `Online registration is closed. To find a receipt, open My orders in the browser you used to place the order.`,
+    answerFr: `Les inscriptions en ligne sont fermées. Pour retrouver un reçu, ouvrez Mes commandes dans le navigateur utilisé pour commander.`,
     tags: ["account", "sign up", "why account"],
   },
   {
@@ -241,10 +201,8 @@ export const faqEntries: FaqEntry[] = [
     category: "account",
     questionEn: "Can I earn rewards as a guest?",
     questionFr: "Puis-je accumuler des récompenses en tant qu'invité?",
-    answerEn:
-      "Rewards and loyalty points are tracked on your Place Afrique account. Create a free account before ordering so any eligible order counts toward your rewards.",
-    answerFr:
-      "Les récompenses et les points de fidélité sont suivis sur votre compte Place Afrique. Créez un compte gratuit avant de commander pour qu'une commande admissible compte pour vos récompenses.",
+    answerEn: `This site does not currently award loyalty points.`,
+    answerFr: `Ce site n’accorde actuellement aucun point de fidélité.`,
     tags: ["rewards", "loyalty", "points", "guest"],
   },
   {
@@ -252,10 +210,8 @@ export const faqEntries: FaqEntry[] = [
     category: "gift-cards",
     questionEn: "How do gift cards work?",
     questionFr: "Comment fonctionnent les cartes-cadeaux?",
-    answerEn:
-      "Online gift-card checkout and email delivery are not yet available on this site. The gift-card page is only a preview: no payment is taken and no card is issued. Call the restaurant to confirm available cards, purchase options and redemption terms.",
-    answerFr:
-      "L'achat et l'envoi des cartes-cadeaux en ligne ne sont pas encore disponibles sur ce site. La page est un aperçu seulement : aucun paiement n'est perçu et aucune carte n'est émise. Appelez le restaurant pour confirmer les cartes offertes, les façons de les acheter et les conditions d'utilisation.",
+    answerEn: `Call ${business.phone.display} to check availability, a balance or where a card can be used. This site does not sell or issue gift cards.`,
+    answerFr: `Appelez au ${business.phone.display} pour vérifier la disponibilité, le solde ou les lieux d’utilisation. Ce site ne vend ni ne délivre de cartes-cadeaux.`,
     tags: ["gift card", "gift certificate"],
   },
   {
@@ -263,10 +219,8 @@ export const faqEntries: FaqEntry[] = [
     category: "franchise",
     questionEn: "How do I ask about a Place Afrique franchise?",
     questionFr: "Comment me renseigner sur une franchise Place Afrique?",
-    answerEn:
-      "Use the franchise contact option on the Contact or Support page to send a request. A member of the Place Afrique team will follow up with next steps.",
-    answerFr:
-      "Utilisez l'option de contact franchise sur la page Contact ou Support pour envoyer une demande. Un membre de l'équipe Place Afrique fera un suivi avec les prochaines étapes.",
+    answerEn: `Under Contact, choose General / corporate, then Franchise. Include the neighbourhood you are considering and how we can reach you.`,
+    answerFr: `Dans Contact, choisissez Général / corporatif, puis Franchise. Précisez le quartier qui vous intéresse et indiquez vos coordonnées.`,
     tags: ["franchise", "own a restaurant", "franchising"],
   },
   {
@@ -283,65 +237,34 @@ export const faqEntries: FaqEntry[] = [
   {
     id: "privacy-data",
     category: "privacy",
-    questionEn: "How is my information used?",
-    questionFr: "Comment mes renseignements sont-ils utilisés?",
-    answerEn:
-      "Account and order information is used to process orders, manage your account and, where applicable, track rewards. Contact Place Afrique support with any privacy question.",
-    answerFr:
-      "Les renseignements de compte et de commande servent à traiter les commandes, gérer votre compte et, le cas échéant, suivre vos récompenses. Contactez le support Place Afrique pour toute question de confidentialité.",
+    questionEn: "Who can answer a privacy question?",
+    questionFr: "À qui poser une question sur mes renseignements personnels?",
+    answerEn: `For questions about your personal information, write to ${business.email}. Do not include passwords or card details.`,
+    answerFr: `Pour toute question sur vos renseignements personnels, écrivez à ${business.email}. N’incluez aucun mot de passe ni renseignement de carte bancaire.`,
     tags: ["privacy", "data", "personal information"],
-  },
-  {
-    id: "phone-not-published",
-    category: "locations",
-    questionEn: "A location's phone number isn't showing — why?",
-    questionFr: "Le numéro de téléphone d'un emplacement ne s'affiche pas — pourquoi?",
-    answerEn:
-      "Some newer or upcoming locations don't have a published phone number yet. Once confirmed by the restaurant, it will appear on that location's page.",
-    answerFr:
-      "Certains emplacements récents ou à venir n'ont pas encore de numéro publié. Une fois confirmé par le restaurant, il apparaîtra sur la page de cet emplacement.",
-    tags: ["phone", "not published", "no number"],
   },
   {
     id: "track-ppp-order",
     category: "ordering",
     questionEn: "How do I track my Place Afrique order?",
     questionFr: "Comment suivre ma commande Place Afrique?",
-    answerEn:
-      "For an order placed directly on this site (Place Afrique Direct), use the Track Order page and choose Place Afrique Direct. For a phone order, choose Phone order on the same page. Orders placed on Uber Eats, DoorDash or SkipTheDishes are tracked inside that app, not on this site.",
-    answerFr:
-      "Pour une commande passée directement sur ce site (Place Afrique Direct), utilisez la page Suivi de commande et choisissez Place Afrique Direct. Pour une commande par téléphone, choisissez Commande téléphonique sur la même page. Les commandes passées sur Uber Eats, DoorDash ou SkipTheDishes se suivent dans cette application, pas sur ce site.",
+    answerEn: `For a website order, open My orders in the same browser and select the receipt. For a phone order, call the restaurant. For a delivery app order, open the order history in that app.`,
+    answerFr: `Pour une commande en ligne, ouvrez Mes commandes dans le même navigateur et choisissez le reçu. Pour une commande téléphonique, appelez le restaurant. Pour une commande par application, consultez l’historique de cette application.`,
     tags: ["track", "tracking", "where is my order", "status"],
-    ctaEn: "Go to Support",
-    ctaFr: "Aller au Support",
-    ctaHref: "/support",
+    ctaEn: "Track an order",
+    ctaFr: "Suivre une commande",
+    ctaHref: "/track",
   },
   {
     id: "phone-order-how",
     category: "ordering",
     questionEn: "How do I order by phone?",
     questionFr: "Comment commander par téléphone?",
-    answerEn:
-      "Call the Place Afrique location you'd like to order from and place your order with the team. Phone numbers are listed on each location's page — some newer locations don't have a published number yet.",
-    answerFr:
-      "Appelez l'emplacement Place Afrique où vous souhaitez commander et passez votre commande avec l'équipe. Les numéros sont indiqués sur la page de chaque emplacement — certains nouveaux emplacements n'ont pas encore de numéro publié.",
+    answerEn: `Call ${business.phone.display}. Specify the location, the dishes and quantities, then confirm the total and timing.`,
+    answerFr: `Appelez au ${business.phone.display}. Précisez la succursale, les plats et les quantités, puis confirmez le total et le délai.`,
     tags: ["phone order", "call to order", "order by phone"],
     ctaEn: "Find a location's number",
     ctaFr: "Trouver le numéro d'un emplacement",
-    ctaHref: "/contact",
-  },
-  {
-    id: "callback-request",
-    category: "ordering",
-    questionEn: "Can I request a callback?",
-    questionFr: "Puis-je demander un rappel?",
-    answerEn:
-      "A dedicated callback request feature is coming. For now, the fastest way to reach a Place Afrique location is to call it directly during open hours — see the Contact page for numbers.",
-    answerFr:
-      "Une fonction de demande de rappel dédiée s'en vient. Pour l'instant, le moyen le plus rapide de joindre un emplacement Place Afrique est de l'appeler directement pendant les heures d'ouverture — voir la page Contact pour les numéros.",
-    tags: ["callback", "call me back", "request a call"],
-    ctaEn: "Go to Contact",
-    ctaFr: "Aller à Contact",
     ctaHref: "/contact",
   },
   {
@@ -374,4 +297,4 @@ export function faqByCategory(category: FaqCategory) {
   return faqEntries.filter((f) => f.category === category);
 }
 
-export { comingSoonLocations, pastLocations };
+export { comingSoonLocations, pastLocations } from "@/config/locations";

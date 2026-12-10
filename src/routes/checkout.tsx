@@ -1,3 +1,5 @@
+import { OrderSheet } from "@/components/layout/order-sheet";
+import { SearchOverlay } from "@/components/search/search-overlay";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -762,6 +764,8 @@ function CheckoutPage() {
         </div>
       )}
       <PPPFooter />
+      <OrderSheet />
+      <SearchOverlay />
       <LocationSheet />
     </div>
   );
