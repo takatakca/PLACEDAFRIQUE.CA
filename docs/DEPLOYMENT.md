@@ -8,3 +8,7 @@ Aucun déploiement n'a été fait. Il exige le « oui » de Matt par item (domai
 - Mode LIVE seulement, jamais de mode test. Les paiements en ligne ne sont pas activés tant que Matt n'a pas dit oui.
 
 — Taktak
+
+## Vérification du site servi
+
+Après le déploiement, ouvrir `https://placeafrique.on2go.ca/healthz`. La réponse attendue est HTTP 200 avec `service` égal à `place-afrique` et `commit` égal au SHA complet de l’artefact déployé. Le build accepte `SOURCE_COMMIT` ou le SHA Git disponible. Vérifier ensuite la page du menu, les dix plats et les deux emplacements. Les comptes et les paiements ont leurs propres dépendances.

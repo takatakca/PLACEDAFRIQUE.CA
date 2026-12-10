@@ -6,6 +6,12 @@ const require = createRequire(import.meta.url);
 const axeScript = require.resolve("axe-core/axe.min.js");
 const origin = "http://127.0.0.1:4173";
 const paths = ["/", "/menu", "/order", "/contact", "/careers"];
+const health = await fetch(origin + "/healthz");
+assert.equal(health.status, 200);
+const release = await health.json();
+assert.equal(release.service, "place-afrique");
+if (process.env.GITHUB_SHA) assert.equal(release.commit, process.env.GITHUB_SHA);
+
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN || "/usr/bin/google-chrome",
   headless: true,
