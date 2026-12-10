@@ -41,6 +41,16 @@ jobs:
       - name: Test security, order, brand and integration behavior
         run: bun run test
 
+      - name: Check the built storefront on mobile and desktop
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+        run: |
+          NITRO_HOST=127.0.0.1 NITRO_PORT=4173 node .output/server/index.mjs &
+          site_pid=$!
+          trap 'kill "$site_pid"' EXIT
+          curl --fail --silent --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ -o /dev/null
+          node scripts/check-storefront.mjs
+
   database-isolation:
     name: PostgreSQL schema and tenant isolation
     runs-on: ubuntu-latest
