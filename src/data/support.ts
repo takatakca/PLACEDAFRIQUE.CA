@@ -9,7 +9,6 @@
  * - This file only describes content. It never calls a backend or AI model.
  */
 
-import { orderingChannels } from "@/config/external-presence";
 import { comingSoonLocations, pastLocations, restaurantLocations } from "@/config/locations";
 
 export type FaqCategory =
@@ -53,10 +52,6 @@ export const faqCategories: { id: FaqCategory; labelEn: string; labelFr: string 
   { id: "careers", labelEn: "Careers", labelFr: "Carrières" },
   { id: "privacy", labelEn: "Privacy", labelFr: "Confidentialité" },
 ];
-
-const uberEats = orderingChannels.find((c) => c.id === "uber_eats")!;
-const doorDash = orderingChannels.find((c) => c.id === "doordash")!;
-const skip = orderingChannels.find((c) => c.id === "skip")!;
 
 const comingSoonNamesEn = comingSoonLocations.map((l) => l.neighborhood).join(", ") || "—";
 const comingSoonNamesFr = comingSoonNamesEn;
@@ -102,9 +97,9 @@ export const faqEntries: FaqEntry[] = [
     questionEn: "Which delivery apps can I use?",
     questionFr: "Quelles applications de livraison puis-je utiliser?",
     answerEn:
-      "Place Afrique is listed on Uber Eats, DoorDash and SkipTheDishes where a store has an active listing. Availability varies by location — check the order page for the location you want.",
+      "Open the order page to see the channels available for your kitchen. You can also call the restaurant.",
     answerFr:
-      "Place Afrique est présent sur Uber Eats, DoorDash et SkipTheDishes lorsqu'un restaurant y est inscrit. La disponibilité varie selon l'emplacement — vérifiez la page de commande pour l'emplacement voulu.",
+      "Consultez la page de commande pour connaître les options offertes par votre cuisine. Vous pouvez aussi appeler le restaurant.",
     tags: ["uber eats", "doordash", "skip", "delivery app", "third party"],
   },
   {
@@ -374,10 +369,6 @@ export const faqEntries: FaqEntry[] = [
     tags: ["refund", "money back", "payment issue"],
   },
 ];
-
-export const uberEatsHelpUrl = uberEats.supportUrl;
-export const doorDashHelpUrl = doorDash.supportUrl;
-export const skipHelpUrl = skip.supportUrl;
 
 export function faqByCategory(category: FaqCategory) {
   return faqEntries.filter((f) => f.category === category);

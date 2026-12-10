@@ -32,9 +32,14 @@ const CHANNELS: { id: Channel; labelEn: string; labelFr: string; icon: typeof St
     icon: Store,
   },
   { id: "phone", labelEn: "Called it in", labelFr: "Commandé par téléphone", icon: Phone },
-  { id: "uber_eats", labelEn: "Uber Eats", labelFr: "Uber Eats", icon: Package },
-  { id: "doordash", labelEn: "DoorDash", labelFr: "DoorDash", icon: Package },
-  { id: "skip", labelEn: "SkipTheDishes", labelFr: "SkipTheDishes", icon: Package },
+  ...orderingChannels
+    .filter((entry) => entry.supportUrl)
+    .map((entry) => ({
+      id: entry.id,
+      labelEn: entry.name,
+      labelFr: entry.name,
+      icon: Package,
+    })),
   {
     id: "not_yet",
     labelEn: "Haven't ordered yet",

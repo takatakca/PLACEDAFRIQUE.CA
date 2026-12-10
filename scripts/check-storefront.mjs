@@ -5,7 +5,7 @@ import { chromium } from "playwright-core";
 const require = createRequire(import.meta.url);
 const axeScript = require.resolve("axe-core/axe.min.js");
 const origin = "http://127.0.0.1:4173";
-const paths = ["/", "/menu", "/order", "/contact", "/careers"];
+const paths = ["/", "/menu", "/order", "/contact", "/careers", "/track", "/support", "/faq"];
 const health = await fetch(origin + "/healthz");
 assert.equal(health.status, 200);
 const release = await health.json();
@@ -80,6 +80,11 @@ try {
             await page.locator('main a[href^="mailto:"]').getAttribute("href"),
             "mailto:placeafrique.ca@gmail.com",
           );
+        }
+        if (path === "/track") {
+          await page.getByRole("button", { name: /^(Phone|Téléphone)$/ }).click();
+          assert.equal(await page.locator("main form").count(), 0);
+          assert.equal(await page.locator('main a[href="tel:+14509994999"]').count(), 1);
         }
         if (path === "/careers") {
           assert.equal(await page.locator("main form").count(), 0);
