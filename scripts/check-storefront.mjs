@@ -230,6 +230,25 @@ try {
             `PASS ${lang} ${width}px ${path} · HTTP, layout, accessibility and page interactions`,
           );
         }
+        // A drink has no mandatory choices. Exercise a real SKU without
+        // leaving the isolated GET-only context or submitting an order.
+        await page.goto(origin + "/order?item=ginger-ale", { waitUntil: "networkidle" });
+        const drink = page.getByRole("dialog", { name: /ginger ale/i });
+        await drink
+          .getByRole("button", { name: /Add to order|Ajouter à la commande/i })
+          .click({ timeout: 5000 });
+        const cart = page.getByRole("dialog", { name: /Your order|Votre commande/i });
+        await cart.waitFor({ state: "visible", timeout: 5000 });
+        assert.match(await cart.innerText(), /\$3\.00/);
+        await cart
+          .getByRole("button", { name: /Increase quantity|Augmenter la quantité/i })
+          .click();
+        assert.match(await cart.innerText(), /\$6\.00/);
+        await cart.getByRole("button", { name: /Decrease quantity|Diminuer la quantité/i }).click();
+        assert.match(await cart.innerText(), /\$3\.00/);
+        await cart.getByRole("button", { name: /Remove|Retirer/i }).click();
+        assert.equal(await cart.getByRole("button", { name: /Continue|Continuer/i }).count(), 0);
+        console.log(`Cart verified ${lang} ${width}px · add, increase, decrease and remove`);
         assert.deepEqual(errors, [], "Client runtime errors");
       } finally {
         await context.close();

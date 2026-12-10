@@ -121,3 +121,16 @@ jobs:
         env:
           PPP_TEST_DATABASE_URL: postgres://ppp_ci_role:ppp-ci-tenant-test-password@127.0.0.1:5432/postgres
         run: bunx vitest run src/lib/orders/__tests__/durable-orders.pg.test.ts src/lib/delivery/__tests__/dispatch.pg.test.ts src/lib/payments/__tests__/interac.pg.test.ts src/lib/payments/bmo/__tests__/bmo.pg.test.ts
+
+  container:
+    name: Verify the production image without merchant services
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the application with its revision
+        run: docker build --build-arg SOURCE_COMMIT="$GITHUB_SHA" -t place-afrique:ci .
+      - name: Verify the image on loopback with a read-only filesystem
+        run: docker run --rm --network=none --read-only place-afrique:ci node scripts/check-container.mjs "$GITHUB_SHA"
