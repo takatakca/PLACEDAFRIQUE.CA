@@ -151,3 +151,12 @@ Statut : **NON FINALISÉ / pas de preuve 100 % LIVE certifiée**. Aucun merge, a
 - **Google Drive** : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; non synchronisé, attente administrateur d'intégration.
 
 Détail de la sonde, états, owners et ordre des actions : suivi/CONTROLE-2026-12-11-1225-HNE.md. Aucun merge, review, déploiement, achat, paiement, commande, email ou partage de données personnelles effectué.
+
+
+## Dernier contrôle — 2026-12-11 17:54 UTC
+
+- Place Afrique CI #44 48840939333 : completed/success 3/3 sur le HEAD de PR #1 59b3ff2c12f98057f54eed5c5fb9560740ea22d7. PR #1 reste OPEN/DRAFT, sans review.
+- Alias LIVE : six GET HTTP 200; DNS 209.145.49.63; TLS validé/certificat exact; health SHA applicatif 007932617ff5f6e41cd911555f3f80ed35316796, service=bmbd attendu selon le modèle des 17 alias.
+- Rendu même preuve : 192 articles accueil, 17 catégories/195 produits menu; une mention BMBD accueil/menu; Rewards préparation; Gift Cards non confirmées.
+- Les blocages déjà décrits ne sont pas levés : Matt doit arbitrer 10 plats vs menu partagé, PR BMBD #42 nécessite revue propriétaire, feed Clover 200 non prouvé, données B12/Loi 25 et prix/heures en attente, apex/www pas comparés dans cette passe.
+- CD BMBD documentaire et skipped : aucun nouveau déploiement applicatif démontré. Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, donc non synchronisé.
