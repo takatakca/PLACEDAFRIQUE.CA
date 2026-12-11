@@ -169,3 +169,14 @@ Détail de la sonde, états, owners et ordre des actions : suivi/CONTROLE-2026-1
 - Rendu 192 articles accueil; 17 catégories/195 produits menu; une mention BMBD résiduelle accueil/menu; Rewards en préparation et Gift Cards non confirmées.
 - Blocages inchangés : Matt arbitrage menu partagé vs dix plats; revue propriétaire PR BMBD #42; Clover feed HTTP 200 non prouvé; apex/www exact-SHA pas recontrôlés; B12/Loi 25/conditions et prix/heures à approuver.
 - Google Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation.
+
+
+## Actualisation 2026-12-11 18:12–18:32 UTC
+
+- PR Place Afrique #1 : OPEN/DRAFT, HEAD 7fe112c95bc1e44696b473f8127886911b82c27f, base main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; CI #46 48844390072 success 3/3; zéro review.
+- Alias Place Afrique : contrôle GET-only 18:12:52–18:13:01 UTC. DNS 209.145.49.63; /, /menu, /order, /robots.txt, /sitemap.xml, /healthz tous HTTP 200; TLS validé et certificat exact CN/SAN jusqu'au 11 mars 2027; health ok / bmbd / SHA 007932617ff5f6e41cd911555f3f80ed35316796.
+- Rendu : accueil 192 articles; menu 17 catégories / 195 produits; une mention BMBD sur chacun; Order sans lien marchand externe dans l'échantillon; Rewards en préparation; Gift Cards non confirmées.
+- BMBD courant : main 1096275259d0ac5ce1e7757a3088bfd9c37c561e; PR #42 HEAD 3dd6aac72e2254d2e286ff76855ae61850703dc9, base main, CI 48848099562 success 2/2, aucune review.
+- CD BMBD 48848178963 = documentation-only; credential, sync, queue, observation et preuve exact LIVE skipped. CD 48848277806 skipped. Aucun déploiement applicatif récent établi.
+- Bloqueurs précis : Matt doit arbitrer menu dix plats vs catalogue partagé 195 et confirmer architecture; Matt/mainteneur doit revoir PR #42; admin GitHub doit vérifier/configurer secret Coolify scoped BMBD (dernier échec secret connu à 48830291973; état actuel non revalidé); opérateur doit faire exact-SHA apex/www et Clover HTTP 200 + parité après autorisation; Matt/Pierre doivent fournir B12/Loi25/EFVP/termes/prix/heures approuvés; admin intégrations doit réactiver Drive.
+- Google Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation.

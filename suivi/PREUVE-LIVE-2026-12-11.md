@@ -71,3 +71,23 @@ La sonde alias la plus récente de la présente reprise est le log CI Place Afri
 La preuve CI runner de BMBD CD `48830291973` à 16:54 UTC visait le domaine apex `bmbd.ca`, pas l'alias Place Afrique; elle a constaté `service=bmbd, commit=f5b7aa2...` au lieu du SHA cible `007932617...`. Le CD a échoué avant l'appel Coolify faute de repository secret `BMBD_COOLIFY_API_TOKEN` (ou alias `COOLIFY_TOKEN` / `COOLIFY_API_TOKEN`). BMBD main `c79dcb9...` contient désormais les merges PR #43/#44 et une mise à jour documentaire; le CD ultérieur `48835900217` est sauté car documentaire seulement.
 
 BMBD PR #42 est encore OPEN/DRAFT, sans review, head `dab609f3...`, CI `48835739368` verte 2/2. Cette PR traite le sélecteur BMBD NDG hérité sur les alias; elle n'est pas fusionnée ni déployée. Exactes décisions propriétaire/opérateur consignées dans `suivi/CONTROLE-2026-12-11-1225-HNE.md`.
+
+
+---
+
+## Nouvelle preuve publique — CI Place Afrique #46 (18:12 UTC)
+
+Source : run CI `48844390072`, job public read-only `150192672633`, HEAD PR #1 `7fe112c95bc1e44696b473f8127886911b82c27f`.
+
+- DNS : `placeafrique.on2go.ca` → `209.145.49.63`.
+- GET `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` : tous HTTP 200; TLS curl verify result = 0.
+- Certificat Let's Encrypt YR2, CN/SAN `placeafrique.on2go.ca`, validité 11 Dec 2026–11 Mar 2027.
+- `/healthz` : `status=ok service=bmbd commit=007932617ff5f6e41cd911555f3f80ed35316796`; service bmbd conforme à l'architecture alias partagée.
+- Browser GET-only : /, /menu, /order, /rewards, /gift-cards HTTP 200, FR-CA, pas de PPP, aucune erreur JS ni overflow. Accueil 192 articles, menu 17 catégories/195 produits; une mention BMBD sur accueil et menu; aucun href externe de commande trouvé dans l'échantillon /order; Rewards en préparation; Gift Cards non confirmées.
+- Cette preuve ne valide pas bmbd.ca/www, le feed Clover, le checkout ou une transaction.
+- PR #1 toujours OPEN/DRAFT, 64 commits, 454 fichiers, zéro review. CI #46 success 3/3.
+
+### État en lien
+BMBD main 1096275259d0ac5ce1e7757a3088bfd9c37c561e; PR #42 HEAD 3dd6aac72e2254d2e286ff76855ae61850703dc9, base main, CI 48848099562 success 2/2, 0 reviews. CD 48848178963 documentation-only et 48848277806 skipped. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, non synchronisé.
+
+**Bloqueurs :** Matt décide 10 plats vs menu 195; mainteneur/Matt review PR #42; administrateur vérifie/crée secret Coolify scoped BMBD; opérateur exact-SHA apex/www et Clover HTTP 200/inventaire; Matt/Pierre valident B12/Loi25/termes; admin intégration réactive Drive.
