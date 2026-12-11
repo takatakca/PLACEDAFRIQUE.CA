@@ -1,3 +1,5 @@
+> **Note de correction à lire avant les relevés historiques ci-dessous (11 décembre 2026, 12 h 25 HNE).** L'interprétation initiale « mauvais service parce que `service=bmbd` » est supersédée : la décision Matt documentée dans `takatakca/BMBD.CA/docs/ON2GO-SOUS-DOMAINES-2026-12-11.md` place `placeafrique.on2go.ca` sur l'application BMBD multi-marques partagée. `service=bmbd` est donc compatible avec l'architecture voulue. Le conflit restant porte sur la documentation Place Afrique qui décrit une ressource dédiée et sur la différence de menu (10 plats dans PR #1 vs menu commun dans la note BMBD), ainsi que sur les libellés BMBD hérités. Lire en priorité la section « Correctif de lecture de l'architecture » ajoutée en fin de fichier et `suivi/CONTROLE-2026-12-11-1225-HNE.md`. Les résultats HTTP/TLS ci-dessous restent des observations horodatées, pas une preuve fraîche au moment de chaque reprise.
+
 # Preuve LIVE et état CI — Place Afrique — 11 décembre 2026
 
 ## Références GitHub vérifiées
