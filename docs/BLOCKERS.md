@@ -81,3 +81,31 @@ Analyse concurrent : `docs/ANALYSE-CONCURRENT-2026-12-09.md`.
 - Google Drive toujours indisponible dans cette session (`DISABLED_BY_ADMIN` précédemment signalé; aucun connecteur Drive exposé). Non synchronisé.
 - Aucun secret ni donnée personnelle ajouté; aucun changement Coolify/DNS/proxy, merge, déploiement, achat, paiement, commande ou courriel.
 - Rapport détaillé : `suivi/PREUVE-LIVE-2026-12-11.md`.
+
+
+## Contrôle 2026-12-11 12:25 HNE — correction d'architecture et nouveaux blocages exacts
+
+Cette section remplace les conclusions antérieures qui qualifiaient automatiquement `service=bmbd` de mauvais service. La note propriétaire BMBD `docs/ON2GO-SOUS-DOMAINES-2026-12-11.md` (décision Matt du 11 décembre, 01:31 EST) décrit explicitement `placeafrique.on2go.ca` comme l'un des 17 alias d'une application Coolify partagée BMBD. Dans cette architecture, `service=bmbd` est attendu.
+
+**Conflit à arbitrer par Matt :**
+- `docs/DEPLOYMENT.md` Place Afrique décrit encore une ressource dédiée et exige `service=place-afrique`.
+- La note propriétaire BMBD décrit l'app partagée avec menu/prix/Clover communs.
+- Le corps de la PR Place Afrique #1 annonce un menu limité à dix plats.
+Ne pas modifier FQDN, proxy, service, menu ou prix avant que Matt ait confirmé la référence canonique; le rapport détaillé `suivi/CONTROLE-2026-12-11-1225-HNE.md` garde les deux sources et ce conflit.
+
+**Nouvelles preuves :**
+- Place Afrique PR #1 head `7db52c0...`, OPEN/DRAFT, 49 commits, 453 fichiers; CI #37 `48825338675` success 3/3 jobs.
+- Sonde alias directe incluse à la CI #37 (16:30 UTC) : DNS `209.145.49.63`, six routes HTTP 200, TLS validé, /healthz `service=bmbd`, SHA `df6cd514...`. Rendu : 192 articles accueil, 17 catégories / 195 produits menu, BMBD mention et sélecteur/copy « BMBD NDG » résiduel.
+- BMBD main `c79dcb9...`; les merges applicatifs PR #43 et #44 portent l'app au SHA `007932617...`. Le CD #48830291973 a échoué car secret Coolify manquant; sa preuve sur `bmbd.ca` apex a trouvé SHA `f5b7aa2...`, pas `007932...`. Ne pas présenter cette preuve apex comme un contrôle postérieur direct de l'alias Place Afrique.
+- BMBD PR #42 : OPEN/DRAFT, head actuel `dab609f3...`, base c79dcb9, aucune review; CI #48835739368 verte 2/2. Correctif du sélecteur de succursale qui affichait les données héritées BMBD; non fusionné/non déployé.
+
+**Blocages et actions exactes :**
+1. Administrateur GitHub BMBD : ajouter repository Actions secret `BMBD_COOLIFY_API_TOKEN` (ou `COOLIFY_TOKEN` / `COOLIFY_API_TOKEN` acceptés), jeton Coolify minimal pour l'application BMBD `td7hwku7bjyfq5gb82fotapc`. Ne pas afficher sa valeur.
+2. Matt : revoir/approuver ou refuser PR BMBD #42, décider explicitement quand la branche peut quitter Draft et être fusionnée; aucune review/merge automatique.
+3. Matt : arbitrer le conflit du menu partagé vs menu Place Afrique limité à dix plats et du runbook dédié vs alias BMBD partagé; aligner les notes avant livraison.
+4. Opérateur Coolify : après disponibilité du secret et approbations/merge autorisés, relancer le CD sur le SHA courant; vérifier sur `placeafrique.on2go.ca` le SHA exact, DNS/TLS, six routes, rendu de marque, sélection cuisine et liens par succursale. Ne pas tester commande/paiement.
+5. Clover : notes BMBD récentes signalent encore un feed public HTTP 503; aucun HTTP 200 Clover frais et concordant n'est certifié ici. Vérifier lecture seule après déploiement autorisé.
+6. Matt/conformité : livrer et approuver les pièces B12, menu/prix/horaires, marchand Clover et 6280 vs 6284 avant certification.
+
+Google Drive : dernière note BMBD confirme `google-drive=DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucune synchronisation effectuée.
+Statut : **NON FINALISÉ / pas de preuve 100 % LIVE certifiée**. Aucun merge, approbation, déploiement, transaction ou courriel.
