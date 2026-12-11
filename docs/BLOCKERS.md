@@ -136,3 +136,18 @@ Statut : **NON FINALISÉ / pas de preuve 100 % LIVE certifiée**. Aucun merge, a
 - Clover : pas de HTTP 200 frais certifié pour le feed, derniers notes historiques signalent 503; vérifier ensuite en lecture seule. B12, prix, heures et marchand Clover restent soumis aux confirmations propriétaire.
 - Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, non synchronisé.
 - Détails : `suivi/CONTROLE-2026-12-11-1225-HNE.md`. Aucun merge, review, déploiement, paiement, commande ou courriel.
+
+
+## Actualisation 2026-12-11 17:39–17:48 UTC — statut et actions non levées
+
+- **CI Place Afrique** : PR #1 HEAD 94680fa92401e6a0000c5b409277c152e46357ee, OPEN/DRAFT, aucune review; run #43 48838161157 success 3/3.
+- **LIVE alias** : placeafrique.on2go.ca DNS 209.145.49.63; six routes de diagnostic HTTP 200; certificat Let's Encrypt exact CN/SAN et validation TLS réussie; health SHA 007932617ff5f6e41cd911555f3f80ed35316796, service=bmbd conforme à l'alias partagé.
+- **Brand/menu** : une mention BMBD demeure sur accueil/menu; menu 17 catégories / 195 produits, en conflit documentaire avec le scope 10 plats du PR #1. Matt doit choisir la source de vérité avant changement menu/prix/routage.
+- **BMBD PR #42** : OPEN/DRAFT, HEAD e09f96d252f7207a8e899230044cda4628fd932a, CI 48840160979 success 2/2, aucune review; owner/maintainer doit relire et actualiser la description de PR qui conserve un ancien HEAD/run.
+- **CD** : derniers runs documentaires n'ont pas déployé (étapes Coolify/LIVE skipped ou run skipped). Le dernier CD applicatif relu 48830291973 a échoué sur l'absence du secret accepté par le workflow; admin GitHub doit vérifier/créer BMBD_COOLIFY_API_TOKEN ou alias, à portée minimale de l'app BMBD seulement. L'état actuel du secret n'est pas revalidé.
+- **Clover/commerce** : aucun HTTP 200 feed fraîchement prouvé, aucun lien de commande externe observé dans le rendu testé; opérateur doit valider endpoint/inventaire et le parcours sans soumettre de commande/paiement.
+- **Conformité et données** : Matt/Pierre doivent fournir approbations B12/Loi 25, conditions, horaires/prix/infos de succursale.
+- **DNS apex/www** : non recontrôlés dans cette passe; opérateur doit comparer les SHA apex, www et alias.
+- **Google Drive** : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; non synchronisé, attente administrateur d'intégration.
+
+Détail de la sonde, états, owners et ordre des actions : suivi/CONTROLE-2026-12-11-1225-HNE.md. Aucun merge, review, déploiement, achat, paiement, commande, email ou partage de données personnelles effectué.
