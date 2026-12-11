@@ -91,3 +91,22 @@ Source : run CI `48844390072`, job public read-only `150192672633`, HEAD PR #1 `
 BMBD main 1096275259d0ac5ce1e7757a3088bfd9c37c561e; PR #42 HEAD 3dd6aac72e2254d2e286ff76855ae61850703dc9, base main, CI 48848099562 success 2/2, 0 reviews. CD 48848178963 documentation-only et 48848277806 skipped. Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, non synchronisé.
 
 **Bloqueurs :** Matt décide 10 plats vs menu 195; mainteneur/Matt review PR #42; administrateur vérifie/crée secret Coolify scoped BMBD; opérateur exact-SHA apex/www et Clover HTTP 200/inventaire; Matt/Pierre valident B12/Loi25/termes; admin intégration réactive Drive.
+
+
+## Contrôle et limites de la relève — 2026-12-11, 17 h 55 HNE (UTC 22:55)
+
+### Preuve publique historique la plus récente
+CI #47 / run `48848734527`, commit de documentation Place Afrique `730a2bb87c90f5488725866b18121ca5876dddf0`, completed/success (3/3). Les GET HTTPS du runner du 11 décembre 18:36:18–18:36:27 UTC sur `placeafrique.on2go.ca` ont tous répondu HTTP 200 : `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz`; IP distante `209.145.49.63`; vérification TLS `0`; certificat Let's Encrypt YR2, SAN exact `placeafrique.on2go.ca`. `/healthz` = `{"status":"ok","service":"bmbd","commit":"007932617ff5f6e41cd911555f3f80ed35316796"}`. Le service partagé `bmbd` correspond à la décision d'alias ON2GO et n'est pas une anomalie de nom de service.
+
+Le rendu browser 390px a relevé : accueil HTTP 200, 192 articles, 1 mention BMBD; menu HTTP 200, 17 catégories/195 produits, 1 mention BMBD, présence d'items non propres à Place Afrique (poulet frit, pizzas, poutines, sous-marins); /order HTTP 200, H1 « Commander NDG », aucun href marchand externe détecté dans l'échantillon; Rewards « Les récompenses s'en viennent »; Gift Cards disponibilité/conditions non confirmées et aucune possibilité d'achat/émission/envoi. Pas de débordement horizontal ni d'erreur de page.
+
+### État postérieur — preuve distincte du domaine principal
+BMBD main est maintenant `8049b3d7cb7f6657e9fcacdf34e3947e066c5cc8`; le CD #188 a échoué au secret Coolify et a lu sur `bmbd.ca/healthz` le SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas le code `984c7112f540485da55dc3e36093246f57b04954`. Ce résultat concerne `bmbd.ca`; il ne constitue pas une nouvelle lecture de l'alias Place Afrique. Le CD #189 est documentation-only et saute toutes les étapes de déploiement/proof. Aucune preuve alias plus récente que #47 disponible.
+
+### Limite du nouveau contrôle direct
+Depuis le runtime de la relève, `curl` échoue à résoudre `placeafrique.on2go.ca`, `bmbd.ca` et `www.bmbd.ca` (HTTP 000, erreur DNS locale). L'outil de lecture web signale les URLs directes « not accessible ». Ce résultat de l'environnement n'est ni un code HTTP public, ni une preuve de panne du site. Ne pas présenter les réponses du run #47 comme un contrôle direct fait à 17:55 HNE.
+
+### Décision et blocages restants
+Matt doit trancher le conflit entre les 10 plats du PR Place Afrique et le catalogue/prix/Clover partagé; les contenus visuels et données marque (logo, photos, horaires, adresses et canaux), conditions FR/EN, délégation Loi 25 et EFVP sont à confirmer. Admin GitHub doit fournir le secret Coolify scoped; opérateur doit faire CD approuvé, vérifier exact SHA sur apex/www/alias et feed Clover HTTP 200/parité. Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchronisation.
+
+**État : alias prouvé dans le dernier runner public #47, mais pas certifié à l'instant présent ni à 100 % fonctionnel/commercial/juridique.** Aucun achat, commande, paiement, email, review/approbation, merge ou déploiement.
