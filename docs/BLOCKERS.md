@@ -123,3 +123,16 @@ Statut : **NON FINALISÉ / pas de preuve 100 % LIVE certifiée**. Aucun merge, a
 - **Blocage opérateur/admin :** secret Actions `BMBD_COOLIFY_API_TOKEN` ou alias `COOLIFY_TOKEN`/`COOLIFY_API_TOKEN` absent; après autorisation, admin GitHub l'ajoute avec portée minimale app BMBD `td7hwku7bjyfq5gb82fotapc`, puis opérateur vérifie CD exact SHA et Clover en lecture seule.
 - Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, aucune synchronisation.
 - Détails : `suivi/CONTROLE-2026-12-11-1225-HNE.md`. Aucun merge, déploiement, changement Coolify, achat, paiement, commande ou courriel.
+
+
+## Mise à jour finale — 11 décembre 2026, 12 h 35 HNE
+
+- PR Place Afrique #1 head `ab72d3d...`, OPEN/DRAFT, CI #42 `48837581017` pending sur le dernier SHA; CI #40 `48837110377` success 3/3 sur le head précédent.
+- Sonde publique alias Place Afrique run #40, 17:34 UTC : six HTTP 200, TLS validé, `/healthz` = `service=bmbd`, SHA `007932617...` (dernier SHA applicatif BMBD). Architecture alias partagée confirmée dans la note Matt; service=bmbd est attendu.
+- Résidus d'identité rendus : 1 mention BMBD accueil et 1 menu, 0 /order; le sélecteur cuisine reste l'objet de BMBD PR #42, actuellement OPEN/DRAFT head `72a6353...`, base `ff8723b...`, CI #232 `48836984984` success 2/2, aucun review/merge.
+- Décision propriétaire requise : conflit menu commun 195 produits/17 catégories (instruction multi-marque) vs scope dix plats de PR #1. Matt doit confirmer la référence avant ajuster catalogue ou docs.
+- Opérateur : comparer directement apex `bmbd.ca`, `www.bmbd.ca` et alias Place Afrique. Une ancienne note BMBD indique apex SHA f5b7; l'alias Place Afrique a été mesuré à 007932. Ne pas supposer l'égalité des runtimes sans nouvelle sonde.
+- Administrateur GitHub BMBD : secret Actions `BMBD_COOLIFY_API_TOKEN` (ou alias) à portée minimale pour l'app `td7hwku7bjyfq5gb82fotapc`; nécessaire aux prochains déploiements contrôlés.
+- Clover : pas de HTTP 200 frais certifié pour le feed, derniers notes historiques signalent 503; vérifier ensuite en lecture seule. B12, prix, heures et marchand Clover restent soumis aux confirmations propriétaire.
+- Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, non synchronisé.
+- Détails : `suivi/CONTROLE-2026-12-11-1225-HNE.md`. Aucun merge, review, déploiement, paiement, commande ou courriel.
