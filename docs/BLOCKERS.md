@@ -1,0 +1,195 @@
+# Blocages et décisions ouvertes — Place Afrique
+
+Signé Taktak · 2026-12-06 · branche `taktak/etat-verifie-site-statique` (PR #1, brouillon).
+Règle de travail : un blocage est noté ici et le travail continue sur le reste.
+
+## À décider par Matt (rien n'est envoyé ni déployé sans son « oui » par item)
+
+| # | Sujet | État / ce qui manque |
+|---|-------|----------------------|
+| B1 | **Logo** | Aucun fichier de logo de la marque trouvé (dépôt, Drive). Le site affiche une marque texte (`brand-mark.ts`). Le logo, le favicon et les icônes PWA de PPP ont été retirés (`public/brand`, `public/icons`, `favicon.png`). Envoyer le vrai logo. |
+| B2 | **Photos réelles** | Les images de `src/assets` (accueil, à-propos, pop-up) sont des photos de PPP, pas de Place Afrique. Les photos des 10 plats viennent de Clover (`public/menu/clover`). Il faut les photos réelles de Place Afrique pour remplacer les images PPP restantes (règle : photos réelles seulement). |
+| B3 | **Menu maître v3** | Les prix affichés sont ceux de l'inventaire Clover NDG (non vérifiés contre le catalogue maître v3 : ×1,20 livraison, ×1,15 ramassage, DUO +2,50 $ breuvage seulement, TRIO +5 $, COMBO +7 $ plats principaux seulement). À vérifier avant toute mise en ligne. Les groupes d'options Clover de ces 10 plats viennent aussi de l'inventaire partagé. |
+| B4 | **Clover partagé** | `https://www.clover.com/online-ordering/6280` est partagé avec d'autres marques de NDG ; on ignore s'il liste les plats de Place Afrique. Le site filtre son menu aux 10 plats de la marque (`src/data/menu.ts`). Saint-Léonard : aucune commande en ligne confirmée (liens `null`). |
+| B5 | **Conflits C1–C8** | **C5 (domaine) TRANCHÉ par Matt le 2026-12-06 14:39 : aucun achat ; domaine officiel = sous-domaine `placeafrique.on2go.ca` (on2go.ca appartient déjà au groupe) ; ni placeafrique.ca ni placedafrique.ca.** Hypothèses prises sans réponse de Matt (à corriger au besoin) : aucun courriel affiché publiquement hors celui fourni dans `business.ts`, Hochelaga retiré du site, paiement Clover LIVE seulement (aucun mode test, activation sur « oui » + clés du marchand). Reste :  `docs/ETAT-VERIFIE-2026-12-05.md` : code postal / statut Hochelaga, heures des fiches vs canoniques, courriel (boloncafe.ca vs placeafrique.ca), orthographe du domaine (placeafrique vs placedafrique), noms DoorDash, siège 5837 vs 5839. Règle maître : en cas de conflit, ARRÊTER et demander à Matt. Code postal Saint-Léonard H1S 1M4 : repris tel quel, à confirmer. |
+| B6 | **Offres et fidélité** | `/offers` et `/rewards` sont clonés de PPP. Les règles propres à Place Afrique (offres réelles, programme de fidélité) ne sont pas fournies : aucune offre ni récompense inventée. |
+| B7 | **Textes de marque** | Seuls les textes issus des documents de la marque (plats, adresses, téléphone, heures) sont utilisés. Histoire, équipe, carrières et franchise de PPP ont été retirées ou neutralisées ; la page « À propos » est volontairement courte. |
+| B8 | **Un seul code ou une copie** | `docs/DECISIONS.md` de pppmtl prévoit une base de code multi-marques. Ce dépôt est une copie à marque unique, comme demandé. À trancher : garder la copie ou revenir à la marque `placeafrique` dans pppmtl. |
+| B9 | **Réseaux, avis, Google, TripAdvisor** | Tout ce qui n'est pas confirmé est `null` (jamais copié de PPP). Le téléphone 450-999-4999 est partout sauf TripAdvisor (non configuré). |
+
+## Hors périmètre sans « oui » de Matt
+Achat (domaine, hébergement), déploiement Coolify, envoi de courriels/messages, publication sur les réseaux, commandes réelles Clover. PostgreSQL sur Coolify seulement ; MongoDB et WordPress exclus ; mode LIVE seulement.
+
+— Taktak
+
+## Mise à jour 2026-12-09 — liste exacte de ce qui reste bloqué (rien de plus ne peut avancer sans Matt)
+
+Matt doit **fournir** : (1) logo officiel ; (2) photos réelles de Place Afrique (remplacer les images PPP de `src/assets`) ; (3) clés LIVE du marchand Clover NDG et confirmation que sa page de commande liste bien les plats de Place Afrique ; (4) règles réelles des offres et du programme rewards ; (5) code postal confirmé de Saint-Léonard (H1S 1M4 repris tel quel) ; (6) descriptions/allergènes des plats et statut halal (B10, issu de l'analyse concurrent).
+
+Matt doit **décider/vérifier** : (7) vérification des prix contre le menu maître v3 (×1,20 livraison, ×1,15 ramassage, DUO +2,50 $, TRIO +5 $, COMBO +7 $) ; (8) noms DoorDash ; (9) copie à marque unique ou retour à la base multi-marques de pppmtl ; (10) courriel public (hypothèse : aucun de plus) ; (11) Hochelaga (hypothèse : retiré).
+
+Tranché : domaine `placeafrique.on2go.ca` (2026-12-06). Paiement : LIVE seulement, aucun mode test ; l'« application Clover de test » mentionnée n'est pas utilisée.
+
+Analyse concurrent : `docs/ANALYSE-CONCURRENT-2026-12-09.md`.
+
+## Mise à jour 2026-12-10 (Taktak) — audit du site construit
+
+- **CI :** la tête `170944c` était rouge à cause de 3 erreurs prettier de mon renommage de domaine (corrigées dans le commit suivant). Le job PostgreSQL était vert.
+- **Audit (build node-server, 19 pages explorées depuis `/`) :** toutes répondent 200 ; aucune trace PPP, pppmtl, pizza, poutine, Hochelaga, « boisson » ni texte de remplissage dans le HTML rendu.
+- **Fuites corrigées :** retrait de `public/.well-known/assetlinks.json` (déclarait l'app Android PPP `com.pppmtl.montrealhub` sur le domaine de Place Afrique) et des pages `public/privacy.html` et `public/data-deletion.html` (textes de l'app MontrealHub / Quadro Holdings, pas de Place Afrique). Aucune politique de remplacement n'a été inventée.
+- **Nouveau blocage B12 — pages légales :** Place Afrique n'a ni politique de confidentialité ni conditions. Matt doit fournir ou approuver les textes (`/privacy`, `/terms` renvoient 404). Le point d'API mobile `mobile-api.server.ts` (app PPP, non offerte) référence encore `/privacy.html` et `/data-deletion.html` : sans effet tant qu'aucune app n'existe.
+- **Nouveau conflit C9 — horaires :** la fiche publique `on2go.ca/restaurants/place-afrique/` annonce NDG 16 h 30–3 h 15 et Saint-Léonard 9 h–23 h (relevé par la reprise du 2026-12-10), alors que la directive de Matt et le code disent 11 h–23 h. Le code suit la directive ; la fiche ON2GO est à corriger ou la directive à confirmer par Matt. Rien n'a été changé.
+- **Non vérifié :** la disponibilité HTTP réelle de `placeafrique.on2go.ca` (aucun déploiement, aucun accès depuis cet environnement).
+
+
+## Mise à jour 2026-12-10 — brouillons légaux et validation du menu
+
+- Brouillon des deux pages légales créé dans [docs/drafts/B12-LEGAL-PAGES-DRAFT.md](drafts/B12-LEGAL-PAGES-DRAFT.md). Il prépare `/privacy` et `/terms`, inventorie les flux de données visibles dans le code et liste les éléments à confirmer par le propriétaire et un juriste. **Non approuvé, non publié, routes non créées.** Les champs du responsable vie privée, fournisseurs, régions de traitement, durées de conservation, processus d’incident et conditions commerciales restent à compléter.
+- Fiche de rapprochement créée dans [docs/drafts/MENU-VALIDATION-2026-12-10.md](drafts/MENU-VALIDATION-2026-12-10.md). Elle reprend les 10 identifiants et les prix de base v3/Clover rapportés, les cinq écarts ON2GO et les contrôles de prix par canal/modificateurs. Le fichier maître privé v3 complet n’a pas été relu dans cette session; aucun prix n’a été modifié.
+- Capture publique ON2GO la plus récente consultée le 10 décembre : NDG 16 h–3 h, Saint-Léonard 9 h–21 h; la fiche annonce que les horaires et prix sont un instantané à confirmer. Le code garde 11 h–23 h aux deux cuisines. Conflit toujours ouvert, pas de correction sans Matt. La fiche montre le lien Clover /6280; l’application Clover exige JavaScript et son contenu marchand n’a pas pu être contrôlé par la lecture web.
+- Le domaine propre `placeafrique.on2go.ca` demeure inaccessible à la lecture web sur les six chemins `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml` et `/healthz`. Cette observation ne fournit pas de code HTTP ni de SHA de production; le dernier contrôle technique consigné à 18 h 41 signalait un défaut TLS. Coolify n’a pas été reconfiguré.
+- CI : run #26 `48675360124` a échoué au lint sur le merge SHA `cfe16943555c857d5327c5de4e52ed8bd48ed236`, qui intégrait encore l’ancienne ligne `waitForFunction` non formatée de `scripts/check-storefront.mjs`. La version de ce fichier sur la branche courante est différente (attente explicite du statut de caisse); il faut un run CI sur le nouveau HEAD pour confirmer la correction. Le job Docker et le job PostgreSQL du run #25 `48674073556` ont réussi; son job qualité n’est pas une preuve verte de la branche actuelle.
+- Drive : indisponible sur le forfait/session actuel; aucune lecture ou écriture Drive prétendue. Les notes GitHub sont les seuls fichiers mis à jour.
+- Aucune fusion, publication, configuration de service, transaction, achat ou paiement.
+
+
+## Mise à jour 2026-12-11 — preuve LIVE exacte et blocages opérateur
+
+### État CI / PR
+- PR #1 ouverte, brouillon, non fusionnée, aucune review; HEAD `99e5bec75510960681726654a7aa88636b839175`, base `main` `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`, 45 commits ahead / 0 behind.
+- CI #36 / run `48816943157` : SUCCESS, trois jobs verts (PostgreSQL/tenant isolation, typecheck-lint-tests-build, image Docker). Les sondes publiques du workflow sont informatives et n'échouent pas la CI sur mismatch.
+
+### État LIVE — le domaine répond, la mauvaise application est servie
+- Depuis le runner GitHub le 11 décembre 2026 à 15:46 UTC : DNS `placeafrique.on2go.ca` vers `209.145.49.63`; six routes `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` = HTTP 200, validation TLS curl `0`; certificat Let's Encrypt valide pour le bon SAN/CN.
+- `/healthz` = `status=ok`, **`service=bmbd`**, SHA **`0a6e474638ca4d4496ffa8e75adc63cdca684f20`**. `docs/DEPLOYMENT.md` Place Afrique attend une ressource dédiée, `service=place-afrique`, port 3000 et SHA exact de la livraison. La réponse LIVE ne satisfait pas ce contrat.
+- Rendu navigateur public : accueil 192 articles avec 10 mentions BMBD; menu 17 catégories / 195 produits avec pizza/poutine/sous-marins et une mention BMBD; /order HTTP 200 mais aucun lien externe de commande détecté dans les liens observés; Rewards en préparation; cartes-cadeaux non confirmées. Périmètre attendu Place Afrique de 10 plats non reflété. Ce diagnostic est lecture seule, sans login, formulaire, commande ni API marchande.
+- Conclusion : **DNS/TLS et HTTP fonctionnent, mais le domaine sert du contenu BMBD et pas le service/SHA Place Afrique. Ce n'est PAS 100 % LIVE.**
+
+### Blocage opérateur immédiat
+1. Dans Coolify, relever sans modification la ressource exacte recevant `placeafrique.on2go.ca`, son dépôt/branche/SHA, port, health check, proxy et domaines. Comparer au contrat Place Afrique dédié de `docs/DEPLOYMENT.md`.
+2. Matt doit décider si le sous-domaine doit viser une ressource Place Afrique dédiée (attendu par le dépôt) ou un alias multi-marque BMBD. Aucun changement de proxy ni ressource avant cette décision explicite.
+3. Dépôt BMBD distinct : main observé `df6cd5141c1e9c1638346bc9032e345308d1d40c`; CI `48824186248` verte, mais déploiement `48824340045` échoué à cause du secret Actions manquant `BMBD_COOLIFY_API_TOKEN` (ou l'un des alias acceptés `COOLIFY_TOKEN` / `COOLIFY_API_TOKEN`). Le contrôle exact-SHA a encore reçu `0a6e474...` au lieu de `df6cd514...`. Le propriétaire/opérateur BMBD doit restaurer le secret dans les paramètres Actions (valeur jamais copiée dans les notes) puis relancer la livraison **uniquement si** l'architecture BMBD partagée a été approuvée. Ce déploiement BMBD est distinct de la PR Place Afrique.
+4. Après routage/déploiement autorisé : vérifier `/healthz` = `status=ok`, `service=place-afrique`, commit exact; six routes HTTP 200/TLS valide; rendu mobile; dix articles approuvés; absence de contenu BMBD/PPP; lien de commande par succursale sans soumettre de commande.
+
+### Blocages Matt (aucune résolution autonome)
+- Décision d'architecture dédiée vs alias BMBD; approbation PR #1 et livraison.
+- Confirmer menu maître v3, les cinq écarts de prix, prix par canal, heures, marchand Clover et 6280 vs 6284 / destination d'impression, commande Saint-Léonard.
+- Logo/photos, offres/rewards/gift-cards, allergènes/ingrédients/statut halal, plateformes, identité légale et tous champs B12 doivent être fournis/approuvés.
+- Aucune fusion, publication, commande ou paiement sans approbation explicite.
+
+### Drive et garde-fous
+- Google Drive toujours indisponible dans cette session (`DISABLED_BY_ADMIN` précédemment signalé; aucun connecteur Drive exposé). Non synchronisé.
+- Aucun secret ni donnée personnelle ajouté; aucun changement Coolify/DNS/proxy, merge, déploiement, achat, paiement, commande ou courriel.
+- Rapport détaillé : `suivi/PREUVE-LIVE-2026-12-11.md`.
+
+
+## Contrôle 2026-12-11 12:25 HNE — correction d'architecture et nouveaux blocages exacts
+
+Cette section remplace les conclusions antérieures qui qualifiaient automatiquement `service=bmbd` de mauvais service. La note propriétaire BMBD `docs/ON2GO-SOUS-DOMAINES-2026-12-11.md` (décision Matt du 11 décembre, 01:31 EST) décrit explicitement `placeafrique.on2go.ca` comme l'un des 17 alias d'une application Coolify partagée BMBD. Dans cette architecture, `service=bmbd` est attendu.
+
+**Conflit à arbitrer par Matt :**
+- `docs/DEPLOYMENT.md` Place Afrique décrit encore une ressource dédiée et exige `service=place-afrique`.
+- La note propriétaire BMBD décrit l'app partagée avec menu/prix/Clover communs.
+- Le corps de la PR Place Afrique #1 annonce un menu limité à dix plats.
+Ne pas modifier FQDN, proxy, service, menu ou prix avant que Matt ait confirmé la référence canonique; le rapport détaillé `suivi/CONTROLE-2026-12-11-1225-HNE.md` garde les deux sources et ce conflit.
+
+**Nouvelles preuves :**
+- Place Afrique PR #1 head `7db52c0...`, OPEN/DRAFT, 49 commits, 453 fichiers; CI #37 `48825338675` success 3/3 jobs.
+- Sonde alias directe incluse à la CI #37 (16:30 UTC) : DNS `209.145.49.63`, six routes HTTP 200, TLS validé, /healthz `service=bmbd`, SHA `df6cd514...`. Rendu : 192 articles accueil, 17 catégories / 195 produits menu, BMBD mention et sélecteur/copy « BMBD NDG » résiduel.
+- BMBD main `c79dcb9...`; les merges applicatifs PR #43 et #44 portent l'app au SHA `007932617...`. Le CD #48830291973 a échoué car secret Coolify manquant; sa preuve sur `bmbd.ca` apex a trouvé SHA `f5b7aa2...`, pas `007932...`. Ne pas présenter cette preuve apex comme un contrôle postérieur direct de l'alias Place Afrique.
+- BMBD PR #42 : OPEN/DRAFT, head actuel `dab609f3...`, base c79dcb9, aucune review; CI #48835739368 verte 2/2. Correctif du sélecteur de succursale qui affichait les données héritées BMBD; non fusionné/non déployé.
+
+**Blocages et actions exactes :**
+1. Administrateur GitHub BMBD : ajouter repository Actions secret `BMBD_COOLIFY_API_TOKEN` (ou `COOLIFY_TOKEN` / `COOLIFY_API_TOKEN` acceptés), jeton Coolify minimal pour l'application BMBD `td7hwku7bjyfq5gb82fotapc`. Ne pas afficher sa valeur.
+2. Matt : revoir/approuver ou refuser PR BMBD #42, décider explicitement quand la branche peut quitter Draft et être fusionnée; aucune review/merge automatique.
+3. Matt : arbitrer le conflit du menu partagé vs menu Place Afrique limité à dix plats et du runbook dédié vs alias BMBD partagé; aligner les notes avant livraison.
+4. Opérateur Coolify : après disponibilité du secret et approbations/merge autorisés, relancer le CD sur le SHA courant; vérifier sur `placeafrique.on2go.ca` le SHA exact, DNS/TLS, six routes, rendu de marque, sélection cuisine et liens par succursale. Ne pas tester commande/paiement.
+5. Clover : notes BMBD récentes signalent encore un feed public HTTP 503; aucun HTTP 200 Clover frais et concordant n'est certifié ici. Vérifier lecture seule après déploiement autorisé.
+6. Matt/conformité : livrer et approuver les pièces B12, menu/prix/horaires, marchand Clover et 6280 vs 6284 avant certification.
+
+Google Drive : dernière note BMBD confirme `google-drive=DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucune synchronisation effectuée.
+Statut : **NON FINALISÉ / pas de preuve 100 % LIVE certifiée**. Aucun merge, approbation, déploiement, transaction ou courriel.
+
+
+## Preuve alias fraîche — 11 décembre 2026, 17:31 UTC
+
+- Place Afrique CI run #38 `48836794031` success 3/3. Son contrôle read-only sur le vrai alias `placeafrique.on2go.ca` a obtenu six HTTP 200, DNS `209.145.49.63`, TLS verify 0; `/healthz` = `service=bmbd`, SHA `007932617ff5f6e41cd911555f3f80ed35316796`.
+- La note propriétaire BMBD confirme que l'alias partage l'app BMBD : cette valeur de service est conforme. Le SHA correspond au dernier commit applicatif sur BMBD main (c79dcb9 suivant = doc seulement).
+- Rendu public : accueil 192 articles/1 mention BMBD; menu 17 catégories/195 produits/1 mention BMBD; order 0 mention BMBD mais aucun lien marchand externe détecté; Rewards "en préparation"; Gift Cards conditions non confirmées.
+- PR BMBD #42 reste OPEN/DRAFT, head `dab609f3...`, CI 48835739368 success 2/2. Aucun review/merge; elle corrige le sélecteur de cuisine hérité.
+- BMBD feed Clover : aucun résultat HTTP 200 frais; note BMBD récente signale HTTP 503. Pas de certification de transaction/commande.
+- PR Place Afrique #1 head `707af28...`; CI #40 `48837110377` était en cours à 17:32 UTC sur le HEAD final. Run #38 sur le head antérieur est vert.
+- **Blocage propriétaire :** confirmer conflit menu partagé 195 vs scope dix plats du PR #1; approuver ou refuser la PR BMBD #42; fournir/approuver B12 et détails Clover/prix/horaires.
+- **Blocage opérateur/admin :** secret Actions `BMBD_COOLIFY_API_TOKEN` ou alias `COOLIFY_TOKEN`/`COOLIFY_API_TOKEN` absent; après autorisation, admin GitHub l'ajoute avec portée minimale app BMBD `td7hwku7bjyfq5gb82fotapc`, puis opérateur vérifie CD exact SHA et Clover en lecture seule.
+- Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, aucune synchronisation.
+- Détails : `suivi/CONTROLE-2026-12-11-1225-HNE.md`. Aucun merge, déploiement, changement Coolify, achat, paiement, commande ou courriel.
+
+
+## Mise à jour finale — 11 décembre 2026, 12 h 35 HNE
+
+- PR Place Afrique #1 head `ab72d3d...`, OPEN/DRAFT, CI #42 `48837581017` pending sur le dernier SHA; CI #40 `48837110377` success 3/3 sur le head précédent.
+- Sonde publique alias Place Afrique run #40, 17:34 UTC : six HTTP 200, TLS validé, `/healthz` = `service=bmbd`, SHA `007932617...` (dernier SHA applicatif BMBD). Architecture alias partagée confirmée dans la note Matt; service=bmbd est attendu.
+- Résidus d'identité rendus : 1 mention BMBD accueil et 1 menu, 0 /order; le sélecteur cuisine reste l'objet de BMBD PR #42, actuellement OPEN/DRAFT head `72a6353...`, base `ff8723b...`, CI #232 `48836984984` success 2/2, aucun review/merge.
+- Décision propriétaire requise : conflit menu commun 195 produits/17 catégories (instruction multi-marque) vs scope dix plats de PR #1. Matt doit confirmer la référence avant ajuster catalogue ou docs.
+- Opérateur : comparer directement apex `bmbd.ca`, `www.bmbd.ca` et alias Place Afrique. Une ancienne note BMBD indique apex SHA f5b7; l'alias Place Afrique a été mesuré à 007932. Ne pas supposer l'égalité des runtimes sans nouvelle sonde.
+- Administrateur GitHub BMBD : secret Actions `BMBD_COOLIFY_API_TOKEN` (ou alias) à portée minimale pour l'app `td7hwku7bjyfq5gb82fotapc`; nécessaire aux prochains déploiements contrôlés.
+- Clover : pas de HTTP 200 frais certifié pour le feed, derniers notes historiques signalent 503; vérifier ensuite en lecture seule. B12, prix, heures et marchand Clover restent soumis aux confirmations propriétaire.
+- Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, non synchronisé.
+- Détails : `suivi/CONTROLE-2026-12-11-1225-HNE.md`. Aucun merge, review, déploiement, paiement, commande ou courriel.
+
+
+## Actualisation 2026-12-11 17:39–17:48 UTC — statut et actions non levées
+
+- **CI Place Afrique** : PR #1 HEAD 94680fa92401e6a0000c5b409277c152e46357ee, OPEN/DRAFT, aucune review; run #43 48838161157 success 3/3.
+- **LIVE alias** : placeafrique.on2go.ca DNS 209.145.49.63; six routes de diagnostic HTTP 200; certificat Let's Encrypt exact CN/SAN et validation TLS réussie; health SHA 007932617ff5f6e41cd911555f3f80ed35316796, service=bmbd conforme à l'alias partagé.
+- **Brand/menu** : une mention BMBD demeure sur accueil/menu; menu 17 catégories / 195 produits, en conflit documentaire avec le scope 10 plats du PR #1. Matt doit choisir la source de vérité avant changement menu/prix/routage.
+- **BMBD PR #42** : OPEN/DRAFT, HEAD e09f96d252f7207a8e899230044cda4628fd932a, CI 48840160979 success 2/2, aucune review; owner/maintainer doit relire et actualiser la description de PR qui conserve un ancien HEAD/run.
+- **CD** : derniers runs documentaires n'ont pas déployé (étapes Coolify/LIVE skipped ou run skipped). Le dernier CD applicatif relu 48830291973 a échoué sur l'absence du secret accepté par le workflow; admin GitHub doit vérifier/créer BMBD_COOLIFY_API_TOKEN ou alias, à portée minimale de l'app BMBD seulement. L'état actuel du secret n'est pas revalidé.
+- **Clover/commerce** : aucun HTTP 200 feed fraîchement prouvé, aucun lien de commande externe observé dans le rendu testé; opérateur doit valider endpoint/inventaire et le parcours sans soumettre de commande/paiement.
+- **Conformité et données** : Matt/Pierre doivent fournir approbations B12/Loi 25, conditions, horaires/prix/infos de succursale.
+- **DNS apex/www** : non recontrôlés dans cette passe; opérateur doit comparer les SHA apex, www et alias.
+- **Google Drive** : toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; non synchronisé, attente administrateur d'intégration.
+
+Détail de la sonde, états, owners et ordre des actions : suivi/CONTROLE-2026-12-11-1225-HNE.md. Aucun merge, review, déploiement, achat, paiement, commande, email ou partage de données personnelles effectué.
+
+
+## Dernier contrôle — 2026-12-11 17:54 UTC
+
+- Place Afrique CI #44 48840939333 : completed/success 3/3 sur le HEAD de PR #1 59b3ff2c12f98057f54eed5c5fb9560740ea22d7. PR #1 reste OPEN/DRAFT, sans review.
+- Alias LIVE : six GET HTTP 200; DNS 209.145.49.63; TLS validé/certificat exact; health SHA applicatif 007932617ff5f6e41cd911555f3f80ed35316796, service=bmbd attendu selon le modèle des 17 alias.
+- Rendu même preuve : 192 articles accueil, 17 catégories/195 produits menu; une mention BMBD accueil/menu; Rewards préparation; Gift Cards non confirmées.
+- Les blocages déjà décrits ne sont pas levés : Matt doit arbitrer 10 plats vs menu partagé, PR BMBD #42 nécessite revue propriétaire, feed Clover 200 non prouvé, données B12/Loi 25 et prix/heures en attente, apex/www pas comparés dans cette passe.
+- CD BMBD documentaire et skipped : aucun nouveau déploiement applicatif démontré. Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, donc non synchronisé.
+
+
+## Confirmation CI #45 — 2026-12-11 18:09 UTC
+
+- Place Afrique PR #1 HEAD 5f38cbe78b804c70af4b0ef585b4090b67f2786d; CI run 48843802439 success 3/3.
+- Alias proof read-only : DNS 209.145.49.63, six routes HTTP 200, TLS validé, certificat exact CN/SAN; health service=bmbd, SHA 007932617ff5f6e41cd911555f3f80ed35316796.
+- Rendu 192 articles accueil; 17 catégories/195 produits menu; une mention BMBD résiduelle accueil/menu; Rewards en préparation et Gift Cards non confirmées.
+- Blocages inchangés : Matt arbitrage menu partagé vs dix plats; revue propriétaire PR BMBD #42; Clover feed HTTP 200 non prouvé; apex/www exact-SHA pas recontrôlés; B12/Loi 25/conditions et prix/heures à approuver.
+- Google Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation.
+
+
+## Actualisation 2026-12-11 18:12–18:32 UTC
+
+- PR Place Afrique #1 : OPEN/DRAFT, HEAD 7fe112c95bc1e44696b473f8127886911b82c27f, base main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; CI #46 48844390072 success 3/3; zéro review.
+- Alias Place Afrique : contrôle GET-only 18:12:52–18:13:01 UTC. DNS 209.145.49.63; /, /menu, /order, /robots.txt, /sitemap.xml, /healthz tous HTTP 200; TLS validé et certificat exact CN/SAN jusqu'au 11 mars 2027; health ok / bmbd / SHA 007932617ff5f6e41cd911555f3f80ed35316796.
+- Rendu : accueil 192 articles; menu 17 catégories / 195 produits; une mention BMBD sur chacun; Order sans lien marchand externe dans l'échantillon; Rewards en préparation; Gift Cards non confirmées.
+- BMBD courant : main 1096275259d0ac5ce1e7757a3088bfd9c37c561e; PR #42 HEAD 3dd6aac72e2254d2e286ff76855ae61850703dc9, base main, CI 48848099562 success 2/2, aucune review.
+- CD BMBD 48848178963 = documentation-only; credential, sync, queue, observation et preuve exact LIVE skipped. CD 48848277806 skipped. Aucun déploiement applicatif récent établi.
+- Bloqueurs précis : Matt doit arbitrer menu dix plats vs catalogue partagé 195 et confirmer architecture; Matt/mainteneur doit revoir PR #42; admin GitHub doit vérifier/configurer secret Coolify scoped BMBD (dernier échec secret connu à 48830291973; état actuel non revalidé); opérateur doit faire exact-SHA apex/www et Clover HTTP 200 + parité après autorisation; Matt/Pierre doivent fournir B12/Loi25/EFVP/termes/prix/heures approuvés; admin intégrations doit réactiver Drive.
+- Google Drive : DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation.
+
+
+## Actualisation des blocages — 2026-12-11, 17 h 55 HNE (UTC 22:55)
+
+
+
+- 2026-12-11, 17 h 55 HNE (UTC 22:55) | ChatGPT | PR #1 / `taktak/etat-verifie-site-statique` | EN COURS — NON FINALISÉ. HEAD `730a2bb87c90f5488725866b18121ca5876dddf0`, base main `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`, OPEN/DRAFT/non fusionnée, 65 commits/454 fichiers, zéro review. CI Place Afrique #47 / `48848734527` : completed/success, 3/3 jobs. La preuve publique du runner (18:36:18–18:36:27 UTC) a confirmé DNS `placeafrique.on2go.ca → 209.145.49.63`, GET `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` = HTTP 200, TLS validé (`tls_verify=0`), certificat SAN exact `placeafrique.on2go.ca`, health `service=bmbd`, SHA `007932617ff5f6e41cd911555f3f80ed35316796`. Le navigateur a vu accueil 192 articles/1 mention BMBD; menu 17 catégories/195 produits/1 mention BMBD, présence de contenu générique (poulet frit, poutine, pizza, sous-marins); /order « Commander NDG », aucun href Clover/UberEats/DoorDash/Skip dans l'échantillon; Rewards « s'en viennent »; Gift Cards disponibilité/conditions non confirmées. Preuve historique du 11 déc. 18:36 UTC, pas une nouvelle sonde faite à 17:55 HNE. Depuis cet environnement, curl ne résout pas les hôtes et le lecteur web refuse leur ouverture : aucune prétention de disponibilité LIVE fraîche.
+- BMBD actuel : main `8049b3d7cb7f6657e9fcacdf34e3947e066c5cc8` (code principal `984c7112f540485da55dc3e36093246f57b04954`), CI main #259 / `48893757012` success 2/2. Le code source inclut deux évolutions récentes : catalogue avec traiteur NOEL Clover (434,88 $; ID `7X4NWSHNHSJTM`) et alias de domaines .ca pour les marques, dont Place Afrique; elles ne doivent pas être présumées déployées sur l'alias Place Afrique. CD #188 / `48885495194` failed : credential gate exact `Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret.`; Coolify sync/queue/observe skipped; health lu sur bmbd.ca à 22:05 UTC = SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`, et non `984c7112f540485da55dc3e36093246f57b04954`. CD #189 / `48893844841` est success documentaire uniquement : credential, sync, deploy, observe et preuve LIVE tous skipped. L'ancien health alias Place Afrique au run #47 était `007932...`; aucun contrôle direct plus récent n'est lisible ici.
+- BMBD PR #42 : branche remise à niveau sur le main `8049b3d...` par merge commit `d751f9b717c26bae0230aca8e2069b0569c7fc3f`. Le compare direct main → branche donne 38 commits en avance, 0 en retard et 12 chemins de code modifiés (diff de la PR préservé; aucun chevauchement de fichiers avec les deux commits de code main intégrés). CI #260 / `48893833248` était encore en cours au moment de cette note; PR toujours OPEN/DRAFT/non fusionnée, zéro review. Le payload PR conserve des métadonnées/base et une description anciennes (HEAD `e4b3bdb...`, base `aba55e...`, 24 fichiers) alors que compare sur le main courant montre 12; le mainteneur doit rafraîchir la description et vérifier le rendu GitHub avant review.
+- Drive : Google Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; notes miroir non écrites et non relues. Réactivation par un administrateur requise.
+- Décision Matt requise : PR Place Afrique décrit un menu propre de 10 plats, mais la décision d'alias ON2GO partagée indique menu/prix/Clover communs (le catalogue principal a été actualisé). Matt doit confirmer par écrit 10 plats vs catalogue partagé et valider mapping Clover/prix/canaux avant tout changement. Restent aussi logo/photos authentiques, adresses/heures et données de succursales approuvées, liens marchands exacts, pages légales et conformité.
+- Actions précises : administrateur GitHub provisionne le secret Actions `BMBD_COOLIFY_API_TOKEN` avec un jeton Coolify à portée minimale sur l'app `td7hwku7bjyfq5gb82fotapc`; opérateur exécute un CD contrôlé après approbation, puis prouve SHA exact sur `bmbd.ca`, `www.bmbd.ca` et chaque alias approuvé; opérateur autorisé vérifie le feed Clover HTTP 200 et les IDs/inventaire (GET uniquement); Matt/mainteneur relit PR #42 et PR #1, actualise #42 et décide du statut des brouillons; Matt fournit données de marque, menu/prix/canaux; Matt/Pierre fournissent délégation Loi 25, inventaire de collecte/tiers, EFVP et conditions FR/EN; admin intégrations réactive Drive avant miroir; provisioning PR #34 incomplet, PR #36 demeure NE PAS FUSIONNER / NE PAS DÉPLOYER.
+- Aucun merge de PR, review/approbation, déploiement applicatif, modification DNS/Coolify/Clover, migration, commande, achat, paiement, email/brouillon ou partage de données personnelles effectué.
