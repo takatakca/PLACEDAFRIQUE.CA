@@ -73,6 +73,20 @@ jobs:
               python3 -c 'import json,sys; data=json.load(open(sys.argv[1],encoding="utf-8")); print("healthz:", {k:data.get(k) for k in ("status","service","commit")})' "$file" | tee -a "$GITHUB_STEP_SUMMARY"
             fi
           done
+          # Certificate detail and an insecure GET are diagnostics ONLY; never mark TLS or LIVE as validated.
+          echo "TLS peer certificate for exact SNI (read-only):" | tee -a "$GITHUB_STEP_SUMMARY"
+          cert=$(timeout 12 bash -c 'echo | openssl s_client -connect placeafrique.on2go.ca:443 -servername placeafrique.on2go.ca 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName' 2>&1)
+          printf "%s\n" "${cert:-certificate unavailable}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Unsafe-TLS backend observations — DO NOT count as HTTPS certification:" | tee -a "$GITHUB_STEP_SUMMARY"
+          for path in / /healthz; do
+            output="${RUNNER_TEMP}/pa-backend-${path//\//_}.body"
+            info=$(curl --insecure --silent --show-error --connect-timeout 5 --max-time 12 --output "$output" --write-out "http=%{http_code} remote_ip=%{remote_ip}" "https://placeafrique.on2go.ca${path}" 2>&1)
+            code=$?
+            printf "INSECURE %s: curl_exit=%s %s\n" "$path" "$code" "$info" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [[ "$path" == "/healthz" && "$code" -eq 0 && "$info" == *"http=200"* ]]; then
+              python3 -c 'import json,sys; data=json.load(open(sys.argv[1],encoding="utf-8")); print("UNVERIFIED TLS healthz:", {k:data.get(k) for k in ("status","service","commit")})' "$output" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          done
           exit 0
 
   database-isolation:
