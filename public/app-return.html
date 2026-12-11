@@ -24,7 +24,8 @@ a.b{display:block;margin-top:24px;padding:16px;background:#d61f1f;color:#fff;fon
 </main>
 <script>
 // Clover's payment page sends the customer here after paying (or cancelling) an order placed in the phone app.
-// The order id only opens the app's own receipt screen; nothing about the order is read or shown on this page.
+// Redirect parameters are not payment evidence. The app/server must verify the status with the signed Clover webhook.
+// This page does not read an order or make a payment-status decision.
 (function () {
   var q = new URLSearchParams(location.search);
   var id = q.get("order") || "";
@@ -34,13 +35,13 @@ a.b{display:block;margin-top:24px;padding:16px;background:#d61f1f;color:#fff;fon
   var target = "montrealhub://" + (safe ? "order/" + encodeURIComponent(id) + "?" + (paid ? "paid=1" : "payment=" + encodeURIComponent(status.slice(0, 20))) : "orders");
   document.getElementById("go").setAttribute("href", target);
   if (paid) {
-    document.getElementById("t").textContent = "Paiement reçu";
-    document.getElementById("fr").textContent = "Merci ! Votre commande part à la cuisine. Revenez à l’app pour la suivre.";
-    document.getElementById("en").textContent = "Thank you! Your order is on its way to the kitchen. Go back to the app to follow it.";
+    document.getElementById("t").textContent = "Retour du paiement";
+    document.getElementById("fr").textContent = "Vous revenez de la page de paiement. Consultez le statut vérifié de votre commande dans l’application.";
+    document.getElementById("en").textContent = "You are returning from the payment page. Check the verified status of your order in the app.";
   } else if (status) {
-    document.getElementById("t").textContent = "Paiement non terminé";
-    document.getElementById("fr").textContent = "Aucun montant n’a été prélevé. Revenez à l’app pour réessayer.";
-    document.getElementById("en").textContent = "Nothing was charged. Go back to the app to try again.";
+    document.getElementById("t").textContent = "Retour du paiement";
+    document.getElementById("fr").textContent = "Ce retour ne confirme pas le résultat du paiement. Vérifiez le statut de votre commande dans l’application avant de réessayer.";
+    document.getElementById("en").textContent = "This return page cannot confirm a payment result. Check your order status in the app before trying again.";
   }
   setTimeout(function () { location.href = target; }, 300);
 })();
