@@ -1,0 +1,60 @@
+# Preuve LIVE et état CI — Place Afrique — 11 décembre 2026
+
+## Références GitHub vérifiées
+- Dépôt : `takatakca/PLACEDAFRIQUE.CA`.
+- PR #1 : ouverte, non fusionnée, brouillon; `mergeable=true`; aucune review soumise.
+- Branche PR : `taktak/etat-verifie-site-statique`.
+- HEAD PR : `99e5bec75510960681726654a7aa88636b839175`.
+- Base `main` : `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`.
+- Différence : 45 commits ahead, 0 behind; 452 fichiers modifiés.
+- PR #1 est toujours un brouillon et nécessite une approbation de propriétaire avant fusion ou production.
+
+## CI Place Afrique — preuve positive limitée
+- Workflow `PLACEAFRIQUE CI`, run #36 `48816943157`, événement `pull_request`, HEAD `99e5bec75510960681726654a7aa88636b839175`, résultat global `completed / success`.
+- Les trois jobs sont verts :
+  1. PostgreSQL schema and tenant isolation;
+  2. Typecheck, lint, tests and server build;
+  3. Verify the production image without merchant services.
+- Le job Docker a contrôlé l'image de la révision de fusion du PR `855b64b12f2df3c99fe1cdd8f3facba884963a9f` sur réseau local isolé et système de fichiers read-only. Cela ne constitue pas un déploiement.
+- Les étapes de diagnostic public sont explicitement informatives (`if: always()`, diagnostic qui sort à zéro et script Playwright tolérant les erreurs). Leur observation ne fait donc pas échouer la CI si production sert le mauvais service.
+
+## Preuve LIVE publique — lecture seule depuis le runner GitHub Actions
+Horodatage des observations du runner : 2026-12-11 15:46:45–15:46:55 UTC.
+- DNS `placeafrique.on2go.ca` résolu vers `209.145.49.63`.
+- `GET /`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` : tous HTTP 200; `curl` a retourné `tls_verify=0` pour les six chemins.
+- Certificat présenté : CN/SAN `placeafrique.on2go.ca`, Let's Encrypt YR2, validité du 11 décembre 2026 au 11 mars 2027.
+- **Identité LIVE incorrecte pour le contrat du dépôt** : `/healthz` retourne `status=ok`, `service=bmbd`, `commit=0a6e474638ca4d4496ffa8e75adc63cdca684f20`. Le guide de déploiement Place Afrique exige `service=place-afrique` et le SHA exact de la révision livrée. Le commit LIVE ne correspond ni au HEAD PR `99e5bec...`, ni au commit de fusion CI `855b64b...`.
+- Le navigateur de diagnostic public a constaté :
+  - `/` : HTTP 200, 192 articles annoncés, 10 mentions BMBD;
+  - `/menu` : HTTP 200, 17 catégories / 195 produits, dont catégories et libellés de pizza, poutine et sous-marins, 1 mention BMBD;
+  - `/order` : HTTP 200; aucun lien Clover/UberEats/DoorDash/Skip trouvé parmi les liens observés;
+  - `/rewards` : programme annoncé comme en préparation;
+  - `/gift-cards` : disponibilité et conditions non confirmées.
+- Ceci est une preuve que le domaine répond en HTTPS, mais aussi une preuve que le domaine sert actuellement le service/contenu BMBD et non le site Place Afrique autonome décrit par le dépôt. Ce n'est **pas** une preuve 100 % LIVE conforme.
+
+## Recoupement BMBD — blocage de livraison adjacent
+- Dépôt distinct `takatakca/BMBD.CA`, branche `main` observée à `df6cd5141c1e9c1638346bc9032e345308d1d40c`.
+- CI BMBD run `48824186248` sur ce SHA : succès.
+- Déploiement BMBD Coolify run `48824340045` sur ce SHA : échec. Le job a échoué à `Check Coolify deployment credential` avec l'erreur exacte : secret Actions manquant parmi `BMBD_COOLIFY_API_TOKEN`, `COOLIFY_TOKEN`, `COOLIFY_API_TOKEN`.
+- Le contrôle exact-SHA de ce run a ensuite constaté que `bmbd.ca` servait toujours le SHA `0a6e474638ca4d4496ffa8e75adc63cdca684f20`, pas `df6cd514...`.
+- Ce constat BMBD est distinct du PR Place Afrique. Il concorde avec le service/SHA observé sur l'alias Place Afrique, mais ne prouve pas à lui seul que les deux hôtes utilisent la même ressource Coolify. L'opérateur doit vérifier le routage réel dans Coolify en lecture seule avant de choisir la correction.
+
+## Blocage opérateur — prochaine action exacte
+1. Dans Coolify, identifier la ressource qui reçoit `placeafrique.on2go.ca`, sans changer ses paramètres : nom de ressource, dépôt, branche, commit, port interne, proxy/domaine, health check et éventuels alias.
+2. Comparer au contrat du dépôt Place Afrique : ressource dédiée `takatakca/PLACEDAFRIQUE.CA`, port 3000, `/healthz` avec `service=place-afrique` et SHA de livraison exact.
+3. Si l'alias est intentionnellement partagé avec BMBD plutôt que dédié, obtenir l'approbation de Matt et documenter explicitement cette architecture dans les deux dépôts avant tout déploiement. Ne pas supposer que le service partagé est accepté.
+4. Si une livraison BMBD est approuvée, le propriétaire/opérateur du dépôt BMBD doit fournir/restaurer le secret Actions attendu (`BMBD_COOLIFY_API_TOKEN` ou l'un des deux noms alternatifs supportés), sans jamais inscrire sa valeur dans GitHub. Puis relancer la livraison du SHA approuvé et vérifier le SHA exact sur l'hôte concerné.
+5. Après correction autorisée, recontrôler le domaine, les six routes, le service et le SHA; vérifier que le menu public ne contient que les produits Place Afrique approuvés et que les liens de commande correspondent à la succursale autorisée. Aucun panier/checkout ou paiement ne doit être soumis pendant cette validation.
+
+## Blocages propriétaire — Matt
+- Décider et approuver l'architecture : ressource Place Afrique dédiée conforme à `docs/DEPLOYMENT.md`, ou alias partagé BMBD.
+- Réviser puis approuver la PR #1 (toujours draft, 45 commits ahead, aucune review).
+- Confirmer le menu maître v3, le périmètre des dix articles Place Afrique, les cinq prix divergents, les prix par canal, les horaires des deux cuisines et l'identité/destination d'impression Clover 6280 vs 6284.
+- Fournir/approuver logo et photos réels, offres/récompenses/cartes-cadeaux, ingrédients/allergènes/statut halal, noms des plateformes, exploitant légal, responsable vie privée, fournisseurs/lieux de traitement, rétention, incident et conditions de vente (B12).
+- Donner une approbation explicite avant fusion, activation marchande, déploiement ou tests LIVE qui créent des effets externes.
+
+## Stockage et garde-fous
+- Google Drive : indisponible dans cette session, précédemment signalé `DISABLED_BY_ADMIN`; aucun outil Drive n'est présent dans les connecteurs exposés. Aucune note Drive n'a été lue ou écrite dans cette reprise.
+- Notes GitHub seulement; aucun secret ni donnée personnelle ajouté.
+- Aucun merge, déploiement, modification Coolify/DNS/proxy, achat, paiement, commande réelle ou courriel effectué.
+- Statut : **EN COURS — NON FINALISÉ; le domaine HTTPS répond mais sert le mauvais service/contenu et le SHA LIVE n'est pas celui de Place Afrique.**
