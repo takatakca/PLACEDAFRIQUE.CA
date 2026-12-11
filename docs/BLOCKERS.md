@@ -160,3 +160,12 @@ Détail de la sonde, états, owners et ordre des actions : suivi/CONTROLE-2026-1
 - Rendu même preuve : 192 articles accueil, 17 catégories/195 produits menu; une mention BMBD accueil/menu; Rewards préparation; Gift Cards non confirmées.
 - Les blocages déjà décrits ne sont pas levés : Matt doit arbitrer 10 plats vs menu partagé, PR BMBD #42 nécessite revue propriétaire, feed Clover 200 non prouvé, données B12/Loi 25 et prix/heures en attente, apex/www pas comparés dans cette passe.
 - CD BMBD documentaire et skipped : aucun nouveau déploiement applicatif démontré. Google Drive DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, donc non synchronisé.
+
+
+## Confirmation CI #45 — 2026-12-11 18:09 UTC
+
+- Place Afrique PR #1 HEAD 5f38cbe78b804c70af4b0ef585b4090b67f2786d; CI run 48843802439 success 3/3.
+- Alias proof read-only : DNS 209.145.49.63, six routes HTTP 200, TLS validé, certificat exact CN/SAN; health service=bmbd, SHA 007932617ff5f6e41cd911555f3f80ed35316796.
+- Rendu 192 articles accueil; 17 catégories/195 produits menu; une mention BMBD résiduelle accueil/menu; Rewards en préparation et Gift Cards non confirmées.
+- Blocages inchangés : Matt arbitrage menu partagé vs dix plats; revue propriétaire PR BMBD #42; Clover feed HTTP 200 non prouvé; apex/www exact-SHA pas recontrôlés; B12/Loi 25/conditions et prix/heures à approuver.
+- Google Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation.
