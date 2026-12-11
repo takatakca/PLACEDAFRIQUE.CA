@@ -109,3 +109,17 @@ Ne pas modifier FQDN, proxy, service, menu ou prix avant que Matt ait confirmé 
 
 Google Drive : dernière note BMBD confirme `google-drive=DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucune synchronisation effectuée.
 Statut : **NON FINALISÉ / pas de preuve 100 % LIVE certifiée**. Aucun merge, approbation, déploiement, transaction ou courriel.
+
+
+## Preuve alias fraîche — 11 décembre 2026, 17:31 UTC
+
+- Place Afrique CI run #38 `48836794031` success 3/3. Son contrôle read-only sur le vrai alias `placeafrique.on2go.ca` a obtenu six HTTP 200, DNS `209.145.49.63`, TLS verify 0; `/healthz` = `service=bmbd`, SHA `007932617ff5f6e41cd911555f3f80ed35316796`.
+- La note propriétaire BMBD confirme que l'alias partage l'app BMBD : cette valeur de service est conforme. Le SHA correspond au dernier commit applicatif sur BMBD main (c79dcb9 suivant = doc seulement).
+- Rendu public : accueil 192 articles/1 mention BMBD; menu 17 catégories/195 produits/1 mention BMBD; order 0 mention BMBD mais aucun lien marchand externe détecté; Rewards "en préparation"; Gift Cards conditions non confirmées.
+- PR BMBD #42 reste OPEN/DRAFT, head `dab609f3...`, CI 48835739368 success 2/2. Aucun review/merge; elle corrige le sélecteur de cuisine hérité.
+- BMBD feed Clover : aucun résultat HTTP 200 frais; note BMBD récente signale HTTP 503. Pas de certification de transaction/commande.
+- PR Place Afrique #1 head `707af28...`; CI #40 `48837110377` était en cours à 17:32 UTC sur le HEAD final. Run #38 sur le head antérieur est vert.
+- **Blocage propriétaire :** confirmer conflit menu partagé 195 vs scope dix plats du PR #1; approuver ou refuser la PR BMBD #42; fournir/approuver B12 et détails Clover/prix/horaires.
+- **Blocage opérateur/admin :** secret Actions `BMBD_COOLIFY_API_TOKEN` ou alias `COOLIFY_TOKEN`/`COOLIFY_API_TOKEN` absent; après autorisation, admin GitHub l'ajoute avec portée minimale app BMBD `td7hwku7bjyfq5gb82fotapc`, puis opérateur vérifie CD exact SHA et Clover en lecture seule.
+- Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, aucune synchronisation.
+- Détails : `suivi/CONTROLE-2026-12-11-1225-HNE.md`. Aucun merge, déploiement, changement Coolify, achat, paiement, commande ou courriel.
