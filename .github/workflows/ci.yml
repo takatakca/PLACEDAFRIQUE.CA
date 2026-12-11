@@ -89,6 +89,48 @@ jobs:
           done
           exit 0
 
+      - name: Observe public Place Afrique brand rendering (informational, no orders)
+        if: always()
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE' || true
+          import { chromium } from "playwright-core";
+          const origin = "https://placeafrique.on2go.ca";
+          let browser;
+          console.log("READ-ONLY PUBLIC BRAND DIAGNOSTIC — no authentication, form submission, checkout or external APIs");
+          try {
+            browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", headless: true });
+            for (const path of ["/", "/menu", "/order", "/rewards", "/gift-cards"]) {
+              const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "fr-CA", serviceWorkers: "block", ignoreHTTPSErrors: false });
+              await context.route("**/*", (route) => {
+                const request = route.request();
+                const url = new URL(request.url());
+                return url.origin === origin && request.method() === "GET" ? route.continue() : route.abort();
+              });
+              const page = await context.newPage();
+              const jsErrors = [];
+              page.on("pageerror", (error) => jsErrors.push(String(error.message).slice(0, 160)));
+              try {
+                const response = await page.goto(origin + path, { waitUntil: "domcontentloaded", timeout: 15000 });
+                await page.waitForTimeout(900);
+                const facts = await page.evaluate(() => {
+                  const clean = (v, max = 180) => String(v || "").replace(/\s+/g, " ").trim().slice(0, max);
+                  const body = document.body?.innerText || "";
+                  const main = document.querySelector("main")?.innerText || "";
+                  const footer = document.querySelector("footer")?.innerText || "";
+                  const headings = [...document.querySelectorAll("main h1, main h2")].slice(0, 8).map((n) => clean(n.textContent, 95));
+                  const orderLinks = [...document.querySelectorAll("a[href]")].filter((a) => /clover\.com|ubereats\.com|doordash\.com|skipthedishes\.com/i.test(a.href)).slice(0, 10).map((a) => ({ label: clean(a.textContent, 65), host: new URL(a.href).hostname, path: new URL(a.href).pathname.slice(0, 110) }));
+                  return { title: clean(document.title), lang: document.documentElement.lang, h1: clean(document.querySelector("main h1")?.textContent), canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href") || null, headings, hasPlaceAfrique: /Place (?:d[\u0027\u2019])?Afrique/i.test(body), bmbdMentions: (body.match(/BMBD|Bin Molle|Bin Dure/gi) || []).length, pppMentions: (body.match(/PPP Pizzeria|PPP Direct/gi) || []).length, footerExcerpt: clean(footer, 220), mainExcerpt: clean(main, 200), dishTerms: { samoussas: /samoussa/i.test(main), empanadas: /empanada/i.test(main), patty: /pâté jamaïcain|jamaican patty/i.test(main), souvlaki: /souvlaki/i.test(main) }, imageAlts: [...document.querySelectorAll("img[alt]")].slice(0, 8).map((n) => clean(n.alt, 60)), orderLinks, horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth };
+                });
+                console.log("PUBLIC-RENDER " + path + " " + JSON.stringify({ http: response?.status(), ...facts, pageErrors: jsErrors.slice(0, 4) }));
+              } catch (error) { console.log("PUBLIC-RENDER " + path + " NOT VERIFIED: " + String(error).slice(0, 320)); }
+              finally { await context.close(); }
+            }
+          } catch (error) { console.log("READ-ONLY BROWSER OBSERVATION UNAVAILABLE: " + String(error).slice(0, 360)); }
+          finally { if (browser) await browser.close(); }
+          console.log("NOTE: These are read-only observations; no merchant, payment, account or order path was exercised.");
+          NODE
+
   database-isolation:
     name: PostgreSQL schema and tenant isolation
     runs-on: ubuntu-latest
