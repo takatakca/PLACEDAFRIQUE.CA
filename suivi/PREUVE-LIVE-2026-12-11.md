@@ -58,3 +58,14 @@ Horodatage des observations du runner : 2026-12-11 15:46:45–15:46:55 UTC.
 - Notes GitHub seulement; aucun secret ni donnée personnelle ajouté.
 - Aucun merge, déploiement, modification Coolify/DNS/proxy, achat, paiement, commande réelle ou courriel effectué.
 - Statut : **EN COURS — NON FINALISÉ; le domaine HTTPS répond mais sert le mauvais service/contenu et le SHA LIVE n'est pas celui de Place Afrique.**
+
+
+## Correctif de lecture de l'architecture — contrôle 12:25 HNE
+
+Le document propriétaire plus récent `BMBD.CA/docs/ON2GO-SOUS-DOMAINES-2026-12-11.md` inclut explicitement `placeafrique.on2go.ca` comme alias parmi 17 domaines servis par l'application Coolify BMBD partagée (A records vers `209.145.49.63`, app bmbd avec 17 FQDN, menu/prix/Clover communs). Il est donc inexact de traiter `service=bmbd` comme un défaut à lui seul. Le constat important du test alias est maintenant : résidu de sélecteur/texte BMBD et menu 17 catégories/195 produits, dont la portée est en conflit avec le PR Place Afrique #1 (dix plats). Les consignes de déploiement de ce fichier qui exigeaient une ressource dédiée/`service=place-afrique` sont en conflit avec la décision propriétaire; ne pas les exécuter avant réconciliation explicite.
+
+La sonde alias la plus récente de la présente reprise est le log CI Place Afrique #37 `48825338675`, 16:30:48–56 UTC : DNS 209.145.49.63; six routes HTTP 200; TLS verify=0; Let's Encrypt CN/SAN correct; `/healthz` `status=ok, service=bmbd, commit=df6cd5141c1e9c1638346bc9032e345308d1d40c`. Rendu : accueil 192 articles, 2 mentions BMBD; menu 17 catégories/195 produits, 1 mention BMBD, pizza/poutine/sous-marins; Rewards et Gift Cards déclarent les fonctions à venir/non confirmées.
+
+La preuve CI runner de BMBD CD `48830291973` à 16:54 UTC visait le domaine apex `bmbd.ca`, pas l'alias Place Afrique; elle a constaté `service=bmbd, commit=f5b7aa2...` au lieu du SHA cible `007932617...`. Le CD a échoué avant l'appel Coolify faute de repository secret `BMBD_COOLIFY_API_TOKEN` (ou alias `COOLIFY_TOKEN` / `COOLIFY_API_TOKEN`). BMBD main `c79dcb9...` contient désormais les merges PR #43/#44 et une mise à jour documentaire; le CD ultérieur `48835900217` est sauté car documentaire seulement.
+
+BMBD PR #42 est encore OPEN/DRAFT, sans review, head `dab609f3...`, CI `48835739368` verte 2/2. Cette PR traite le sélecteur BMBD NDG hérité sur les alias; elle n'est pas fusionnée ni déployée. Exactes décisions propriétaire/opérateur consignées dans `suivi/CONTROLE-2026-12-11-1225-HNE.md`.
