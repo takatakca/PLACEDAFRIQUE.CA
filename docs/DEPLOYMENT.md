@@ -40,3 +40,10 @@ Après livraison, comparer le SHA complet du déploiement Coolify à la proprié
 En cas d’échec TLS, vérifier en premier le certificat présenté avec le nom de serveur `placeafrique.on2go.ca`, sa période de validité, les noms couverts et la chaîne de confiance. Relever dans Coolify les domaines de la ressource et le résultat du renouvellement du certificat au niveau du proxy. Une erreur TLS ne donne pas de code HTTP de l’application. Refaire les contrôles avec la validation du certificat activée.
 
 En cas de 503 ou de révision incorrecte, vérifier la cible du proxy, le port, le résultat du contrôle de santé et les journaux de démarrage de cette ressource. Si une livraison dégrade le service, rétablir la dernière révision fonctionnelle confirmée et reprendre les vérifications publiques.
+
+
+## Note d'architecture propriétaire — 11 décembre 2026 (à lire avant les étapes ci-dessus)
+
+Une note propriétaire BMBD plus récente et datée (`takatakca/BMBD.CA/docs/ON2GO-SOUS-DOMAINES-2026-12-11.md`, décision Matt 01:31 EST) décrit `placeafrique.on2go.ca` comme un alias dans les 17 FQDN de l'application Coolify BMBD partagée, avec les mêmes menu/prix/Clover et un branding par alias. Cela contredit les étapes ci-dessus qui demandent une ressource Place Afrique dédiée et `service=place-afrique`.
+
+**Ne pas créer de ressource, changer le proxy, le DNS, les FQDN ou les secrets sur la base de ce guide sans réconciliation propriétaire.** Pour le modèle alias partagé, `service=bmbd` peut être le service attendu; la preuve de livraison doit comparer le SHA partagé effectivement déployé et contrôler les résidus de marque propres à l'alias. Le corps de PR Place Afrique #1 (menu dix plats) est aussi en conflit avec la décision BMBD de menu partagé : Matt doit choisir explicitement la portée canonique avant validation du menu.
