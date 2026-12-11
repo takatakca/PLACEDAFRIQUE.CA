@@ -51,6 +51,30 @@ jobs:
           curl --fail --silent --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ -o /dev/null
           node scripts/check-storefront.mjs
 
+      # This is an observation, not a deployment or release certification.
+      # No auth, cookies, insecure TLS, redirects, merchant services or writes.
+      - name: Observe public DNS and HTTPS (informational, read-only)
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          echo "### Public Place Afrique observation — $(date -u +%FT%TZ)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Diagnostic only. CI success does not certify the public site." | tee -a "$GITHUB_STEP_SUMMARY"
+          for host in placeafrique.on2go.ca on2go.ca; do
+            answer=$(getent ahostsv4 "$host" 2>&1 | head -n 2)
+            printf "DNS %s: %s\n" "$host" "${answer:-no answer}" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          for path in / /menu /order /robots.txt /sitemap.xml /healthz; do
+            file="${RUNNER_TEMP}/pa-${path//\//_}.body"
+            observation=$(curl --silent --show-error --connect-timeout 5 --max-time 12 --output "$file" --write-out "http=%{http_code} remote_ip=%{remote_ip} tls_verify=%{ssl_verify_result}" "https://placeafrique.on2go.ca${path}" 2>&1)
+            exit_code=$?
+            printf "GET %s: curl_exit=%s %s\n" "$path" "$exit_code" "$observation" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [[ "$path" = "/healthz" && "$exit_code" -eq 0 && "$observation" == *"http=200"* ]]; then
+              python3 -c 'import json,sys; data=json.load(open(sys.argv[1],encoding="utf-8")); print("healthz:", {k:data.get(k) for k in ("status","service","commit")})' "$file" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          exit 0
+
   database-isolation:
     name: PostgreSQL schema and tenant isolation
     runs-on: ubuntu-latest
