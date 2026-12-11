@@ -1,3 +1,4 @@
+import { BRANDS } from "@/config/brands";
 import { describe, expect, it } from "vitest";
 import { siteGroupsFor } from "@/lib/integration/providers/clover/site-groups";
 import { cloverSnapshot, siteModifierGroups } from "./overlay";
@@ -19,6 +20,16 @@ describe("Place Afrique option labels", () => {
     for (const { id } of cloverSnapshot.items) {
       const original = siteGroupsFor(cloverSnapshot, id);
       expect(siteModifierGroups(id).map(orderFields)).toEqual(original.map(orderFields));
+    }
+  });
+
+  it("preserves labels on shared-register items outside Place Afrique", () => {
+    const dishes = new Set(
+      BRANDS.flatMap((brand) => brand.menu.flatMap((section) => section.items)),
+    );
+    for (const { id } of cloverSnapshot.items) {
+      if (!dishes.has(id))
+        expect(siteModifierGroups(id)).toEqual(siteGroupsFor(cloverSnapshot, id));
     }
   });
 

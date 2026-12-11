@@ -5,6 +5,7 @@
  */
 import snapshotJson from "./inventory.snapshot.json";
 import { cloverPhotoIds } from "./photos.generated";
+import { BRANDS } from "@/config/brands";
 import { cloverItemMap } from "@/config/clover-item-map";
 import type { GeneratedItem, ModifierGroup } from "@/data/catalog-types";
 import type { CloverInventory, CloverItem } from "@/lib/integration/providers/clover/catalog";
@@ -13,6 +14,12 @@ import { labelMenuGroup } from "./option-labels";
 
 export const cloverSnapshot = snapshotJson as CloverInventory;
 
+// Some group IDs are shared across kitchens. Localize only dishes listed for Place Afrique.
+const placeAfriqueItems = new Set(
+  BRANDS.filter((brand) => brand.id === "placeafrique").flatMap((brand) =>
+    brand.menu.flatMap((section) => section.items),
+  ),
+);
 const itemsById = new Map(cloverSnapshot.items.map((i) => [i.id, i]));
 const slotBySite = new Map(cloverItemMap.map((s) => [s.site, s]));
 const photos = new Set(cloverPhotoIds);
@@ -34,7 +41,8 @@ export function cloverPhotoUrl(cloverItemId: string, size: 1200 | 400 = 1200): s
 
 /** The item's Clover option groups, as the site shows them (see site-groups.ts). */
 export function siteModifierGroups(cloverItemId: string): ModifierGroup[] {
-  return siteGroupsFor(cloverSnapshot, cloverItemId).map(labelMenuGroup);
+  const groups = siteGroupsFor(cloverSnapshot, cloverItemId);
+  return placeAfriqueItems.has(cloverItemId) ? groups.map(labelMenuGroup) : groups;
 }
 
 /** The old copy promised the kitchen would price the extras; Clover prices them now. */
