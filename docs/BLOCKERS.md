@@ -51,4 +51,33 @@ Analyse concurrent : `docs/ANALYSE-CONCURRENT-2026-12-09.md`.
 - CI : run #26 `48675360124` a échoué au lint sur le merge SHA `cfe16943555c857d5327c5de4e52ed8bd48ed236`, qui intégrait encore l’ancienne ligne `waitForFunction` non formatée de `scripts/check-storefront.mjs`. La version de ce fichier sur la branche courante est différente (attente explicite du statut de caisse); il faut un run CI sur le nouveau HEAD pour confirmer la correction. Le job Docker et le job PostgreSQL du run #25 `48674073556` ont réussi; son job qualité n’est pas une preuve verte de la branche actuelle.
 - Drive : indisponible sur le forfait/session actuel; aucune lecture ou écriture Drive prétendue. Les notes GitHub sont les seuls fichiers mis à jour.
 - Aucune fusion, publication, configuration de service, transaction, achat ou paiement.
-\n\n## Mise à jour 2026-12-11 — statut et prochaine action exacte\n\n- PR #1 demeure ouverte et en brouillon. Comparaison `main...taktak/etat-verifie-site-statique` : 42 commits ahead, 0 behind. HEAD exact de la branche non exposé par le connecteur dans cette reprise; ne pas déduire que le dernier SHA connu est le HEAD courant.\n- Dernier commit de correction connu `7f667370679c3013da17af1d461d0c0a6d2a24a9`; CI #24 / run `48673967734` est `completed/cancelled`, jobs non retournés. Il faut récupérer le HEAD réel, trouver le workflow attaché à ce SHA et obtenir un run réussi avec ses jobs/logs.\n- `placeafrique.on2go.ca` et les routes `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` restent inaccessibles via vérification publique; DNS/TLS/HTTP/SHA servi non certifiés. L'opérateur doit rétablir l'accès, puis documenter le statut HTTP, TLS et SHA servi en lecture seule.\n- Matt : confirmer horaires par succursale; arbitrer les cinq écarts de prix; fournir menu maître v3 et export Clover par marchand/cuisine; confirmer destination d'impression 6280 vs 6284 et commande Saint-Léonard; fournir logo/photos authentiques, offres/rewards, ingrédients/allergènes/halal et décisions commerciales restantes; compléter et approuver B12 avec exploitant, responsable vie privée, fournisseurs/régions, conservation et conditions de vente.\n- Opérateur : après ces validations, intégrer uniquement les éléments approuvés, CI complet, revue PR, puis obtenir approbation explicite avant fusion/déploiement/activation LIVE.\n- Drive : `DISABLED_BY_ADMIN` / indisponible sur plan Free; notes non synchronisées. Aucun achat, paiement, commande, fusion, déploiement ou courriel.\n- Détails : `suivi/REPRISE-2026-12-11.md`.\n
+
+
+## Mise à jour 2026-12-11 — preuve LIVE exacte et blocages opérateur
+
+### État CI / PR
+- PR #1 ouverte, brouillon, non fusionnée, aucune review; HEAD `99e5bec75510960681726654a7aa88636b839175`, base `main` `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`, 45 commits ahead / 0 behind.
+- CI #36 / run `48816943157` : SUCCESS, trois jobs verts (PostgreSQL/tenant isolation, typecheck-lint-tests-build, image Docker). Les sondes publiques du workflow sont informatives et n'échouent pas la CI sur mismatch.
+
+### État LIVE — le domaine répond, la mauvaise application est servie
+- Depuis le runner GitHub le 11 décembre 2026 à 15:46 UTC : DNS `placeafrique.on2go.ca` vers `209.145.49.63`; six routes `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` = HTTP 200, validation TLS curl `0`; certificat Let's Encrypt valide pour le bon SAN/CN.
+- `/healthz` = `status=ok`, **`service=bmbd`**, SHA **`0a6e474638ca4d4496ffa8e75adc63cdca684f20`**. `docs/DEPLOYMENT.md` Place Afrique attend une ressource dédiée, `service=place-afrique`, port 3000 et SHA exact de la livraison. La réponse LIVE ne satisfait pas ce contrat.
+- Rendu navigateur public : accueil 192 articles avec 10 mentions BMBD; menu 17 catégories / 195 produits avec pizza/poutine/sous-marins et une mention BMBD; /order HTTP 200 mais aucun lien externe de commande détecté dans les liens observés; Rewards en préparation; cartes-cadeaux non confirmées. Périmètre attendu Place Afrique de 10 plats non reflété. Ce diagnostic est lecture seule, sans login, formulaire, commande ni API marchande.
+- Conclusion : **DNS/TLS et HTTP fonctionnent, mais le domaine sert du contenu BMBD et pas le service/SHA Place Afrique. Ce n'est PAS 100 % LIVE.**
+
+### Blocage opérateur immédiat
+1. Dans Coolify, relever sans modification la ressource exacte recevant `placeafrique.on2go.ca`, son dépôt/branche/SHA, port, health check, proxy et domaines. Comparer au contrat Place Afrique dédié de `docs/DEPLOYMENT.md`.
+2. Matt doit décider si le sous-domaine doit viser une ressource Place Afrique dédiée (attendu par le dépôt) ou un alias multi-marque BMBD. Aucun changement de proxy ni ressource avant cette décision explicite.
+3. Dépôt BMBD distinct : main observé `df6cd5141c1e9c1638346bc9032e345308d1d40c`; CI `48824186248` verte, mais déploiement `48824340045` échoué à cause du secret Actions manquant `BMBD_COOLIFY_API_TOKEN` (ou l'un des alias acceptés `COOLIFY_TOKEN` / `COOLIFY_API_TOKEN`). Le contrôle exact-SHA a encore reçu `0a6e474...` au lieu de `df6cd514...`. Le propriétaire/opérateur BMBD doit restaurer le secret dans les paramètres Actions (valeur jamais copiée dans les notes) puis relancer la livraison **uniquement si** l'architecture BMBD partagée a été approuvée. Ce déploiement BMBD est distinct de la PR Place Afrique.
+4. Après routage/déploiement autorisé : vérifier `/healthz` = `status=ok`, `service=place-afrique`, commit exact; six routes HTTP 200/TLS valide; rendu mobile; dix articles approuvés; absence de contenu BMBD/PPP; lien de commande par succursale sans soumettre de commande.
+
+### Blocages Matt (aucune résolution autonome)
+- Décision d'architecture dédiée vs alias BMBD; approbation PR #1 et livraison.
+- Confirmer menu maître v3, les cinq écarts de prix, prix par canal, heures, marchand Clover et 6280 vs 6284 / destination d'impression, commande Saint-Léonard.
+- Logo/photos, offres/rewards/gift-cards, allergènes/ingrédients/statut halal, plateformes, identité légale et tous champs B12 doivent être fournis/approuvés.
+- Aucune fusion, publication, commande ou paiement sans approbation explicite.
+
+### Drive et garde-fous
+- Google Drive toujours indisponible dans cette session (`DISABLED_BY_ADMIN` précédemment signalé; aucun connecteur Drive exposé). Non synchronisé.
+- Aucun secret ni donnée personnelle ajouté; aucun changement Coolify/DNS/proxy, merge, déploiement, achat, paiement, commande ou courriel.
+- Rapport détaillé : `suivi/PREUVE-LIVE-2026-12-11.md`.
