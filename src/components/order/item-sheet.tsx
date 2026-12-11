@@ -344,8 +344,8 @@ export function ItemSheet({
             >
               {missing.length > 0
                 ? t(
-                    `Choose ${lang === "fr" ? missing[0]!.labelFr : missing[0]!.labelEn}`,
-                    `Choisissez ${missing[0]!.labelFr.toLowerCase()}`,
+                    `Select an option · ${missing[0]!.labelEn}`,
+                    `Faire un choix · ${missing[0]!.labelFr}`,
                   )
                 : t("Add to order", "Ajouter à la commande")}
               {missing.length === 0 && unitPrice !== null && ` · $${(unitPrice * qty).toFixed(2)}`}

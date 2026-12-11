@@ -9,6 +9,7 @@ import { cloverItemMap } from "@/config/clover-item-map";
 import type { GeneratedItem, ModifierGroup } from "@/data/catalog-types";
 import type { CloverInventory, CloverItem } from "@/lib/integration/providers/clover/catalog";
 import { siteGroupsFor } from "@/lib/integration/providers/clover/site-groups";
+import { labelMenuGroup } from "./option-labels";
 
 export const cloverSnapshot = snapshotJson as CloverInventory;
 
@@ -33,7 +34,7 @@ export function cloverPhotoUrl(cloverItemId: string, size: 1200 | 400 = 1200): s
 
 /** The item's Clover option groups, as the site shows them (see site-groups.ts). */
 export function siteModifierGroups(cloverItemId: string): ModifierGroup[] {
-  return siteGroupsFor(cloverSnapshot, cloverItemId);
+  return siteGroupsFor(cloverSnapshot, cloverItemId).map(labelMenuGroup);
 }
 
 /** The old copy promised the kitchen would price the extras; Clover prices them now. */
