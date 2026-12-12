@@ -110,3 +110,22 @@ Depuis le runtime de la relève, `curl` échoue à résoudre `placeafrique.on2go
 Matt doit trancher le conflit entre les 10 plats du PR Place Afrique et le catalogue/prix/Clover partagé; les contenus visuels et données marque (logo, photos, horaires, adresses et canaux), conditions FR/EN, délégation Loi 25 et EFVP sont à confirmer. Admin GitHub doit fournir le secret Coolify scoped; opérateur doit faire CD approuvé, vérifier exact SHA sur apex/www/alias et feed Clover HTTP 200/parité. Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucune synchronisation.
 
 **État : alias prouvé dans le dernier runner public #47, mais pas certifié à l'instant présent ni à 100 % fonctionnel/commercial/juridique.** Aucun achat, commande, paiement, email, review/approbation, merge ou déploiement.
+
+
+## Reprise LIVE du 12 décembre 2026 — vérification publique indépendante #274
+
+- La PR Place Afrique #1 reste OPEN/DRAFT, head 3449615b9d439021109cac0d125977f8d3270b1e, non fusionnée. La CI Place Afrique #48 / 48894085576 (11 déc. 23:02 UTC) demeure la dernière CI propre à ce dépôt et était success 3/3.
+- Nouvelle preuve indépendante depuis BMBD.CA PR #50, CI #274 / run 49012971726, horodatée 2026-12-12T18:56:49.900Z. Elle n'effectue que des GET HTTPS et résolutions DNS; aucune écriture, commande, paiement, login ou secret.
+- placeafrique.on2go.ca/healthz : HTTP 200, status=ok, service=bmbd, SHA servi 2d547be0f50e200a4da926d0d208ee5696ef772a. C'est un service vivant, mais il ne prouve pas le candidat app BMBD 018b120dbccfb715d2624807d9859f2361b704ff.
+- placeafrique.on2go.ca/menu : HTTP 200, mais la sonde a retourné leaksBmbdLabel=true. La suppression complète des libellés BMBD reste donc un blocage réel. L'audit précédent du run #48 signalait déjà un hit BMBD sur home et menu; ce contrôle le confirme spécifiquement sur /menu.
+- Le même audit BMBD a relevé : Clover feed public HTTP 503; catalogue mobile 200 (193 items, 17 catégories) avec onlineOrdering=false, card=false, interac=false; /terms HTTP 404. Ces observations concernent les endpoints BMBD partagés, pas une commande Place Afrique.
+- DNS placeafrique.ca et www.placeafrique.ca : ENOTFOUND. La présence de l'alias on2go.ca ne signifie pas que le domaine .ca fonctionne. Le test a aussi constaté ENOTFOUND sur boloncafe.ca, nutritionshake.ca, dejeunermontreal.ca, pitalibanais.ca, mythosgo.ca, pizzaalgerie.ca et pouletexpress.ca.
+- Le PR description Place Afrique #1 dit toujours « menu limité aux 10 plats » alors que les notes de directive ON2GO partagée indiquent le menu/prix/Clover communs. Matt doit confirmer explicitement le modèle et valider mapping/prix/photos/liens avant toute modification commerciale; ne pas modifier le catalogue à l'aveugle.
+- Dans BMBD.CA, les correctifs #42/#45/#47 ont été fusionnés et #51 Po Poulet aussi; le candidat app est 018b120. Son CD #207 a échoué sur le secret Coolify; le LIVE sert encore 2d547. Le CD #208 était documentaire seulement.
+- Google Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false / not_installed; aucune copie miroir n'est écrite ni relue.
+- inntime.ca et Délices d'Aden restent exclus du périmètre; aucune vérification ni modification les concernant.
+- Actions exactes : (1) admin GitHub fournit le secret BMBD_COOLIFY_API_TOKEN app-scoped Coolify; (2) opérateur autorisé publie ensuite le SHA attendu et vérifie health exact-SHA sur tous les domaines; (3) admin DNS résout placeafrique.ca/www et les autres alias .ca vers l'hôte approuvé en préservant MX/SPF; (4) propriétaire retire le résidu BMBD du menu et confirme le scope 10 plats vs catalogue partagé; (5) Clover HTTP 200/parité, /terms 200 approuvé, checkout opérationnel et validations Loi 25/EFVP restent requis; (6) admin réactive Drive.
+ 
+**Statut : PLACE AFRIQUE NON FINALISÉE 100 % LIVE.** HTTP 200 du sous-domaine on2go.ca seul ne vaut pas certitude de publication exacte-SHA, DNS du .ca, menu validé, Clover, checkout et conformité.
+
+**Signé : Taktak — opérateur, contrôle technique assisté ChatGPT, sous l'autorité permanente de Matt déclarée par le demandeur. Signature textuelle de suivi non cryptographique; aucune signature personnelle ou approbation de Matt n'est affirmée.**
