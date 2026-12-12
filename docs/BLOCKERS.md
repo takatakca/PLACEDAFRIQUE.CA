@@ -212,3 +212,15 @@ Détail de la sonde, états, owners et ordre des actions : suivi/CONTROLE-2026-1
 **Statut : PLACE AFRIQUE NON FINALISÉE 100 % LIVE.** HTTP 200 du sous-domaine on2go.ca seul ne vaut pas certitude de publication exacte-SHA, DNS du .ca, menu validé, Clover, checkout et conformité.
 
 **Signé : Taktak — opérateur, contrôle technique assisté ChatGPT, sous l'autorité permanente de Matt déclarée par le demandeur. Signature textuelle de suivi non cryptographique; aucune signature personnelle ou approbation de Matt n'est affirmée.**
+
+
+## Mise à jour de preuve publique — CI #49, 12 décembre 2026, 20:37:42 UTC
+
+- Head de cette branche : `2b41d9df40ba7133edbd401a05aa8e192bcc4b9f`; PR #1 reste OPEN/DRAFT. CI #49 / run `49023170024` completed/success 3/3.
+- DNS `placeafrique.on2go.ca` = `209.145.49.63`. GET `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` = HTTP 200, TLS vérifié, certificat Let's Encrypt valide jusqu'au 11 mars 2027.
+- Health = status ok / service bmbd / commit `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas le candidat applicatif BMBD `018b120dbccfb715d2624807d9859f2361b704ff`.
+- Rendu Playwright GET-only des pages `/`, `/menu`, `/order`, `/rewards`, `/gift-cards` = HTTP 200 / FR-CA; zéro erreur JS, zéro débordement; aucune chaîne PPP Pizzeria/PPP Direct. Une mention textuelle BMBD est encore présente sur accueil et menu.
+- Accueil 193 articles; menu 17 catégories / 196 produits. /order titre Commander NDG; aucun href externe Clover/Uber Eats/DoorDash/Skip dans le DOM échantillonné. Rewards non activé (« les récompenses s'en viennent »); cartes-cadeaux : disponibilité/conditions non confirmées.
+- Cette preuve concerne uniquement le sous-domaine on2go.ca. Elle ne prouve pas les domaines .ca; placeafrique.ca était encore ENOTFOUND dans la sonde BMBD #274 à 18:56:49Z. Le feed Clover partagé était HTTP 503, les flags de checkout online/card/interac étaient false et /terms HTTP 404 lors de #274.
+- La description PR #1 doit encore être harmonisée : elle dit « menu limité aux 10 plats », tandis que le dossier de directive d'alias indique menu/prix/Clover partagés. Matt doit confirmer avant toute modification commerciale.
+- **Signé : Taktak — opérateur, contrôle technique assisté ChatGPT, sous l'autorité Matt déclarée par le demandeur. Signature textuelle non cryptographique, aucune signature personnelle de Matt n'est affirmée.**
