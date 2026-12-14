@@ -357,3 +357,20 @@ CI: #64 / 49300712409 SUCCESS sur e281938ecf27fcb716e2cedfb4b97c61723fcb5d; #65 
 
 Aucune décision propriétaire nouvelle; modèle 10 IDs dédié vs alias partagé à arbitrer par Matt. Aucune lecture/écriture Coolify ou Clover, aucune migration ou sauvegarde LIVE, aucun déploiement. Google Drive toujours indisponible/non synchronisé. **PLACE AFRIQUE NON FINALISÉ.**
 
+
+
+### Angle D — vérification fraîche des preuves — 14 décembre 2026 — NON FINALISÉ
+
+**Snapshot pré-écriture :** main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; branche PR #1 6da5890699b74ce50b6238d3fcca07a28d63cb8c; OPEN/DRAFT, 90 commits / 457 fichiers, 90 ahead / 0 behind; aucune review et aucune issue ouverte non-PR.
+
+**CI #67 / 49302285307 : SUCCESS 3/3 sur le HEAD 6da589…** (34 fichiers de tests passés/4 ignorés; 285 tests/14 ignorés; 88 contrôles storefront passés; lint 0 erreur/21 warnings). Le prochain SHA documentaire n’est pas certifié par #67; relire le run déclenché sur le HEAD après cette note. #66 est CANCELLED, #65 SUCCESS sur un SHA plus ancien.
+
+**Public GET-only #67 :** six routes HTTP 200, tls_verify=0, DNS 209.145.49.63; /healthz service=bmbd, SHA 2d547be0f50e200a4da926d0d208ee5696ef772a; TLS CN placeafrique.on2go.ca, Let's Encrypt YR2, certificat observé valide jusqu’au 11 mars 2027. Rendu cinq pages : accueil 193 articles, menu 17 catégories /196 produits, /menu et /order titres anglais sous fr-CA; Rewards en préparation; Gift Cards non confirmées; aucun lien externe marchand détecté dans l’échantillon. Le runtime n’est pas la preuve du candidat PR déployé.
+
+**Sécurité / SEO / a11y / performance :** le code candidat applique nosniff, strict-origin referrer, SAMEORIGIN, CSP frame-ancestors et no-store sur chemins sensibles; pas de preuve de headers edge, HSTS, Permissions-Policy ni pentest. Canonicals des cinq pages présents; /robots.txt et /sitemap.xml HTTP 200 mais corps non capturé. 88 tests axe locaux WCAG 2.0/2.1 A/AA, pas de test manuel public. CSS 128.79 kB (21.62 gzip); bundle menu 316.89 kB (59.60 gzip); pizza 259.64 kB, poulet 241.69 kB; aucune métrique CWV/Lighthouse.
+
+**Décision toujours requise :** appliquer le modèle A (dédié 10 IDs), B (alias BMBD partagé) ou C (plateforme partagée avec règles par marque); confirmer le dépôt/commit et ressource/service Coolify faisant autorité. Le runbook conserve l’arrêt : « ARRÊT — procédure conditionnelle, non autorisée à exécuter tant que l'architecture n'est pas réconciliée. » Matt doit confirmer. Les validations marchandes (menu, prix, Clover, succursales, horaires), de marque (logo/photos), juridiques B12/Loi 25/EFVP et la correction documentaire du domaine .ca restent ouvertes.
+
+**Drive :** DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false, aucune lecture ni synchronisation. **Coolify :** non consulté, aucun 503 frais observé; ne pas conclure à une panne. **Web direct :** « URL https://placeafrique.on2go.ca/ is not accessible via this tool. » Cela ne donne aucun code HTTP.
+
+**Queue :** Matt tranche l’architecture et nomme dépôt/commit/ressource; propriétaire marchand valide les éléments commerciaux; conformité valide les textes; admin réactive Drive; après autorisation distincte, opérateur effectue la lecture Coolify GET-only et prépare le plan exact-SHA/rollback. Aucun achat, email, écriture LIVE, changement DNS, secret, redémarrage, suppression, migration, déploiement, merge ou paiement. **PR #1 reste DRAFT. PLACE AFRIQUE NON FINALISÉ.**

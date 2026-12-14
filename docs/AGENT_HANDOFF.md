@@ -1,3 +1,19 @@
+# Passation active — Place Afrique — Angle D — 14 décembre 2026 — NON FINALISÉ
+
+**Rapport :** [suivi/ANGLE-D-2026-12-14.md](../suivi/ANGLE-D-2026-12-14.md). Revalidation distincte des angles A/B/C; 30 cycles de première passe + 10 contrôles de seconde passe. Ne pas dupliquer ni remplacer leurs rapports.
+
+**Snapshot juste avant ce commit documentaire :** main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; branche taktak/etat-verifie-site-statique à 6da5890699b74ce50b6238d3fcca07a28d63cb8c; PR #1 OPEN/DRAFT/non fusionnée, 90 commits / 457 fichiers, ahead 90 / behind 0, reviews 0, issues ouvertes non-PR 0.
+
+**CI exact-SHA :** [run #67 / 49302285307](https://github.com/takatakca/PLACEDAFRIQUE.CA/actions/runs/49302285307) COMPLETED/SUCCESS, 3/3 jobs sur 6da589…; 285 tests passés, 14 ignorés; 88 contrôles storefront passés; 0 erreur / 21 avertissements lint. #66 est CANCELLED sur 50ef8db…; #65 SUCCESS sur 024ff954…. Le commit documentaire Angle D crée une nouvelle tête; ne pas reporter le succès #67 sur ce futur SHA sans lecture du prochain run exact.
+
+**Runtime public observé par #67, GET-only :** les six routes /, /menu, /order, /robots.txt, /sitemap.xml, /healthz répondent 200 et TLS est validé. /healthz = service=bmbd, commit 2d547be0f50e200a4da926d0d208ee5696ef772a, différent du HEAD PR. Menu public 17 catégories / 196 produits; home 193 articles. Cinq pages rendues sans erreur JS ni overflow; titres /menu et /order anglais sous fr-CA; pas de lien marchand externe détecté dans l’échantillon. Voir le rapport pour les limites.
+
+**Portes toujours fermées :** l’architecture 10 IDs Place Afrique vs alias BMBD partagé n’est pas arbitrée; le runbook conserve « ARRÊT — procédure conditionnelle, non autorisée à exécuter tant que l'architecture n'est pas réconciliée. » Drive est DISABLED_BY_ADMIN / NOT_AVAILABLE; aucune synchronisation. Coolify n’a pas été consulté et aucun 503 Coolify n’est observé ou inféré. La PR reste DRAFT.
+
+**Aucune** modification de main, code applicatif, runtime, Coolify, DNS, Clover, secret, DB, commande, paiement, achat, email, merge ou déploiement n’est comprise dans cet angle. Mise à jour documentaire uniquement sur la branche PR. Aucun choix de Matt n’est affirmé.
+
+---
+
 ## Relecture finale Angle C — 14 décembre 2026 — post-écriture
 
 Le rapport et les notes Angle C ont été relus depuis GitHub. Snapshot après les premiers ajouts documentaires : branche/PR head 50ef8db43f977eb5e414a7d0f5cafa1125c3398d, main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c, PR #1 OPEN/DRAFT/non fusionnée, 87 commits / 457 fichiers, zéro review, zéro issue ouverte non-PR. Artefacts présents : suivi/ANGLE-C-2026-12-14.md, WORKLOG.md, docs/AGENT_HANDOFF.md, docs/BLOCKERS.md.
