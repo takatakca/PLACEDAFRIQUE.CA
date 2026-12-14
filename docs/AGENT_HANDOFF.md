@@ -1,3 +1,22 @@
+# Mise à jour courante — 14 décembre 2026, 03 h 44 HNE — angle A
+# Passation active — Place Afrique
+
+Cette mise à jour remplace les chiffres du snapshot historique ci-dessous. Dépôt takatakca/PLACEDAFRIQUE.CA; branche taktak/etat-verifie-site-statique; HEAD d573d3c79848c419bcc86728a1c999bcee22abad; main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c. PR #1 OPEN/DRAFT/non fusionnée, 79 commits / 455 fichiers, aucune review. CI #61 / run 49246364796 COMPLETED/SUCCESS 3/3 sur le HEAD exact.
+
+Observation publique GET-only dans #61 (14 décembre 08:42:37–08:42:47 UTC) : placeafrique.on2go.ca → 209.145.49.63; six chemins HTTPS /, /menu, /order, /robots.txt, /sitemap.xml, /healthz répondent 200 avec TLS vérifié. Health = status=ok, service=bmbd, commit=2d547be0f50e200a4da926d0d208ee5696ef772a, SHA différent du HEAD PR. Rendu : 193 articles accueil; 17 catégories/196 produits menu; une mention BMBD résiduelle sur accueil et menu; titres SEO anglais sur menu et commande; Rewards en préparation; Gift Cards disponibilité/conditions non confirmées. CI #61 est une vérification de construction/test et une sonde, pas un déploiement.
+
+Décision d'architecture à réconcilier sans la remplacer : la note propriétaire BMBD du 11 décembre (docs/ON2GO-SOUS-DOMAINES-2026-12-11.md, « décision Matt 2026-12-11 01:31 EST ») documente les sous-domaines on2go.ca comme alias d'une application BMBD partagée avec menu/prix/Clover communs; Place Afrique est inclus. La PR #1 conserve un filtre de production sur 10 IDs Clover et décrit un site/menu propre. Matt/mainteneur doit confirmer explicitement si les 10 IDs sont une exception voulue ou si la PR doit être alignée sur le modèle partagé; désigner aussi le dépôt/ressource qui fait autorité. Aucun choix n'est pris dans cette passe.
+
+Le dépôt ne contient que .github/workflows/ci.yml (aucun CD); les GitHub Releases sont vides. docs/BLOCKERS.md demeure la file de décisions; STATUS.md et TASK-QUEUE.md sont absents. L'ancien HEAD 5d87db5… du snapshot ci-dessous est historique seulement. README.md sur main évoque placeafrique.ca comme domaine futur à commander; le domaine alias actuellement utilisé reste placeafrique.on2go.ca — distinguer les deux sans achat.
+
+Drive : les notes GitHub indiquent DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun connecteur Drive n'est exposé ici et Files n'a pas trouvé de note Place Afrique; aucune lecture ni synchronisation n'est prétendue.
+
+Prochaine étape : obtenir la clarification écrite de Matt sur 10 IDs vs alias partagé et le dépôt/ressource d'autorité; ensuite seulement réconcilier la documentation/PR. Aucun merge, changement de code, déploiement, DNS/Coolify/Clover/secret, achat, paiement, commande ou courriel.
+
+Signé textuellement : Taktak — suivi assisté ChatGPT, sans prétendre à une approbation personnelle de Matt.
+
+---
+
 # Passation active — Place Afrique — 14 décembre 2026, 03 h 34 HNE
 
 > **Source de vérité courante :** [suivi/REPRISE-2026-12-14.md](../suivi/REPRISE-2026-12-14.md). Les sections historiques qui suivent sont des checkpoints anciens; ne pas les traiter comme état LIVE actuel sans revalidation.
