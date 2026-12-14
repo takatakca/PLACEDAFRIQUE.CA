@@ -1,17 +1,19 @@
-# Passation active — Place Afrique — 14 décembre 2026, 02 h 00 HNE
+# Passation active — Place Afrique — 14 décembre 2026, 03 h 06 HNE
 
-> **Source de vérité courante :** [suivi/REPRISE-2026-12-14.md](../suivi/REPRISE-2026-12-14.md). Les sections historiques qui suivent décrivent des checkpoints anciens et ne doivent pas être utilisées comme état LIVE actuel sans revalidation.
+> **Source de vérité courante :** [suivi/REPRISE-2026-12-14.md](../suivi/REPRISE-2026-12-14.md). Les sections historiques qui suivent sont des checkpoints anciens; ne pas les traiter comme état LIVE actuel sans revalidation.
 
-- Dépôt `takatakca/PLACEDAFRIQUE.CA`; branche PR `taktak/etat-verifie-site-statique`; HEAD `27ccb77cab1156ec20c2dd0a041009b0041ef62f`; `main` `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`; PR #1 OPEN/DRAFT, 69 commits ahead / 0 behind, 454 fichiers, zéro review.
-- CI #51 / `49023996906` : completed/success 3/3; 285 tests réussis / 14 ignorés. Run détaillé et preuve publique datée du 13 décembre dans la note de reprise.
-- Dernière preuve alias : `placeafrique.on2go.ca` HTTP 200/TLS, health `service=bmbd`, SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; accueil 193 articles, menu 17 catégories/196 produits, mention BMBD accueil et menu. Pas de lien marchand externe repéré dans /order; Rewards et Gift Cards incomplets.
-- **Ne pas déployer ni modifier Coolify/DNS/FQDN :** ce dépôt configure un menu dédié de 10 IDs Clover, tandis que l'alias public sert le site BMBD partagé à 196 produits. `docs/DEPLOYMENT.md` contient une procédure historique de ressource dédiée et une note d'architecture ultérieure qui la contredit. Matt doit trancher le modèle et le dépôt/ressource faisant autorité.
-- Le dépôt ne contient qu'un workflow CI, pas de CD. La CI verte n'a pas déployé la PR.
-- Fichiers de suivi : `WORKLOG.md`, `docs/BLOCKERS.md`, `docs/AGENT_HANDOFF.md`, `suivi/REPRISE-2026-12-14.md`. Pas de `STATUS.md` ni `TASK-QUEUE.md`; les bloqueurs de `docs/BLOCKERS.md` tiennent lieu de file d'actions.
-- Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun miroir.
-- Aucun merge/review/approval, déploiement, paiement, commande, achat, email, changement DNS/Coolify/Clover, migration ou secret.
+- Dépôt `takatakca/PLACEDAFRIQUE.CA`; branche PR `taktak/etat-verifie-site-statique`; HEAD vérifié avant cette mise à jour documentaire `2d84ac09d87ab184524e6936fac7b440d333dcb3`; `main` `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`; PR #1 OPEN/DRAFT, non fusionnée, 71 commits dans la PR / 455 fichiers modifiés, aucune review enregistrée. Le commit documentaire de cette passation déclenche sa propre CI.
+- **CI #53 / run `49240584731` : COMPLETED / SUCCESS, 3/3 jobs**, sur le HEAD exact `2d84ac0...` (14 décembre, 08:03:38–08:05:51 UTC). Typecheck, lint, build et contrôles storefront réussis; 34 fichiers de tests passés / 4 ignorés, 285 tests réussis / 14 ignorés; vérification d'image Docker sans services marchands réussie; PostgreSQL, migrations, isolation locataire et intégrations réussies. Détail : [run #53](https://github.com/takatakca/PLACEDAFRIQUE.CA/actions/runs/49240584731).
+- **Observation publique GET-only dans #53, 14 décembre 08:05 UTC :** DNS `placeafrique.on2go.ca=209.145.49.63`; `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` HTTP 200 et TLS vérifié. `/healthz` = `status=ok service=bmbd commit=2d547be0f50e200a4da926d0d208ee5696ef772a`, pas le HEAD PR. Rendu: accueil 193 articles; menu 17 catégories / 196 produits; une mention BMBD accueil et menu; `/order` « Commander NDG », aucun lien marchand externe détecté; Rewards en préparation; Gift Cards disponibilité/conditions non confirmées. Aucun formulaire, compte, ordre ou paiement soumis.
+- **Incohérence bloquante :** le code candidat Place Afrique de cette branche sélectionne 10 IDs Clover (3 + 7); le runtime public alias BMBD partage 196 produits / 17 catégories et sert le SHA `2d547be...`. Le dépôt possède `.github/workflows/ci.yml` seulement; aucun workflow CD/publication n'est défini. CI verte ne signifie pas déploiement Place Afrique.
+- **ARRÊT déploiement :** Matt doit arbitrer par écrit le modèle canonique (site Place Afrique dédié / 10 IDs vs alias BMBD partagé / catalogue 196) et désigner le dépôt/ressource Coolify faisant autorité. Ne pas toucher Coolify, proxy, DNS/FQDN, secrets, Clover, menu, prix ou horaires en attendant. Les bloqueurs métiers et légaux détaillés restent dans `docs/BLOCKERS.md` et la note de reprise.
+- Suivi : `WORKLOG.md`, `docs/BLOCKERS.md`, `docs/AGENT_HANDOFF.md`, `suivi/REPRISE-2026-12-14.md`. Il n'existe pas de `STATUS.md` ni `TASK-QUEUE.md`; `docs/BLOCKERS.md` tient lieu de file de décisions/actions pour éviter les doublons.
+- **Drive :** `google-drive=DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`; synchronisation/mirror impossible, aucune écriture Drive prétendue.
+- Aucun merge, review, approbation, déploiement, achat, paiement, commande, courriel, migration de production, changement DNS/Coolify/Clover ou secret.
 
-**Prochaine étape permise :** obtenir l'arbitrage écrit de Matt; d'ici là, continuer seulement la validation documentaire/read-only et ne pas changer le code commercial. Voir la note de reprise pour la liste détaillée des actions.
+**Prochaine étape permise :** maintenir le mode documentaire/read-only et obtenir l'arbitrage écrit de Matt sur le modèle et la ressource faisant autorité. Ensuite seulement, un opérateur autorisé peut relever Coolify en lecture seule et préparer une vérification exacte-SHA; les décisions Clover, horaires, prix, pages légales, photos et conformité doivent recevoir leurs validations propriétaires.
+
+**Signé : Taktak — mise à jour documentaire, signature textuelle non cryptographique; aucune approbation de Matt n'est affirmée.**
 
 ---
 
