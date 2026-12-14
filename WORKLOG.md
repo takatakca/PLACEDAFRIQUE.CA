@@ -173,3 +173,13 @@ Signé textuellement : Taktak — suivi angle B, signature non cryptographique.
 - Aucun changement de code applicatif, main, PR status, production, Coolify, DNS, Clover, secret, DB, achat, paiement, commande, email, reset ou déconnexion. Verdict : PLACE AFRIQUE NON FINALISÉ.
 
 Signé textuellement : TAKATAK — Angle C, suivi assisté ChatGPT, signature non cryptographique; aucune approbation personnelle de Matt n'est affirmée.
+
+
+### Angle C — revalidation fraîche après les mises à jour — 14 décembre 2026
+
+- Readback GitHub des 4 artefacts Angle C réussi : suivi/ANGLE-C-2026-12-14.md (blob a56de29ad896afddf1b54c0297d52ff4868b27f9); WORKLOG.md (blob 2bb9a710682bc7319c72d8dbc9ce0a7fab8a1090); docs/AGENT_HANDOFF.md (blob a00b3bc5c7d2d692084cf60c1aa72db1eea67989); docs/BLOCKERS.md (blob eeba1922d91d9ef3f34c2cd1b363f2a407d485fe). Les 4 références sont visibles dans l’arbre de branche.
+- HEAD de branche/PR #1 après les commits de notes : 50ef8db43f977eb5e414a7d0f5cafa1125c3398d; PR OPEN/DRAFT/non fusionnée, 87 commits / 457 fichiers; base main inchangée à 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; main n’a pas été modifiée.
+- CI #64 / 49300712409 est maintenant COMPLETED/SUCCESS sur l’ancien HEAD e281938ecf27fcb716e2cedfb4b97c61723fcb5d. CI #65 / 49301909825 reste IN_PROGRESS sur le commit du rapport Angle C 024ff95472588e07536b0b3196220d4bb9111df7. CI #66 / 49302066432 est PENDING sur le HEAD 50ef8db43f977eb5e414a7d0f5cafa1125c3398d. Le statut combiné du HEAD n’avait aucun status check publié au dernier appel. **Le SHA 50ef8db... n’est donc pas certifié CI vert.**
+- Branches lues : main à 4bc1d1a... et branche PR à 50ef8db...; PR reviews = 0; issues ouvertes non-PR = 0. Le dernier run doit être relu sur le HEAD qui résultera des mises à jour de notes qui suivent; ne pas extrapoler les succès #62–#64.
+- Rien n’a été écrit sur main ou sur la production; seul le contenu documentaire de la branche PR est modifié. Aucune décision Matt reçue ni supposée. Drive toujours non synchronisé; Coolify/Clover non revalidés. Verdict NON FINALISÉ.
+
