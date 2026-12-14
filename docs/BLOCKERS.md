@@ -345,3 +345,15 @@ Le runbook docs/DEPLOYMENT.md contient lui-même des étapes historiques dédié
 Aucun code applicatif, main, service, Coolify, DNS, Clover, secret, DB, achat, paiement, commande, email, merge ou déploiement modifié. **PLACE AFRIQUE NON FINALISÉ.**
 
 Signé textuellement : Taktak — mise à jour documentaire Angle C, signature non cryptographique; aucune approbation personnelle de Matt n’est affirmée.
+
+
+### Relecture finale Angle C — après les notes — 14 décembre 2026
+
+Artefacts Angle C relus et présents dans l’arbre de branche : rapport suivi/ANGLE-C-2026-12-14.md; WORKLOG.md; docs/AGENT_HANDOFF.md; docs/BLOCKERS.md.
+
+Snapshot GitHub : PR #1 OPEN/DRAFT/non fusionnée; HEAD de branche 50ef8db43f977eb5e414a7d0f5cafa1125c3398d; base/main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; 87 commits / 457 fichiers; zéro review; zéro issue ouverte non-PR. Main est inchangée.
+
+CI: #64 / 49300712409 SUCCESS sur e281938ecf27fcb716e2cedfb4b97c61723fcb5d; #65 / 49301909825 IN_PROGRESS sur 024ff95472588e07536b0b3196220d4bb9111df7; #66 / 49302066432 PENDING sur le HEAD 50ef8db43f977eb5e414a7d0f5cafa1125c3398d. Ne pas considérer le dernier SHA comme certifié vert; refaire le contrôle du run exact après cette note de suivi.
+
+Aucune décision propriétaire nouvelle; modèle 10 IDs dédié vs alias partagé à arbitrer par Matt. Aucune lecture/écriture Coolify ou Clover, aucune migration ou sauvegarde LIVE, aucun déploiement. Google Drive toujours indisponible/non synchronisé. **PLACE AFRIQUE NON FINALISÉ.**
+
