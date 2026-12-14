@@ -1,3 +1,23 @@
+# Passation active — Place Afrique — Angle E — 14 décembre 2026 — NON FINALISÉ
+
+**Rapport distinct :** [suivi/ANGLE-E-2026-12-14.md](../suivi/ANGLE-E-2026-12-14.md). Successeur additif des angles A/B/C/D : l'Angle D a déjà couvert 30 cycles de première passe + 10 de seconde passe sur le périmètre global. L'Angle E isole les frontières d'autorisation, d'identité, de webhook, de tenant PostgreSQL et de déclenchement des workers. Pas de rapport D dupliqué.
+
+**Snapshot pré-écriture :** branche `taktak/etat-verifie-site-statique` HEAD `5bdef6fd9bf82bf74c89f262d7c19965e2ebc9c3`; main `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`; PR #1 OPEN/DRAFT/non fusionnée, 91 commits / 458 fichiers, ahead 91 / behind 0, 0 reviews, 0 issue ouverte indépendante. Run #68 / 49303906162 COMPLETED/SUCCESS 3/3 sur ce HEAD précis. Le résultat #68 ne certifie pas le futur commit documentaire E.
+
+**Nouvelle porte P0 :** `PPP_TENANT_ID` est facultatif et retombe à `pppmtl`; `.env.example` le laisse vide. Aucun accès DB LIVE n'a été tenté. Exiger un tenant Place Afrique explicite et approuvé avant de configurer PostgreSQL. De plus, `src/server.ts` lance le worker Clover et le polling BMO si `DATABASE_URL` existe; `printWebOrders()` est permissif par défaut. La connexion DB déclenche donc une activité opérationnelle, ne pas l'ajouter tant que tenant, marchand, impression, workers, sauvegarde/rollback et autorisation distincte ne sont pas approuvés.
+
+**Protections code vérifiées :** CSRF server middleware; admin à deux secrets distincts HMAC/constant-time/expiry 8h; /dev fail-closed; fonctions admin gardées; cookies signés HttpOnly; OIDC TAKATAK PKCE/state/nonce/JWT; reçus de commande et accès propriétaire; signature webhook/HMAC, freshness 5 min, corrélation marchand/session; paiements production refusés sans DB durable. Replay webhook en mémoire n'est pas idempotence durable. Tests RLS A/B et paiements/leases passent seulement en Postgres 16 éphémère CI.
+
+**Routage :** NDG seul routé Clover par config; autres lieux Food Hub avec IDs/store/brand refs nulls et snapshot not-ready. Checkout production exige DB + jeton REST + merchant + Hosted Checkout + webhook. Pas de vérification de secrets ou de configuration runtime LIVE.
+
+**Historique à ne pas confondre :** le Coolify 504/nginx concernait un UUID différent; le texte « Missing BMBD_COOLIFY_API_TOKEN, COOLIFY_TOKEN or COOLIFY_API_TOKEN Actions secret. » concerne un ancien CD BMBD échoué; le 503 « Live Clover menu unavailable » était l'API Clover historique, non les routes publiques courantes. Runbook STOP conservé : « ARRÊT — procédure conditionnelle, non autorisée à exécuter tant que l'architecture n'est pas réconciliée. » Drive reste DISABLED_BY_ADMIN, aucune lecture/synchronisation.
+
+**Queue P0 :** Matt tranche architecture dépôt/commit/ressource et le tenant canonique; admin autorisé confirme DB rôle RLS/backup/rollback et worker toggles; marchand approuve Clover/IDs/prix/lieux/print; conformité valide B12/Loi25/EFVP; admin plateforme réactive Drive. Aucun merge, déploiement, Coolify, DNS, secret, DB LIVE, commande, paiement, achat, reset, déconnexion ou courriel.
+
+**État : PLACE AFRIQUE NON FINALISÉ.**
+
+---
+
 # Passation active — Place Afrique — Angle D — 14 décembre 2026 — NON FINALISÉ
 
 **Rapport :** [suivi/ANGLE-D-2026-12-14.md](../suivi/ANGLE-D-2026-12-14.md). Revalidation distincte des angles A/B/C; 30 cycles de première passe + 10 contrôles de seconde passe. Ne pas dupliquer ni remplacer leurs rapports.
