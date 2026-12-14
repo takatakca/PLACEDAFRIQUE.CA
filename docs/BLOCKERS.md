@@ -322,3 +322,26 @@ Matt doit confirmer par écrit lequel de ces modèles est canonique: 10 articles
 **Conclusion cycle 5 :** les faits de code et les observations publiques confirment le conflit de périmètre; aucune autorisation nouvelle n'est arrivée. Projet NON FINALISÉ 100 % LIVE.
 
 Signé textuellement : TAKATAK — checkpoint technique assisté ChatGPT, signature non cryptographique; aucune approbation de Matt n'est affirmée.
+
+
+## Angle C — état architecture / risques / suite — 14 décembre 2026 — NON FINALISÉ
+
+**Rapport de décision :** suivi/ANGLE-C-2026-12-14.md. Il complète sans répéter l’Angle B (suivi/ANGLE-B-2026-12-14.md, 13 cycles) ni l’Angle A (14 vérifications dans WORKLOG.md).
+
+**État GitHub vérifié avant ce commit de notes :** main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; branche taktak/etat-verifie-site-statique et PR #1 à e281938ecf27fcb716e2cedfb4b97c61723fcb5d; PR OPEN/DRAFT/non fusionnée, 83 commits / 456 fichiers, aucune review. Issues ouvertes non-PR = aucune; workflows = ci.yml seulement; releases = aucune.
+
+**Décision non prise :**
+- Modèle A : application Place Afrique dédiée, 10 IDs Clover de la PR, ressource dédiée historique.
+- Modèle B : alias dans l’application BMBD partagée, documenté par takatakca/BMBD.CA/docs/ON2GO-SOUS-DOMAINES-2026-12-11.md, blob 57aa7a719ddf8562bc6737fd6ade6b6336bf013e, qui décrit 17 alias et menu/prix/Clover communs.
+- Modèle C : plateforme partagée avec allowlist/catalogue/tenant distincts par marque; option de conception seulement, non implémentée.
+Le runbook docs/DEPLOYMENT.md contient lui-même des étapes historiques dédiées et la règle d’arrêt « ARRÊT — procédure conditionnelle, non autorisée à exécuter tant que l’architecture n’est pas réconciliée. » Matt doit confirmer le modèle, le dépôt, la branche/commit et la ressource Coolify.
+
+**CI par SHA (snapshot de départ) :** #62 49300030373 SUCCESS sur 38b200e420a7c7bd5c4807191a3562a89177d43e; #63 49300179608 SUCCESS sur d6ce5c11eda6782976f7627a48ea8f96868199a6; #64 49300712409 IN_PROGRESS sur e281938ecf27fcb716e2cedfb4b97c61723fcb5d; #64 image/DB SUCCESS et qualité encore en cours au dernier détail. Le CI #64 ne représente pas le commit de rapport Angle C, ni les commits de mise à jour des notes qui suivent. Refaire un contrôle du HEAD final et son run.
+
+**Risques/portes :** pas de workflow CD Place Afrique; CI verte != déploiement. L’observation publique #61 est un résultat Angle B historique, pas une sonde Angle C. docs/DB_ROLLOUT.md dit que les migrations ne sont pas appliquées LIVE; aucune sauvegarde/restauration LIVE prouvée. Clover, 6280/6284, Saint-Léonard, prix, heures, menu maître, branding, B12/Loi 25/EFVP et domaine .ca restent à confirmer. Drive indisponible; Coolify et Clover non relus dans cet angle.
+
+**Queue ordonnée :** 1) Matt arbitre A/B/C et confirme ou remplace la directive du 11 décembre; 2) Matt désigne le dépôt / commit et la ressource / contrat de service faisant autorité; 3) propriétaire marchand valide les IDs, prix, canaux, Clover et succursales; 4) conformité fournit les validations et les textes; 5) admin réactive Drive; 6) après autorisation distincte, inspection GET-only Coolify et plan de release/rollback; garder PR #1 en DRAFT jusque-là.
+
+Aucun code applicatif, main, service, Coolify, DNS, Clover, secret, DB, achat, paiement, commande, email, merge ou déploiement modifié. **PLACE AFRIQUE NON FINALISÉ.**
+
+Signé textuellement : Taktak — mise à jour documentaire Angle C, signature non cryptographique; aucune approbation personnelle de Matt n’est affirmée.
