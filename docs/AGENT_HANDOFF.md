@@ -1,3 +1,23 @@
+## Mise à jour courante — successeur Angle C — 14 décembre 2026 — NON FINALISÉ
+
+**Rapport Angle C :** [suivi/ANGLE-C-2026-12-14.md](../suivi/ANGLE-C-2026-12-14.md). Comparaison de trois modèles (A service dédié 10 IDs; B alias BMBD partagé; C plateforme partagée avec règles par marque), 14 cycles de vérification indépendants, risques et migration/rollback sur papier seulement. Aucun choix n’est fait à la place de Matt. Ne pas dupliquer l’Angle B : [suivi/ANGLE-B-2026-12-14.md](../suivi/ANGLE-B-2026-12-14.md) contient déjà ses 13 cycles; WORKLOG.md conserve les 14 vérifications de l’Angle A.
+
+**Snapshot de départ Angle C :** PR #1 OPEN/DRAFT/non fusionnée, branche taktak/etat-verifie-site-statique à e281938ecf27fcb716e2cedfb4b97c61723fcb5d; main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; 83 commits / 456 fichiers; aucune review. Le rapport a été ajouté au même PR via le commit documentaire 024ff95472588e07536b0b3196220d4bb9111df7; le HEAD post-écriture et son CI doivent être relus avant toute affirmation finale.
+
+**Conflit à laisser ouvert :** note cross-repo BMBD du 11 déc. (blob 57aa7a719ddf8562bc6737fd6ade6b6336bf013e) décrit les 17 alias avec menu/prix/Clover communs; code PR #1 configure 10 IDs dédiés; docs/DEPLOYMENT.md présente les deux modèles et contient l’arrêt explicite « ARRÊT — procédure conditionnelle, non autorisée à exécuter tant que l’architecture n’est pas réconciliée. » Matt doit confirmer le modèle et nommer le dépôt/ressource faisant autorité. Ne pas modifier ce modèle unilatéralement.
+
+**CI par SHA au snapshot initial :** #62/49300030373 SUCCESS sur 38b200e...; #63/49300179608 SUCCESS sur d6ce5c1...; #64/49300712409 IN_PROGRESS sur e281938... (image et PostgreSQL SUCCESS; job qualité encore en cours). Ces runs ne certifient pas un SHA postérieur ni une livraison. Seul .github/workflows/ci.yml existe dans ce dépôt; aucun CD. L’observation publique #61 appartient à l’Angle B; ne pas la présenter comme une sonde récente de l’Angle C.
+
+**Base / rollback :** docs/DB_ROLLOUT.md indique migrations non appliquées à une base LIVE; les tests PostgreSQL sont exécutés sur base éphémère CI. Tenant/RLS/id de marque sont à valider. Plan de sauvegarde, restore isolé, staging, exact-SHA et rollback applicatif documenté sur papier dans le rapport; aucune opération exécutée.
+
+**Accès :** Google Drive non exposé dans les connecteurs de cette session; état rapporté par le repo DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucune synchronisation. Aucune lecture Coolify directe, aucun 503 Coolify frais observé, aucune lecture Clover. Ne pas convertir une absence de lecture en statut de service.
+
+**Queue immédiate :** (1) arbitrage écrit Matt sur A/B/C et l’exception éventuelle des 10 IDs; (2) repo/branch/commit + ressource Coolify autorisés; (3) validation propriétaire catalogue, prix, marchands, horaires, photos et conformité; (4) rétablir Drive; (5) seulement après autorisation, relever Coolify GET-only, puis revalider CI exacte-SHA. PR reste DRAFT; pas de merge, déploiement ou changement LIVE.
+
+Signé textuellement : Taktak — passation technique assistée ChatGPT, signature non cryptographique; aucune approbation personnelle de Matt n’est affirmée.
+
+---
+
 ## Mise à jour courante — 14 décembre 2026 — angle B
 
 **Rapport angle B :** [suivi/ANGLE-B-2026-12-14.md](../suivi/ANGLE-B-2026-12-14.md). L'angle B est documenté séparément; les vérifications angle A et ses 14 cycles dans WORKLOG.md ne sont pas répétés.
