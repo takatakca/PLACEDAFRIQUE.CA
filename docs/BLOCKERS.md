@@ -269,3 +269,32 @@ Détail de la sonde, états, owners et ordre des actions : suivi/CONTROLE-2026-1
 - Admin intégrations : réactiver Drive.
 
 La note chronologique complète, les timestamps et preuves sont dans `suivi/REPRISE-2026-12-14.md`. Aucun code, prix, Clover, DNS, Coolify, secret ou production n'a été modifié dans cette reprise.
+
+
+## Cycle 2 — état revérifié après CI #56 — 14 décembre 2026, 03 h 28 HNE
+
+### CI et état PR
+
+- PR #1 reste OPEN / DRAFT / non fusionnée; branche taktak/etat-verifie-site-statique, HEAD ab2bfa4a97ff45b47832d901c18f1d152832ddea; main = 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; 74 commits / 455 fichiers, aucune review GitHub recensée.
+- CI #56, run 49243845633, COMPLETED / SUCCESS, 3/3 jobs sur le HEAD exact. Image Docker locale avec réseau externe désactivé et système de fichiers read-only, qualité (build, TypeScript, lint, tests, storefront local), PostgreSQL/migrations/isolation et commandes durables réussis. https://github.com/takatakca/PLACEDAFRIQUE.CA/actions/runs/49243845633
+- Comparaison documentaire du commit précédent 90b8326 au HEAD courant: un seul fichier modifié, WORKLOG.md; aucun changement d'application ajouté au cycle précédent.
+- Le dossier .github/workflows contient seulement ci.yml. Aucun workflow CD / publication n'est défini dans ce dépôt; ne pas confondre cette CI, même verte, avec une mise en production.
+- Lecture web indépendante de ce contexte sur les quatre URL a renvoyé exactement: "URL https://placeafrique.on2go.ca/healthz is not accessible via this tool.", "URL https://placeafrique.on2go.ca/ is not accessible via this tool.", "URL https://placeafrique.ca/ is not accessible via this tool.", "URL https://www.placeafrique.ca/ is not accessible via this tool.". Ces erreurs décrivent le lecteur web, pas un statut HTTP ni une preuve DNS.
+
+### Preuve publique issue du job read-only de #56
+
+- Le 14 décembre 2026, 08:27:43–08:27:45 UTC, DNS placeafrique.on2go.ca → 209.145.49.63; les six GET HTTPS /, /menu, /order, /robots.txt, /sitemap.xml, /healthz = HTTP 200, curl_exit=0, tls_verify=0.
+- /healthz: status=ok, service=bmbd, commit servi 2d547be0f50e200a4da926d0d208ee5696ef772a, toujours différent du HEAD PR ab2bfa4...
+- Rendu GET-only: accueil 193 articles / une mention BMBD; menu 17 catégories / 196 produits / une mention BMBD / titre anglais "Full menu | Place Afrique Montréal"; /order titre "Order online | Place Afrique — Pickup & Delivery", H1 "Commander NDG", aucun lien marchand externe dans l'échantillon; Rewards en préparation; Gift Cards non confirmées. Cinq pages HTTP 200, FR-CA, aucune erreur JS, aucun débordement horizontal. Aucun ordre/compte/formulaire/transaction soumis.
+- Le statut service=bmbd est compatible avec l'architecture alias partagée décrite dans le dossier propriétaire, mais ne prouve pas que le candidat de cette PR est servi. Le décalage exact SHA et le catalogue 10 IDs du code vs 196 produits du runtime restent ouverts.
+
+### Arbitrage non reçu — arrêt des mutations
+
+- Le dernier commentaire de continuité PR retrouvé est daté du 13 décembre 2026 à 22:30:22 UTC; aucune décision propriétaire plus récente n'apparaît dans la discussion PR relue. Aucune review/approbation n'est enregistrée.
+- Décision écrite de Matt toujours requise: soit le site/menu Place Afrique dédié aux 10 IDs Clover de ce dépôt, soit l'alias BMBD partagé (même catalogue/prix/Clover et branding par alias); identifier explicitement le dépôt et la ressource Coolify faisant autorité.
+- Les autres décisions non résolues restent les prix par canal et les 5 écarts ON2GO, 6280 vs 6284 et destination de cuisine NDG, marchand Saint-Léonard, horaires des deux cuisines, photos/ingrédients/allergènes/halal, rewards/cartes-cadeaux, B12/Loi 25/EFVP et textes légaux approuvés.
+- Ne pas sortir du Draft, fusionner, créer/configurer une ressource, changer DNS/FQDN/proxy/Coolify, secret, Clover, catalogue, prix, horaire ou production sans approbation explicite. Pas d'email, achat, commande, transaction ni paiement.
+
+Verdict inchangé : PLACE AFRIQUE NON FINALISÉ 100 % LIVE. CI #56 valide le commit de PR en environnement isolé; elle ne prouve ni sa publication ni le bon choix du modèle commercial / architecture.
+
+Signé textuellement : TAKATAK — suivi technique assisté ChatGPT, signature non cryptographique, aucune approbation personnelle de Matt affirmée.
