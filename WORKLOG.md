@@ -106,3 +106,40 @@
 - Garde-fous respectés : aucun courriel envoyé; aucun achat, paiement, commande, reset, secret, déconnexion, changement DNS/Coolify/production ou mutation commerciale. main n'a pas bougé.
 
 Signé textuellement : TAKATAK — checkpoint de suivi assisté ChatGPT, signature non cryptographique; aucune approbation personnelle de Matt n'est affirmée.
+
+
+## 2026-12-14 03:44 HNE (08:44 UTC) | Successeur 2/15 — angle A : notes, dépôt, PR et CI | NON FINALISÉ
+
+Périmètre : audit GitHub/notes, métadonnées PR et Actions, documentation et cohérence des décisions; lectures GET publiques uniquement via le runner CI existant. Dix vérifications indépendantes et recoupements supplémentaires ont été exécutés, sans réinitialiser ni recommencer les six cycles antérieurs déjà consignés à 03:40 HNE. Les six cycles précédents ne sont pas revendiqués comme nouveaux.
+
+### Vérifications indépendantes de cet angle A
+1. Continuité : recherche des notes Place Afrique dans Files/Library et lecture de l'historique GitHub PR #1/WORKLOG; aucun document Drive Place Afrique n'a été trouvé dans Files.
+2. Dépôt : takatakca/PLACEDAFRIQUE.CA, ID 1440498187, public; branche par défaut main.
+3. Main : SHA 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; arbre limité à README.md et COMPANY-INFORMATION.md.
+4. Branche de travail : taktak/etat-verifie-site-statique pointe sur d573d3c79848c419bcc86728a1c999bcee22abad; parent 7e414d1d3c0aa494ddc8772e060327a7c43da7df; commit du 14 décembre 08:40:20Z, message « docs: record Place Afrique cycle 6 and CI 60 closure », seul WORKLOG.md modifié.
+5. PR : seule PR ouverte, #1, OPEN/DRAFT/non fusionnée, head d573d3c…, base 4bc1d1a…, 79 commits, 455 fichiers, 71 917 additions / 2 deletions, mergeable/clean, aucune review soumise.
+6. Issues/queue : GET issues ouvertes ne renvoie aucune issue non-PR; le compteur open_issues_count=1 inclut la PR. Pas de STATUS.md ni TASK-QUEUE.md; docs/BLOCKERS.md sert de registre de décisions/actions.
+7. Fichiers suivis : les 455 chemins incluent WORKLOG.md, docs/AGENT_HANDOFF.md, docs/BLOCKERS.md, docs/DEPLOYMENT.md, docs/ANALYSE-CONCURRENT-2026-12-09.md et .github/workflows/ci.yml. L'arbre récursif de la branche contient un seul workflow, ci.yml; aucun workflow CD/publication.
+8. CI sur le SHA exact : run 49246364796 (CI #61), event pull_request, head_sha=d573d3c79848c419bcc86728a1c999bcee22abad, completed/success, 3/3 jobs : qualité/typecheck/lint/tests/storefront, image Docker read-only/health locale, PostgreSQL/migrations/isolation/ordres durables.
+9. Détails CI #61 : toutes les étapes récapitulatives des trois jobs sont success. Ceci valide le candidat dans CI, pas sa publication.
+10. Sonde publique horodatée par le job #61 le 14 décembre 08:42:37–08:42:47Z : DNS placeafrique.on2go.ca → 209.145.49.63; six GET HTTPS (/, /menu, /order, /robots.txt, /sitemap.xml, /healthz) = HTTP 200 avec tls_verify=0. Health exact : status=ok, service=bmbd, commit=2d547be0f50e200a4da926d0d208ee5696ef772a, différent du HEAD PR.
+11. Rendu GET-only du même job : accueil HTTP 200/fr-CA/193 articles/une mention BMBD; menu HTTP 200/fr-CA/17 catégories/196 produits/une mention BMBD/titre SEO anglais « Full menu | Place Afrique Montréal »; commande HTTP 200/titre anglais « Order online | Place Afrique — Pickup & Delivery »/H1 « Commander NDG »/aucun lien marchand sortant trouvé dans l'échantillon; Rewards indique que le programme arrive; Gift Cards indique disponibilité et conditions non confirmées. Aucun débordement horizontal ni erreur JS observés.
+12. Dépendances/releases : package.json et ci.yml définissent build/test/typecheck/lint sans CD. GitHub Releases renvoie une liste vide; aucune release GitHub publiée.
+13. Architecture propriétaire croisée : takatakca/BMBD.CA/docs/ON2GO-SOUS-DOMAINES-2026-12-11.md, blob 57aa7a719ddf8562bc6737fd6ade6b6336bf013e, titre « Sous-domaines on2go.ca — décision Matt 2026-12-11 01:31 EST »; indique alias de marque partagé, menu/prix/Clover communs et nom/logo propres à chaque sous-domaine; placeafrique figure parmi les 17 alias. Décision préexistante, non inventée ni remplacée ici.
+14. Notes de concurrence : docs/ANALYSE-CONCURRENT-2026-12-09.md documente déjà Kanepicerie; cet angle A n'ajoute aucune analyse concurrentielle et ne duplique pas cet angle.
+
+### Réconciliation / écarts
+- Conflit à clarifier sans décision unilatérale : la note propriétaire Matt du 11 décembre décrit Place Afrique comme alias BMBD partagé (menu/prix/Clover communs); la PR #1 et le code de sa branche promettent un menu Place Afrique limité à 10 IDs et les étapes historiques de docs/DEPLOYMENT.md décrivent une ressource dédiée. Question à remettre à Matt/mainteneur : confirme-t-il l'exception des 10 IDs pour cette PR, ou faut-il l'aligner sur le modèle partagé? Le dépôt et la ressource faisant autorité doivent être référencés. Aucune option choisie ici.
+- service=bmbd sur l'alias est cohérent avec la note propriétaire d'architecture partagée; ce n'est pas une panne en soi. L'écart de livraison mesuré est le SHA public 2d547be0f50e200a4da926d0d208ee5696ef772a, qui n'est ni le HEAD PR d573d3c… ni le main Place Afrique 4bc1d1a….
+- docs/AGENT_HANDOFF.md précédent indiquait HEAD 5d87db5… / 76 commits / CI #58; il est périmé par rapport au HEAD d573d3c… / 79 commits / CI #61. README.md sur main dit placeafrique.ca « à commander »; les notes de décision et le système observé identifient placeafrique.on2go.ca comme alias canonique utilisé. Clarifier alias actuel vs domaine .ca futur, sans achat.
+- Les contrôles BMBD du 12–13 décembre mentionnent historiquement un feed Clover 503, /terms 404, DNS .ca ENOTFOUND et flags checkout désactivés; non revalidés aujourd'hui. Aucun 503 nouveau n'a été produit par #61, qui ne teste pas Clover.
+- Drive : les notes GitHub du projet rapportent DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false. Aucun connecteur Google Drive n'est exposé ici et Files n'a trouvé aucun fichier Place Afrique dans Library/Conversation. Aucune lecture ni synchronisation Drive n'est revendiquée.
+
+### File suivante
+1. Matt/mainteneur : clarifier par écrit le rapport entre la décision d'alias partagé du 11 décembre et le scope 10 IDs de PR #1; désigner le dépôt et la ressource Coolify faisant autorité. Ne pas sortir du Draft, merger ou changer le code avant ce point.
+2. Après décision : mettre en cohérence README.md, docs/AGENT_HANDOFF.md, docs/DEPLOYMENT.md, docs/BLOCKERS.md et la description PR; contrôler le menu approuvé, prix/canaux, magasins Clover 6280/6284 et Saint-Léonard face au maître v3 et aux confirmations de Matt.
+3. Matt/équipe : fournir/approuver logo et photos réels, horaires/adresses par cuisine, allergènes/ingrédients/statut halal, offres/rewards/cartes-cadeaux, URLs marchandes, textes /privacy et /terms et éléments Loi 25/EFVP.
+4. Administrateur/intégrations : Drive indisponible; réactiver via l'administrateur avant un miroir. Administrateur/mainteneur habilité gère séparément l'accès Coolify; aucun secret n'a été lu ni modifié ici.
+5. Après autorisation : inspection Coolify GET-only, puis plan de livraison par l'opérateur autorisé et preuve du SHA exact sur les hôtes approuvés. Place Afrique n'a pas de workflow CD; CI verte seule ne déploie rien.
+
+Garde-fous : aucun merge/review/approbation, changement de main, écriture applicative, migration de production, accès ou écriture Coolify, DNS, Clover, secret, achat, paiement, commande, reset, déconnexion ou courriel. Aucune signature personnelle de Matt revendiquée. Signature textuelle : Taktak — relevé technique assisté ChatGPT.
