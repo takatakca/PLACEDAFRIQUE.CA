@@ -1,3 +1,23 @@
+# Suivi actif — CI #69 re-vérifiée — Place Afrique — 14 décembre 2026 — NON FINALISÉ
+
+**Rapport :** [suivi/CI-69-2026-12-14.md](../suivi/CI-69-2026-12-14.md), suivi ciblé après l'Angle E. Pas de duplication d'Angle E.
+
+**Résultat par SHA :** run #69 / 49305466552 COMPLETED/SUCCESS, head exact `c4c6d869402c2d74aae30ce607e1f0120e9a0953`, 3/3 check-runs SUCCESS : qualité 151708616605, image 151708616519, PostgreSQL 151708616094. Qualité : 34 files pass / 4 skip, 285 tests pass / 14 skip, lint 0 error / 21 warnings, typecheck + Vite/Nitro build OK, storefront 88 PASS. Image: build local de merge synthetic `edcfc1bdb5ee223404e43fe19338aa06aabda96a` (parents main + PR), container read-only/no network, health/robots/sitemap/home/menu/order/logo PASS, internal six GET 200. PostgreSQL: 16 éphémère, migrations 0001–0004, ppp_ci_role limité, 4 fichiers/14 tests PG PASS.
+
+**Important — pas une preuve de livraison :** image et Postgres sont des ressources CI temporaires; aucun déploiement Coolify. Le job qualité contient un diagnostic public GET-only distinct : six URLs 200/TLS validé, /healthz = service=bmbd, SHA public `2d547be0f50e200a4da926d0d208ee5696ef772a`, pas le candidat PR. Combined status REST reste `pending` avec 0 statuts classiques, tandis que les 3 check-runs sont success.
+
+**État GitHub :** head `c4c6d869402c2d74aae30ce607e1f0120e9a0953`, main inchangée `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`; PR #1 OPEN/DRAFT/non fusionnée, 92 commits / 459 fichiers, 0 reviews, 0 issues hors PR, mergeable true / clean mais non autorisée à fusionner. Commit non signé.
+
+**P0 toujours ouverts :** Matt doit réconcilier le modèle dédié Place Afrique (10 IDs / service=place-afrique) contre l'alias BMBD partagé (17 FQDN / service=bmbd / 196 produits), désigner dépôt/branche/commit/FQDN/ressource canoniques. `PPP_TENANT_ID` reste optionnel et retombe sur `pppmtl`; `.env.example` vide. `DATABASE_URL` démarre le worker Clover et le polling BMO; l'impression web est activée par défaut, sauf opt-out explicite. N'ajouter aucun `DATABASE_URL`, tenant, worker, print ou secret sans décision/autorisation séparée. Les tests PostgreSQL CI ne prouvent pas la base LIVE.
+
+**Drive :** `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`, pas d'outil Drive connecté, lecture native et synchronisation indisponibles. Aucun email.
+
+**Queue :** décision Matt d'architecture; tenant PA explicite et validé; admin autorisé confirme DB/RLS/role/backup/restore/rollback et workers; marchand autorise Clover/print; approbation B12/Loi25/EFVP; réactivation Drive. Aucun Coolify, DNS, DB LIVE, migration, restart, deploy, merge, commande, paiement, achat ou courriel.
+
+**NON FINALISÉ.**
+
+---
+
 # Passation active — Place Afrique — Angle E — 14 décembre 2026 — NON FINALISÉ
 
 **Rapport distinct :** [suivi/ANGLE-E-2026-12-14.md](../suivi/ANGLE-E-2026-12-14.md). Successeur additif des angles A/B/C/D : l'Angle D a déjà couvert 30 cycles de première passe + 10 de seconde passe sur le périmètre global. L'Angle E isole les frontières d'autorisation, d'identité, de webhook, de tenant PostgreSQL et de déclenchement des workers. Pas de rapport D dupliqué.

@@ -390,3 +390,20 @@ Aucune décision propriétaire nouvelle; modèle 10 IDs dédié vs alias partag�
 - Rapport des 26 cycles et sources/SHAs : suivi/ANGLE-E-2026-12-14.md. Queue : Matt approuve architecture et tenant; admin confirme DB rôle/RLS/backup/rollback et workers; marchand valide identité Clover, scope lieux, prix, impression; conformité valide B12/Loi25/EFVP; admin réactive Drive. Aucun changement LIVE, code, DB, Coolify, DNS, Clover, secret, commande, paiement, achat, merge ou courriel.
 
 **Place Afrique — NON FINALISÉ.**
+
+
+## Re-vérification CI #69 — 14 décembre 2026 — NON FINALISÉ
+
+- Run #69 `49305466552` : COMPLETED/SUCCESS sur head exact `c4c6d869402c2d74aae30ce607e1f0120e9a0953`, event pull_request, 14:10:07–14:12:45 UTC. Check-runs 3/3 SUCCESS : qualité 151708616605, image 151708616519, PostgreSQL 151708616094.
+- Qualité : build Vite/Nitro + `tsc --noEmit` OK; lint 0 erreur / 21 avertissements; tests 34 fichiers pass / 4 ignorés, 285 pass / 14 ignorés; storefront 88/88 PASS sur 22 routes × fr/en × 390/1440px. PG suites skipped dans ce job sont exécutées séparément.
+- Image : build du merge synthetic `edcfc1bdb5ee223404e43fe19338aa06aabda96a` (parents main `4bc1d1a...` et head `c4c6d869...`); check-container health/robots/sitemap/home/menu/order/logo PASS, --network=none --read-only; deuxième conteneur read-only internal network health PASS et six endpoints 200. CI local uniquement, aucun Coolify/deploy.
+- PostgreSQL : Postgres 16 éphémère; migrations 0001–0004; rôle limité `ppp_ci_role`; tenant-isolation, atomic-payments, fulfillment-leases; 4 fichiers et 14 tests PG réussis. Rien n'a été appliqué à la DB LIVE/staging.
+- Diagnostic public inclus dans job qualité, GET-only : DNS 209.145.49.63; six routes 200, TLS validé; healthz `service=bmbd` SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`, et non le SHA PR. Cinq pages DOM 200 / fr-CA / 0 JS errors / 0 overflow. Cela ne prouve pas que la PR est livrée.
+- GitHub : head c4c6d869...; main `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`; PR #1 OPEN/DRAFT/non fusionnée, 92 commits / 459 fichiers, mergeable clean, 0 reviews, 0 issues distinctes. Compare ahead 92 / behind 0. Combined status `pending` / 0 statuses; les 3 check-runs sont SUCCESS. Commit documentaire non signé.
+- **P0 architecture :** décision Matt 2026-12-11 référencée dans le runbook vers alias BMBD partagé / menu et prix communs, mais le candidat de PR reste un site Place Afrique dédié, filtré aux 10 IDs; production observée `service=bmbd` / 17 catégories / 196 produits. Matt doit confirmer le modèle canonique, dépôt/branche/commit/FQDN/ressource Coolify. Runbook stop inchangé : « ARRÊT — procédure conditionnelle, non autorisée à exécuter tant que l'architecture n'est pas réconciliée. »
+- **P0 tenant :** `PPP_TENANT_ID` absent/blank → fallback `pppmtl`; ne pas configurer Place Afrique sans tenant PA explicite, validé côté serveur, RLS et rôle minimal vérifiés.
+- **P0 DATABASE_URL :** sa présence démarre `startCloverFulfillmentLoop()` et `startBmoPolling()`; `printWebOrders()` est activé par défaut sauf opt-out explicite. Ne pas connecter la DB avant l'autorisation des workers/print, identité marchand, rôle, sauvegarde/restore/rollback.
+- Drive plugin découvert à nouveau `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun tool Drive, pas de relecture/synchronisation native. Recherche du connecteur effectuée de nouveau après l'écriture GitHub; pas de sync réalisable.
+- Rapport détaillé / 26 cycles : `suivi/CI-69-2026-12-14.md`. Aucun email, secret, accès Coolify, prod write, merge, deploy, DNS, DB LIVE, migration, restart, vraie commande ou paiement.
+
+**Place Afrique — NON FINALISÉ.**
