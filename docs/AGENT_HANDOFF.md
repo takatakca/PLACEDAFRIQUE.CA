@@ -1,3 +1,13 @@
+## Relecture finale Angle C — 14 décembre 2026 — post-écriture
+
+Le rapport et les notes Angle C ont été relus depuis GitHub. Snapshot après les premiers ajouts documentaires : branche/PR head 50ef8db43f977eb5e414a7d0f5cafa1125c3398d, main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c, PR #1 OPEN/DRAFT/non fusionnée, 87 commits / 457 fichiers, zéro review, zéro issue ouverte non-PR. Artefacts présents : suivi/ANGLE-C-2026-12-14.md, WORKLOG.md, docs/AGENT_HANDOFF.md, docs/BLOCKERS.md.
+
+CI revalidé par SHA : #64 / 49300712409 SUCCESS sur e281938ecf27fcb716e2cedfb4b97c61723fcb5d; #65 / 49301909825 IN_PROGRESS sur le commit Angle C 024ff95472588e07536b0b3196220d4bb9111df7; #66 / 49302066432 PENDING sur head 50ef8db43f977eb5e414a7d0f5cafa1125c3398d. Le dernier HEAD n’est pas certifié CI vert. Reprendre le run de l’exact HEAD final après ce checkpoint.
+
+Aucune modification de main, du runtime ou de la configuration de production; aucun arbitrage de Matt. Drive non synchronisé; aucune lecture Coolify/Clover. Projet NON FINALISÉ.
+
+---
+
 ## Mise à jour courante — successeur Angle C — 14 décembre 2026 — NON FINALISÉ
 
 **Rapport Angle C :** [suivi/ANGLE-C-2026-12-14.md](../suivi/ANGLE-C-2026-12-14.md). Comparaison de trois modèles (A service dédié 10 IDs; B alias BMBD partagé; C plateforme partagée avec règles par marque), 14 cycles de vérification indépendants, risques et migration/rollback sur papier seulement. Aucun choix n’est fait à la place de Matt. Ne pas dupliquer l’Angle B : [suivi/ANGLE-B-2026-12-14.md](../suivi/ANGLE-B-2026-12-14.md) contient déjà ses 13 cycles; WORKLOG.md conserve les 14 vérifications de l’Angle A.
