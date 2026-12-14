@@ -1,3 +1,19 @@
+## Mise à jour courante — 14 décembre 2026 — angle B
+
+**Rapport angle B :** [suivi/ANGLE-B-2026-12-14.md](../suivi/ANGLE-B-2026-12-14.md). L'angle B est documenté séparément; les vérifications angle A et ses 14 cycles dans WORKLOG.md ne sont pas répétés.
+
+**État relu avant le commit documentaire B :** branche `taktak/etat-verifie-site-statique`, HEAD `d6ce5c11eda6782976f7627a48ea8f96868199a6`; `main` `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`; PR #1 OPEN/DRAFT/non fusionnée, 82 commits / 455 fichiers, aucune review. CI #61 / run `49246364796` SUCCESS 3/3 sur le code précédent; #62 `49300030373` IN_PROGRESS et #63 `49300179608` PENDING au dernier rafraîchissement. Lire le nouveau HEAD et les runs déclenchés par les documents avant la prochaine affirmation.
+
+**Angle B vérifié :** probe publique #61 GET-only le 14 décembre 08:42:37–08:42:47 UTC : `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` HTTP 200, certificat TLS valide pour `placeafrique.on2go.ca`; `/healthz` = `service=bmbd`, SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`. Le rendu public 390px des cinq pages ne signale ni erreur JS ni débordement; aucun lien marchand des quatre plateformes dans l'échantillon. Le menu runtime reste 17 catégories / 196 produits, avec une mention BMBD; `/menu` et `/order` ont des titres anglais sous `lang=fr-CA`. Rapport B : 13 cycles; tests axe du build candidat 88/88 sur 22 routes × 2 langues × 2 vues, mais pas d'axe LIVE. En-têtes HTTP LIVE, corps robots/sitemap, crawl complet et CWV non vérifiés.
+
+**Ne pas confondre :** le middleware sécurité lu appartient au candidat de la PR et ne certifie pas l'alias BMBD actuellement servi. Pas de décision d'architecture prise; Matt doit confirmer 10 IDs dédiés vs alias BMBD partagé. Aucun accès Coolify, aucune écriture production, aucun secret, aucun changement DNS, aucun email. Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; pas de sync.
+
+**Prochaine file :** (1) lire `suivi/ANGLE-B-2026-12-14.md`, WORKLOG et le HEAD actuel; (2) vérifier #62/#63 et la CI déclenchée par le commit B; (3) obtenir la décision écrite de Matt et la ressource/dépôt d'autorité; (4) après approbation, seulement, compléter en GET-only headers, corps robots/sitemap, crawl intégral et axe/CWV sur le runtime approuvé. Ne pas fusionner, déployer ou changer LIVE sans autorisation.
+
+Signé textuellement : Taktak — passation technique assistée ChatGPT; signature non cryptographique, aucune approbation personnelle de Matt affirmée.
+
+---
+
 # Mise à jour courante — 14 décembre 2026, 03 h 46 HNE — angle A
 # Passation active — Place Afrique
 

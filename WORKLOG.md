@@ -143,3 +143,16 @@ Périmètre : audit GitHub/notes, métadonnées PR et Actions, documentation et 
 5. Après autorisation : inspection Coolify GET-only, puis plan de livraison par l'opérateur autorisé et preuve du SHA exact sur les hôtes approuvés. Place Afrique n'a pas de workflow CD; CI verte seule ne déploie rien.
 
 Garde-fous : aucun merge/review/approbation, changement de main, écriture applicative, migration de production, accès ou écriture Coolify, DNS, Clover, secret, achat, paiement, commande, reset, déconnexion ou courriel. Aucune signature personnelle de Matt revendiquée. Signature textuelle : Taktak — relevé technique assisté ChatGPT.
+
+
+## Angle B — site public, sécurité, SEO, accessibilité et performance — 14 décembre 2026
+
+- Rapport détaillé : [suivi/ANGLE-B-2026-12-14.md](suivi/ANGLE-B-2026-12-14.md). Cet ajout ne répète pas les 14 vérifications de l'angle A déjà consignées ci-dessus.
+- CI #61 / run 49246364796 a été la dernière CI terminée avec une sonde publique documentée au moment de l'audit. Les observations publiques GET-only confirment les routes échantillonnées et le certificat du sous-domaine, mais /healthz continue de rapporter service=bmbd / SHA 2d547be0f50e200a4da926d0d208ee5696ef772a, distinct du code candidat.
+- Angle B : 13 cycles de vérification indépendants consignés dans le rapport. Le build candidat a 88 passages axe sur 22 routes × 2 langues × 2 tailles d'écran; le rendu public échantillonné à 390px n'a pas d'erreur JS ni d'overflow. Les balises title de /menu et /order restent en anglais avec lang=fr-CA; le catalogue public reste 17 catégories / 196 produits vs 10 IDs au candidat; une mention BMBD subsiste sur accueil/menu.
+- En-têtes HTTP LIVE, corps publics robots/sitemap, crawl complet des liens, audit axe du runtime et Core Web Vitals non vérifiés. Le middleware candidat définit nosniff, referrer-policy, X-Frame-Options et frame-ancestors, mais ne donne pas HSTS/Permissions-Policy; cela ne prouve pas le comportement du runtime BMBD.
+- GitHub : avant ce commit documentaire, HEAD branche d6ce5c11eda6782976f7627a48ea8f96868199a6; main 4bc1d1a181b8cedffecd128e56391ecaf29ab28c; PR #1 OPEN/DRAFT/non fusionnée. CI #62 (49300030373) IN_PROGRESS et #63 (49300179608) PENDING à la dernière lecture; les relire avant toute affirmation ultérieure.
+- Drive reste DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false; aucun connecteur Drive exposé, aucune synchronisation revendiquée. Aucun changement code, production, Coolify, DNS, secret, achat, paiement, commande ou email.
+- Verdict angle B : NON FINALISÉ. Suite : décision écrite de Matt sur 10 IDs vs alias BMBD partagé; ensuite seulement mesures LIVE autorisées, crawl exhaustif et corrections hiérarchisées.
+
+Signé textuellement : Taktak — suivi angle B, signature non cryptographique.
