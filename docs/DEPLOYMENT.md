@@ -1,3 +1,9 @@
+> **ARRÊT — procédure conditionnelle, non autorisée à exécuter tant que l'architecture n'est pas réconciliée.** Le code de cette branche filtre le menu aux 10 IDs de Place Afrique et ce dépôt ne contient qu'un workflow CI, tandis que le runner public du 13 décembre observe un alias `service=bmbd` avec 196 produits. La note d'architecture alias partagée mentionnée plus bas contredit la ressource dédiée décrite dans les étapes suivantes. Matt doit décider quel dépôt et quelle ressource Coolify font autorité avant toute création/modification, publication, changement de DNS/FQDN/proxy/secret ou déploiement. Ne pas utiliser `service=place-afrique` comme critère d'échec si le modèle approuvé est l'alias BMBD partagé.
+
+Dernière observation publique disponible (13 décembre 2026, CI #51) : `placeafrique.on2go.ca` GET six routes HTTP 200/TLS validé; `/healthz` = `service=bmbd`, SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`; menu 17 catégories/196 produits. Ce n'est pas une preuve que le candidat de cette PR est déployé.
+
+---
+
 # Déploiement de Place Afrique
 
 Le domaine officiel est `https://placeafrique.on2go.ca`. Le dépôt fournit une image Node.js 22 pour Coolify. L’état de la production doit être vérifié sur ce domaine à chaque livraison.

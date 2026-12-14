@@ -236,3 +236,36 @@ Détail de la sonde, états, owners et ordre des actions : suivi/CONTROLE-2026-1
 - Résultat identique au run #49, preuve bornée à `placeafrique.on2go.ca`. Le domaine .ca est toujours non certifié; l'audit BMBD #274 avait trouvé `placeafrique.ca` ENOTFOUND, Clover 503, checkout flags false et /terms 404.
 - Le menu reste en conflit documentaire : cette PR indique toujours 10 plats, alors que la consigne d'alias partagée décrit menu/prix/Clover communs. Confirmation Matt requise avant toute décision catalogue.
 - **Signé : Taktak — opérateur, contrôle technique assisté ChatGPT, sous l'autorité Matt déclarée par le demandeur. Signature textuelle non cryptographique; aucune signature personnelle de Matt n'est affirmée.**
+
+
+## Actualisation — 14 décembre 2026, 02 h 00 HNE
+
+### État prouvé
+
+- Place Afrique PR #1 : OPEN/DRAFT, HEAD `27ccb77cab1156ec20c2dd0a041009b0041ef62f`, base main `4bc1d1a181b8cedffecd128e56391ecaf29ab28c`, 69 commits ahead / 0 behind, 454 fichiers, zéro review. CI #51 `49023996906` success 3/3. 285 tests passed / 14 skipped dans le job qualité.
+- Dernière preuve publique propre à ce dépôt : runner #51, 13 décembre 22:29 UTC. DNS `placeafrique.on2go.ca=209.145.49.63`; `/`, `/menu`, `/order`, `/robots.txt`, `/sitemap.xml`, `/healthz` tous HTTP 200 et TLS validé; health `status=ok service=bmbd commit=2d547be0f50e200a4da926d0d208ee5696ef772a`. L'alias répond mais le SHA n'est pas le HEAD de cette PR.
+- Rendu: accueil 193 articles / 1 mention BMBD; menu 17 catégories / 196 produits / 1 mention BMBD; /order « Commander NDG », aucun href externe marchand détecté; Rewards non activé; Gift Cards non confirmées.
+- Le code candidat de cette PR filtre le menu de production aux 10 IDs configurés dans `src/config/brands.ts`. Le menu entier n'est disponible que dans les tests. Le runtime alias public sert au contraire 196 produits / 17 catégories via `service=bmbd`.
+- Ce dépôt n'a qu'un workflow CI (`.github/workflows/ci.yml`), pas de workflow CD.
+
+### Bloqueurs sans contournement
+
+1. **Arbitrage propriétaire architecture/menu :** le candidat dédié 10 IDs, le runbook de ressource Coolify dédiée et la décision d'alias partagé BMBD (même menu/prix/Clover) sont incompatibles en l'état. Matt doit désigner le modèle et le dépôt/ressource faisant autorité. Ne pas déployer, créer une ressource, changer proxy/FQDN/DNS ou modifier le menu sans cela.
+2. **Écart LIVE :** l'alias on2go.ca sert le SHA `2d547be...` (13 décembre), pas le HEAD PR Place Afrique `27ccb77...`; cette PR n'est pas démontrée déployée. Health `service=bmbd` est cohérent avec le modèle alias partagé, mais contredit le runbook dédié demandant `place-afrique`.
+3. **Résidu de marque et commande :** une mention BMBD demeure sur accueil/menu; /order est « Commander NDG »; aucun lien Clover/UberEats/DoorDash/Skip visible dans l'échantillon #51.
+4. **Domaine .ca conditionnel :** le dernier audit partagé du 12 décembre #274 a signalé `ENOTFOUND` pour `placeafrique.ca` et `www.placeafrique.ca`. Ce n'est pas revalidé le 14; domaine officiel de ce dépôt demeure l'alias on2go.ca. Admin DNS uniquement après confirmation que .ca est requis.
+5. **Clover et prix :** dernier audit partagé #274 = feed public HTTP 503, catalogue mobile 193 items et checkout flags false. La fiche de validation du 10 décembre liste 5 divergences ON2GO vs prix v3/Clover, adresse NDG 6280/6284 et horaires code 11–23 contre capture publique NDG 16–3 et Saint-Léonard 9–21. Source maître v3 complète et feed API live non relus; ne pas corriger à l'aveugle.
+6. **Légal et informations métier :** B12 est brouillon non approuvé, placeholders ouverts pour entité légale, responsable, fournisseurs, pays, rétention et politiques. Données d'ingrédients/allergènes/halal et photos réelles manquantes ou à confirmer. Rewards/Gift Cards pas validés.
+7. **Drive :** `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; admin doit réactiver avant miroir.
+
+### Actions attendues
+
+- Matt : confirmer 10 IDs dédiés vs catalogue partagé et la ressource/révision faisant autorité; confirmer heures, adresse Clover de NDG, boutique Saint-Léonard, prix, canaux, photos, contenu et données alimentaires.
+- Mainteneur : après décision, actualiser la description PR #1 et la garder en DRAFT tant qu'aucune revue/approbation ne l'autorise.
+- Admin Coolify/opérateur : après décision écrite, inspecter la ressource actuelle; seulement ensuite livrer le SHA autorisé et faire preuve exact-SHA. Aucun CD Place Afrique dans le dépôt actuel.
+- Admin DNS : si .ca fait partie du domaine approuvé, vérifier et configurer seulement les records autorisés; préserver MX/SPF.
+- Opérateur Clover : GET feed, inventory, IDs, variants, prices, availability et destination de cuisine; aucune commande/paiement.
+- Matt/Pierre/juriste : fournir pièces et textes B12/Loi 25/ÉFVP/conditions FR-EN validés.
+- Admin intégrations : réactiver Drive.
+
+La note chronologique complète, les timestamps et preuves sont dans `suivi/REPRISE-2026-12-14.md`. Aucun code, prix, Clover, DNS, Coolify, secret ou production n'a été modifié dans cette reprise.
