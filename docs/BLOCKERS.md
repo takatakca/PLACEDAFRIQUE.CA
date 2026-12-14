@@ -298,3 +298,27 @@ La note chronologique complète, les timestamps et preuves sont dans `suivi/REPR
 Verdict inchangé : PLACE AFRIQUE NON FINALISÉ 100 % LIVE. CI #56 valide le commit de PR en environnement isolé; elle ne prouve ni sa publication ni le bon choix du modèle commercial / architecture.
 
 Signé textuellement : TAKATAK — suivi technique assisté ChatGPT, signature non cryptographique, aucune approbation personnelle de Matt affirmée.
+
+
+## Cycle 5 — preuve source du périmètre Clover, sans écriture métier — 14 décembre 2026, 03 h 37 HNE
+
+### CI / état PR / LIVE
+
+- CI #59 / run 49245421244 = COMPLETED / SUCCESS, 3/3 jobs sur HEAD exact 4df9303616a2a6ef432d3f32646f2f4ca041698f; qualité 14/14 étapes, PostgreSQL 15/15, image Docker 7/7. https://github.com/takatakca/PLACEDAFRIQUE.CA/actions/runs/49245421244
+- PR #1 reste OPEN / DRAFT / non fusionnée; 77 commits / 455 fichiers; aucun avis ou review nouvellement publié. Le dernier commentaire de la discussion PR relue demeure celui du 13 décembre 2026 à 22:30:22 UTC; pas d'arbitrage écrit de Matt trouvé dans cette discussion.
+- Sonde publique #59 à 08:36:57–08:36:58 UTC: DNS alias 209.145.49.63; six GET HTTPS /, /menu, /order, /robots.txt, /sitemap.xml, /healthz HTTP 200 / TLS vérifié; healthz = status=ok, service=bmbd, SHA 2d547be0f50e200a4da926d0d208ee5696ef772a, différent du HEAD PR.
+
+### Vérification directe du code source (branche PR)
+
+- src/config/brands.ts : une marque Place Afrique, avec précisément 3 identifiants dans « Bouchées » et 7 dans « Grillades et à-côtés », soit 10 IDs Clover distincts.
+- Les dix valeurs se retrouvent également dans src/config/clover-item-map.ts : RGHG7YHPHPY1A, 0WJWVRF0E30HY, GRY1026TH1T6M, H5QAG8XDM7KC0, D74FME072WNFE, 93A61ZY15KTWY, DMC178ED7GTPC, YR956YC5NHQQG, N27C2RAXVV4Y8 et Z98BT09DS5GRT. Contrôle explicite de présence dans les deux fichiers effectué pour chacune des dix valeurs.
+- src/data/menu.ts forme brandCloverIds depuis les sections de BRANDS, traduit vers les ids site via cloverItemMap, puis filtre generatedItems sur brandSiteIds en production. Le commutateur PA_MENU_SCOPE=all n'est actif que si NODE_ENV n'est pas production; il ne désactive donc pas le filtre en production.
+- Cette preuve confirme la portée déclarée du code candidat. Elle n'établit PAS que ce menu est le menu commercial approuvé, que Clover live expose ces produits dans la bonne succursale ou que le code candidat est déployé. Le runtime alias continue d'afficher 196 produits / 17 catégories et sert le SHA BMBD 2d547be..., non le HEAD PR.
+
+### Décision encore requise
+
+Matt doit confirmer par écrit lequel de ces modèles est canonique: 10 articles Place Afrique sur ressource dédiée, ou catalogue BMBD partagé et branding par alias. Il doit désigner le dépôt, la ressource Coolify et la source tarifaire faisant autorité. En attendant, pas de changement de menu, prix, heures, liens Clover, branche, statut Draft, Coolify, proxy, DNS/FQDN, secrets ni production. Aucun test panier, création de commande, paiement, achat ou email.
+
+**Conclusion cycle 5 :** les faits de code et les observations publiques confirment le conflit de périmètre; aucune autorisation nouvelle n'est arrivée. Projet NON FINALISÉ 100 % LIVE.
+
+Signé textuellement : TAKATAK — checkpoint technique assisté ChatGPT, signature non cryptographique; aucune approbation de Matt n'est affirmée.
