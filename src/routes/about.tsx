@@ -60,8 +60,8 @@ function AboutPage() {
           </h1>
           <p className="mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
             {t(
-              "Samosas, Jamaican patties and empanadas to snack on, and plates of two grilled skewers — chicken or pork — for a full meal. Cooked to order in two Montréal kitchens.",
-              "Des samoussas, des pâtés jamaïcains et des empanadas pour grignoter, et des assiettes de deux brochettes grillées — poulet ou porc — pour un vrai repas. Cuisiné sur commande dans deux cuisines de Montréal.",
+              "Samosas, Jamaican patties and empanadas to snack on, and grilled chicken or pork skewer plates for a full meal. Two Montréal kitchens: NDG and Saint-Léonard.",
+              "Des samoussas, des pâtés jamaïcains et des empanadas pour grignoter, et des assiettes de brochettes grillées — poulet ou porc — pour un vrai repas. Deux cuisines à Montréal : NDG et Saint-Léonard.",
             )}
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">

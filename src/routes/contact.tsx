@@ -19,12 +19,12 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Contact a Place Afrique location by phone or directions, or reach the Place Afrique team about franchise, careers or a general question.",
+          "Contact a Place Afrique location by phone or directions, or reach the Place Afrique team about careers, press or a general question.",
       },
       { property: "og:title", content: "Place Afrique Contact" },
       {
         property: "og:description",
-        content: "Per-location contact info plus general brand, franchise and careers contact.",
+        content: "Per-location contact info plus general brand, careers and press contact.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 type Topic = "location" | "general";
-type GeneralTopic = "brand" | "franchise" | "careers" | "press";
+type GeneralTopic = "brand" | "careers" | "press";
 
 function ContactPage() {
   const { t } = usePPP();
@@ -48,7 +48,6 @@ function ContactPage() {
 
   const generalLabels: Record<GeneralTopic, { en: string; fr: string }> = {
     brand: { en: "General question", fr: "Question générale" },
-    franchise: { en: "Franchise", fr: "Franchise" },
     careers: { en: "Careers", fr: "Carrières" },
     press: { en: "Press", fr: "Presse" },
   };
@@ -67,8 +66,8 @@ function ContactPage() {
             </h1>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground">
               {t(
-                "Choose a location for its phone number and directions. For general questions, careers, franchises or press, select General / corporate.",
-                "Choisissez une succursale pour obtenir son numéro et l’itinéraire. Pour une question générale, un emploi, une franchise ou une demande de presse, sélectionnez Général / corporatif.",
+                "Choose a location for its phone number and directions. For general questions, careers or press, select General / corporate.",
+                "Choisissez une succursale pour obtenir son numéro et l’itinéraire. Pour une question générale, un emploi ou une demande de presse, sélectionnez Général / corporatif.",
               )}
             </p>
           </div>
@@ -248,11 +247,6 @@ function ContactPage() {
                   {t(generalLabels[generalTopic].en, generalLabels[generalTopic].fr)}
                 </h2>
                 <p className="mt-2 max-w-md text-sm text-muted-foreground">
-                  {generalTopic === "franchise" &&
-                    t(
-                      "For a franchise enquiry, tell us which neighbourhood you have in mind and how to reach you.",
-                      "Pour une demande de franchise, précisez le quartier qui vous intéresse et indiquez vos coordonnées.",
-                    )}
                   {generalTopic === "careers" &&
                     t(
                       "Looking for kitchen, counter or delivery work? Tell us which location and role interests you.",

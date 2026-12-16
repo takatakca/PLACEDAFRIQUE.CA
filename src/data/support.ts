@@ -21,7 +21,6 @@ export type FaqCategory =
   | "locations"
   | "account"
   | "gift-cards"
-  | "franchise"
   | "careers"
   | "privacy";
 
@@ -49,7 +48,6 @@ export const faqCategories: { id: FaqCategory; labelEn: string; labelFr: string 
   { id: "locations", labelEn: "Locations", labelFr: "Emplacements" },
   { id: "account", labelEn: "Account & rewards", labelFr: "Compte et récompenses" },
   { id: "gift-cards", labelEn: "Gift cards", labelFr: "Cartes-cadeaux" },
-  { id: "franchise", labelEn: "Franchise", labelFr: "Franchise" },
   { id: "careers", labelEn: "Careers", labelFr: "Carrières" },
   { id: "privacy", labelEn: "Privacy", labelFr: "Confidentialité" },
 ];
@@ -213,15 +211,6 @@ export const faqEntries: FaqEntry[] = [
     answerEn: `Call ${business.phone.display} to check availability, a balance or where a card can be used. This site does not sell or issue gift cards.`,
     answerFr: `Appelez au ${business.phone.display} pour vérifier la disponibilité, le solde ou les lieux d’utilisation. Ce site ne vend ni ne délivre de cartes-cadeaux.`,
     tags: ["gift card", "gift certificate"],
-  },
-  {
-    id: "franchise-info",
-    category: "franchise",
-    questionEn: "How do I ask about a Place Afrique franchise?",
-    questionFr: "Comment me renseigner sur une franchise Place Afrique?",
-    answerEn: `Under Contact, choose General / corporate, then Franchise. Include the neighbourhood you are considering and how we can reach you.`,
-    answerFr: `Dans Contact, choisissez Général / corporatif, puis Franchise. Précisez le quartier qui vous intéresse et indiquez vos coordonnées.`,
-    tags: ["franchise", "own a restaurant", "franchising"],
   },
   {
     id: "careers-apply",

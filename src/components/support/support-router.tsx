@@ -233,8 +233,8 @@ export function SupportRouter() {
         <div className="mt-4 border border-border bg-background p-3 sm:p-4">
           <p className="text-sm text-muted-foreground">
             {t(
-              "For gift cards, account, careers, franchise or a general question, use Contact.",
-              "Pour les cartes-cadeaux, un compte, les carrières, la franchise ou une question générale, utilisez Contact.",
+              "For gift cards, account, careers or a general question, use Contact.",
+              "Pour les cartes-cadeaux, un compte, les carrières ou une question générale, utilisez Contact.",
             )}
           </p>
           <Link

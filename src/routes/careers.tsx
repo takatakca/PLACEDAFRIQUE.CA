@@ -133,8 +133,8 @@ function CareersPage() {
               </h2>
               <p className="mt-3 text-sm text-muted-foreground sm:text-base">
                 {t(
-                  "Place Afrique cooks to order in its NDG and Saint-Léonard kitchens. To ask about a position, call 450-999-4999.",
-                  "Place Afrique cuisine sur commande dans ses cuisines de NDG et de Saint-Léonard. Pour postuler, appelez le 450-999-4999.",
+                  "Place Afrique has two Montréal kitchens, in NDG and Saint-Léonard. To ask about a position, call 450-999-4999.",
+                  "Place Afrique compte deux cuisines à Montréal, à NDG et à Saint-Léonard. Pour postuler, appelez le 450-999-4999.",
                 )}
               </p>
             </Reveal>
