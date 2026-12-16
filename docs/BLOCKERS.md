@@ -406,4 +406,15 @@ Aucune décision propriétaire nouvelle; modèle 10 IDs dédié vs alias partag�
 - Drive plugin découvert à nouveau `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`; aucun tool Drive, pas de relecture/synchronisation native. Recherche du connecteur effectuée de nouveau après l'écriture GitHub; pas de sync réalisable.
 - Rapport détaillé / 26 cycles : `suivi/CI-69-2026-12-14.md`. Aucun email, secret, accès Coolify, prod write, merge, deploy, DNS, DB LIVE, migration, restart, vraie commande ou paiement.
 
+## Mise à jour 2026-12-15 (Taktak, assisté par Claude) — NON FINALISÉ
+
+Détail signé avant / pendant / après : [suivi/REPRISE-2026-12-15.md](../suivi/REPRISE-2026-12-15.md).
+
+- **Correctif livré (`2bdb1d6`) :** retrait de « franchise » (/contact, FAQ, routeur d'aide) et de « cuisiné sur commande » (/about, /careers), sans source dans les documents de la marque (B7). Barrière complète sur l'arbre final : tsc 0 erreur, lint 0 erreur, 285 tests, build node-server, 88 contrôles storefront, audit navigateur 44/44 sans constat.
+- **B0 — LIVE (sonde GET 2026-12-16T04:14Z) :** `placeafrique.on2go.ca` répond 200 / TLS valide, mais `/healthz` = `service=bmbd`, SHA `fea42c0d65ad962fe8734bd994b183201f8bbcb3`; accueil « 193 articles », `/menu` 17 catégories / 193 produits (55 « pizza », 21 « poutine »). Ce n'est pas le candidat de la PR n° 1 (10 plats, `service=place-afrique`).
+- **B8 — PR n° 2 « Clone pppmtl a3fbf33e → Place Afrique + locations-72 »** (brouillon, ouverte le 2026-12-15 par une autre session) : troisième modèle (copie intégrale de pppmtl, catalogue partagé, domaine `placeafrique.ca`, 72 emplacements) qui chevauche cette PR; bloquée par le 403 sur `.github/workflows/*`. L'ordre de Matt du 2026-12-14 qu'elle cite n'est pas vérifiable ici. Non exécutée, non modifiée. Matt tranche entre les modèles A (cette PR), B (PR n° 2) et C (hôte BMBD partagé).
+- **B14 — alerte fraude « appel en cours » :** exigée par `COMPANY-INFORMATION.md` (« paquet prêt : 18/18 »), absente de ce code, texte absent de ce dépôt; la lecture des dépôts frères a été refusée et n'est pas contournée. Taktak ou Matt fournit le texte du paquet.
+- **B3 / B10 / B13 :** le COMBO +7 $ « petite poutine » et le TRIO sont offerts sur 6 des 10 articles (DUO sur 5); Trio n° 12 ambigu (« deux brochettes chacune » contre « brochette incluse / 2 brochettes +3,13 $ »); restes mobiles PPP (`public/app-return.html`, `src/routes/api/mobile/v1/*`).
+- **Titres et langue :** `<title>` statiques surtout en anglais, langue par défaut anglaise (`html lang=en-CA` avec un navigateur `fr-CA`), prix « $3.50 » en mode français : à confirmer par Matt.
+
 **Place Afrique — NON FINALISÉ.**
