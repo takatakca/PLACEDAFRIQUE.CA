@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
+import { verifyRelease } from "./verify-live.mjs";
 
 const require = createRequire(import.meta.url);
 const axeScript = require.resolve("axe-core/axe.min.js");
@@ -34,6 +35,15 @@ assert.equal(health.status, 200);
 const release = await health.json();
 assert.equal(release.service, "place-afrique");
 if (process.env.GITHUB_SHA) assert.equal(release.commit, process.env.GITHUB_SHA);
+
+// The same read-only probe operators run against the live URL (docs/DEPLOYMENT.md), so CI keeps it honest.
+const probe = await verifyRelease({ origin, expectedCommit: process.env.GITHUB_SHA });
+assert.deepEqual(
+  probe.failures,
+  [],
+  "Read-only release probe (scripts/verify-live.mjs) reported failures",
+);
+console.log(`Release probe verified · ${probe.checks.length} read-only GET checks on ${origin}`);
 
 const facts = await fetch(origin + "/llms.txt");
 assert.equal(facts.status, 200);
