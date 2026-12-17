@@ -1,0 +1,22 @@
+# Restrict the build context to inputs needed by Vite, Nitro and the startup check.
+**
+!package.json
+!bun.lock
+!bunfig.toml
+!tsconfig.json
+!vite.config.ts
+!components.json
+!src/
+!src/**
+!public/
+!public/**
+!scripts/
+scripts/*
+!scripts/check-container.mjs
+**/.env*
+**/.dev.vars
+**/*.key
+**/*.pem
+**/node_modules
+**/.git
+**/*.local
